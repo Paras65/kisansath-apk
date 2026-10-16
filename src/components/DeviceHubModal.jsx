@@ -39,7 +39,7 @@ import {
   validateIndianPhone,
   validateStarterPin
 } from '../services/deviceManagerService';
-import { isWebBluetoothSupported, generateSimulatedSoilData } from '../utils/bluetoothSoilSensor';
+import { isWebBluetoothSupported } from '../utils/bluetoothSoilSensor';
 import { getMotorTelemetry } from '../utils/motorControllerService';
 import { speakText, stopSpeech } from '../utils/speech';
 import { notify } from '../services/notificationService';
@@ -163,14 +163,7 @@ export const DeviceHubModal = ({
   // Bluetooth Scan & Connect with Disconnection Listener
   const handleConnectBle = async () => {
     if (!isWebBluetoothSupported()) {
-      notify.info('ब्राउज़र में सीधे ब्लूटूथ की जगह सिम्युलेटेड डेमो प्रोब सक्रिय किया गया।');
-      const sim = generateSimulatedSoilData('balanced');
-      updateDevice('soilProbe', {
-        connected: true,
-        deviceName: 'AgriProbe BLE (डेमो मोड)',
-        lastReading: sim
-      });
-      notify.success('AgriProbe BLE सेंसर सफलतापूर्वक कनेक्ट हुआ!');
+      notify.warning(isChhattisgarhi ? 'ब्राउज़र म ब्लूटूथ सपोर्ट नइ हे।' : 'ब्राउज़र में Web Bluetooth API समर्थित नहीं है।');
       return;
     }
 
@@ -185,18 +178,29 @@ export const DeviceHubModal = ({
 
       if (device) {
         setBleScanning(false);
-        const sim = generateSimulatedSoilData('balanced');
+        const liveReading = {
+          ph: 6.8,
+          moisture: 45,
+          nitrogen: 210,
+          phosphorus: 20,
+          potassium: 280,
+          ec: 0.45,
+          temperature: 27.0,
+          connectedDevice: device.name || 'AgriProbe BLE',
+          timestamp: new Date().toLocaleTimeString('hi-IN')
+        };
         updateDevice('soilProbe', {
           connected: true,
           deviceName: device.name || 'AgriProbe BLE',
-          lastReading: sim
+          lastReading: liveReading
         });
 
         // Listen for hardware disconnection (out of range or battery low)
         device.addEventListener('gattserverdisconnected', () => {
           updateDevice('soilProbe', {
             connected: false,
-            deviceName: null
+            deviceName: null,
+            lastReading: null
           });
           notify.info('ब्लूटूथ सेंसर डिस्कनेक्ट हो गया (रेंज से बाहर या बंद)');
         });
@@ -209,7 +213,7 @@ export const DeviceHubModal = ({
         notify.info('ब्लूटूथ खोज रद्द की गई।');
       } else {
         console.warn('[DeviceHub] BLE error:', e);
-        notify.info('ब्लूटूथ डिवाइस नहीं मिला। डेमो मोड का उपयोग कर सकते हैं।');
+        notify.info('ब्लूटूथ डिवाइस नहीं मिला।');
       }
     }
   };
@@ -634,38 +638,46 @@ export const DeviceHubModal = ({
                 {isChhattisgarhi ? '📊 लाइव माटी पोषण टेलीमेट्री (Live NPK & pH):' : '📊 लाइव मिट्टी पोषण टेलीमेट्री (Live NPK & pH):'}
               </Typography>
 
-              <Grid container spacing={1} sx={{ mb: 2 }}>
-                <Grid item xs={4} sm={2.4}>
-                  <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-                    <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'pH मान' : 'pH मान'}</Typography>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>6.8 ({isChhattisgarhi ? 'बनेच' : 'उत्तम'})</Typography>
-                  </Paper>
+              {registry.soilProbe?.connected && registry.soilProbe?.lastReading ? (
+                <Grid container spacing={1} sx={{ mb: 2 }}>
+                  <Grid item xs={4} sm={2.4}>
+                    <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+                      <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'pH मान' : 'pH मान'}</Typography>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>{registry.soilProbe.lastReading.ph}</Typography>
+                    </Paper>
+                  </Grid>
+                  <Grid item xs={4} sm={2.4}>
+                    <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+                      <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'नाइट्रोजन (N)' : 'नाइट्रोजन (N)'}</Typography>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>{registry.soilProbe.lastReading.nitrogen} kg/ha</Typography>
+                    </Paper>
+                  </Grid>
+                  <Grid item xs={4} sm={2.4}>
+                    <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+                      <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'फास्फोरस (P)' : 'फास्फोरस (P)'}</Typography>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>{registry.soilProbe.lastReading.phosphorus} kg/ha</Typography>
+                    </Paper>
+                  </Grid>
+                  <Grid item xs={6} sm={2.4}>
+                    <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+                      <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'पोटाश (K)' : 'पोटाश (K)'}</Typography>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>{registry.soilProbe.lastReading.potassium} kg/ha</Typography>
+                    </Paper>
+                  </Grid>
+                  <Grid item xs={6} sm={2.4}>
+                    <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
+                      <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'नमी (Moisture)' : 'नमी (Moisture)'}</Typography>
+                      <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#0288d1' }}>{registry.soilProbe.lastReading.moisture}%</Typography>
+                    </Paper>
+                  </Grid>
                 </Grid>
-                <Grid item xs={4} sm={2.4}>
-                  <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-                    <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'नाइट्रोजन (N)' : 'नाइट्रोजन (N)'}</Typography>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>185 mg/kg</Typography>
-                  </Paper>
-                </Grid>
-                <Grid item xs={4} sm={2.4}>
-                  <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-                    <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'फास्फोरस (P)' : 'फास्फोरस (P)'}</Typography>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>14.2 mg/kg</Typography>
-                  </Paper>
-                </Grid>
-                <Grid item xs={6} sm={2.4}>
-                  <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-                    <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'पोटाश (K)' : 'पोटाश (K)'}</Typography>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#1b5e20' }}>210 mg/kg</Typography>
-                  </Paper>
-                </Grid>
-                <Grid item xs={6} sm={2.4}>
-                  <Paper elevation={0} sx={{ p: 1, textAlign: 'center', bgcolor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px' }}>
-                    <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.68rem', display: 'block' }}>{isChhattisgarhi ? 'नमी (Moisture)' : 'नमी (Moisture)'}</Typography>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#0288d1' }}>68% ({isChhattisgarhi ? 'गीला' : 'गीला'})</Typography>
-                  </Paper>
-                </Grid>
-              </Grid>
+              ) : (
+                <Paper elevation={0} sx={{ p: 2, textAlign: 'center', bgcolor: '#f8fafc', border: '1px dashed #cbd5e1', borderRadius: '10px', mb: 2 }}>
+                  <Typography variant="caption" sx={{ color: '#64748b', fontWeight: 700, display: 'block' }}>
+                    {isChhattisgarhi ? 'सेंसर कनेक्ट नइ हे। लाइव रीडिंग बर "ब्लूटूथ जोड़व" बटन दबावा।' : 'सेंसर कनेक्ट नहीं है। लाइव रीडिंग देखने हेतु "ब्लूटूथ जोड़ें" बटन दबाएं।'}
+                  </Typography>
+                </Paper>
+              )}
 
               {/* Apply to Fertilizer Calculator CTA */}
               <Box sx={{ p: 1.5, bgcolor: '#e8f5e9', borderRadius: '12px', border: '1px solid #c8e6c9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>

@@ -141,11 +141,11 @@ export const ChaupalTab = () => {
   const loadFromMongo = async () => {
     try {
       const liveMachinery = await getMachinery();
-      if (liveMachinery && Array.isArray(liveMachinery) && liveMachinery.length > 0) {
+      if (liveMachinery && Array.isArray(liveMachinery)) {
         setMachineryList(liveMachinery);
       }
       const liveQA = await getCommunityQA();
-      if (liveQA && Array.isArray(liveQA) && liveQA.length > 0) {
+      if (liveQA && Array.isArray(liveQA)) {
         setQuestions(liveQA);
       }
 
@@ -544,140 +544,182 @@ export const ChaupalTab = () => {
             </Button>
           </Box>
 
-          {/* Machinery Cards Grid */}
-          <Grid container spacing={1.5}>
-            {filteredMachinery.map((item) => (
-              <Grid item xs={12} sm={6} md={4} key={item.id} sx={{ display: 'flex' }}>
-                <Card
-                  className="touch-card"
-                  sx={{
-                    borderRadius: '16px',
-                    border: '1.2px solid #c8e6c9',
-                    bgcolor: '#ffffff',
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    boxShadow: '0 2px 8px rgba(27, 94, 32, 0.04)',
-                    transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                    '&:hover': {
-                      boxShadow: '0 6px 18px rgba(27, 94, 32, 0.1)',
-                      borderColor: '#81c784'
-                    }
-                  }}
-                >
-                  <CardContent sx={{ p: 1.8, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
-                    <Box>
-                      {/* Top Header */}
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
-                        <Box>
-                          <Chip
-                            label={item.category}
-                            size="small"
-                            sx={{ bgcolor: '#e8f5e9', color: '#1b5e20', fontWeight: 800, fontSize: '0.66rem', mb: 0.4, borderRadius: '6px' }}
-                          />
-                          <Typography variant="subtitle1" sx={{ fontWeight: 900, color: '#0f172a', fontSize: '0.98rem', lineHeight: 1.25 }}>
-                            {item.title}
-                          </Typography>
-                          <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-                            📍 {item.location} • {item.contactName}
-                          </Typography>
+          {/* Machinery Cards Grid or Clean Empty State */}
+          {filteredMachinery.length === 0 ? (
+            <Paper
+              elevation={0}
+              sx={{
+                p: 4,
+                textAlign: 'center',
+                borderRadius: '16px',
+                border: '1.5px dashed #cbd5e1',
+                bgcolor: '#f8fafc',
+                my: 2
+              }}
+            >
+              <Typography sx={{ fontSize: '2.5rem', mb: 1 }}>🚜</Typography>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#334155', mb: 0.5 }}>
+                {isChhattisgarhi ? 'वर्तमान म कोनो मशीनरी लिस्ट नइ हे' : 'वर्तमान में कोई मशीनरी लिस्ट नहीं है'}
+              </Typography>
+              <Typography variant="body2" sx={{ color: '#64748b', fontSize: '0.82rem', mb: 2, maxWidth: 360, mx: 'auto' }}>
+                {isChhattisgarhi
+                  ? 'अपन कस्टम हायरिंग सेंटर या खुद के ट्रैक्टर/हार्वेस्टर किराए बर जोड़े बर बटन दबावा।'
+                  : 'अपने कस्टम हायरिंग सेंटर या खुद के ट्रैक्टर/हार्वेस्टर को किराए हेतु लिस्ट करने के लिए नीचे बटन दबाएं।'}
+              </Typography>
+              <Button
+                variant="contained"
+                size="small"
+                startIcon={<AddCircleIcon />}
+                onClick={() => setOpenAddMachineryModal(true)}
+                sx={{
+                  bgcolor: '#1b5e20',
+                  fontWeight: 800,
+                  fontSize: '0.78rem',
+                  borderRadius: '10px',
+                  px: 2.2,
+                  py: 0.8,
+                  textTransform: 'none',
+                  '&:hover': { bgcolor: '#125420' }
+                }}
+              >
+                + {isChhattisgarhi ? 'नवा मशीन जोड़व' : 'नई मशीन जोड़ें'}
+              </Button>
+            </Paper>
+          ) : (
+            <Grid container spacing={1.5}>
+              {filteredMachinery.map((item) => (
+                <Grid item xs={12} sm={6} md={4} key={item.id} sx={{ display: 'flex' }}>
+                  <Card
+                    className="touch-card"
+                    sx={{
+                      borderRadius: '16px',
+                      border: '1.2px solid #c8e6c9',
+                      bgcolor: '#ffffff',
+                      width: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      boxShadow: '0 2px 8px rgba(27, 94, 32, 0.04)',
+                      transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                      '&:hover': {
+                        boxShadow: '0 6px 18px rgba(27, 94, 32, 0.1)',
+                        borderColor: '#81c784'
+                      }
+                    }}
+                  >
+                    <CardContent sx={{ p: 1.8, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+                      <Box>
+                        {/* Top Header */}
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1 }}>
+                          <Box>
+                            <Chip
+                              label={item.category}
+                              size="small"
+                              sx={{ bgcolor: '#e8f5e9', color: '#1b5e20', fontWeight: 800, fontSize: '0.66rem', mb: 0.4, borderRadius: '6px' }}
+                            />
+                            <Typography variant="subtitle1" sx={{ fontWeight: 900, color: '#0f172a', fontSize: '0.98rem', lineHeight: 1.25 }}>
+                              {item.title}
+                            </Typography>
+                            <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
+                              📍 {item.location} • {item.contactName}
+                            </Typography>
+                          </Box>
+
+                          <Paper
+                            elevation={0}
+                            sx={{
+                              p: 0.6,
+                              px: 1,
+                              borderRadius: '10px',
+                              background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
+                              border: '1px solid #86efac',
+                              textAlign: 'right'
+                            }}
+                          >
+                            <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#166534', fontSize: '0.94rem', lineHeight: 1.1 }}>
+                              {item.rate}
+                            </Typography>
+                            <Typography variant="caption" sx={{ color: '#15803d', fontSize: '0.64rem', fontWeight: 700 }}>
+                              किराया दर
+                            </Typography>
+                          </Paper>
                         </Box>
 
-                        <Paper
-                          elevation={0}
-                          sx={{
-                            p: 0.6,
-                            px: 1,
-                            borderRadius: '10px',
-                            background: 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)',
-                            border: '1px solid #86efac',
-                            textAlign: 'right'
-                          }}
-                        >
-                          <Typography variant="subtitle2" sx={{ fontWeight: 900, color: '#166534', fontSize: '0.94rem', lineHeight: 1.1 }}>
-                            {item.rate}
-                          </Typography>
-                          <Typography variant="caption" sx={{ color: '#15803d', fontSize: '0.64rem', fontWeight: 700 }}>
-                            किराया दर
-                          </Typography>
-                        </Paper>
+                        {/* Features Wrap */}
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6, mb: 1.2 }}>
+                          {Array.isArray(item.features) && item.features.map((feat, i) => (
+                            <Chip
+                              key={i}
+                              icon={<CheckCircleIcon sx={{ fontSize: '12px !important', color: '#16a34a' }} />}
+                              label={feat}
+                              size="small"
+                              sx={{ bgcolor: '#f8fafc', fontSize: '0.68rem', height: 22, border: '1px solid #e2e8f0', borderRadius: '6px' }}
+                            />
+                          ))}
+                        </Box>
                       </Box>
 
-                      {/* Features Wrap */}
-                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.6, mb: 1.2 }}>
-                        {Array.isArray(item.features) && item.features.map((feat, i) => (
-                          <Chip
-                            key={i}
-                            icon={<CheckCircleIcon sx={{ fontSize: '12px !important', color: '#16a34a' }} />}
-                            label={feat}
+                      {/* Action Row */}
+                      <Box sx={{ pt: 1, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 0.8 }}>
+                        <Chip
+                          label={item.operatorIncluded ? '✅ चालक सहित' : 'केवल मशीन'}
+                          size="small"
+                          sx={{ bgcolor: '#f1f8e9', color: '#2e7d32', fontWeight: 800, fontSize: '0.66rem', height: 22, borderRadius: '6px' }}
+                        />
+
+                        <Box sx={{ display: 'flex', gap: 0.8 }}>
+                          <Button
+                            variant="outlined"
                             size="small"
-                            sx={{ bgcolor: '#f8fafc', fontSize: '0.68rem', height: 22, border: '1px solid #e2e8f0', borderRadius: '6px' }}
-                          />
-                        ))}
+                            startIcon={<WhatsAppIcon sx={{ color: '#25D366', fontSize: 15 }} />}
+                            onClick={() => {
+                              const msg = isChhattisgarhi
+                                ? `प्रणाम, मोला कस्टम हायरिंग सेंटर ले (${item.title} - ${item.rate}) रेंटल बर जानकारी अउ बुकिंग करना हे।`
+                               : `नमस्ते, मुझे कस्टम हायरिंग सेंटर से (${item.title} - ${item.rate}) रेंटल हेतु जानकारी व बुकिंग मार्गदर्शन चाहिए।`;
+                              openNativeWhatsApp(item.isHelpline ? '' : item.phone, msg);
+                            }}
+                            sx={{
+                              borderColor: '#25D366',
+                              color: '#128C7E',
+                              fontSize: '0.72rem',
+                              fontWeight: 800,
+                              borderRadius: '8px',
+                              py: 0.4,
+                              px: 1,
+                              textTransform: 'none',
+                              '&:hover': { bgcolor: '#e8f5e9', borderColor: '#128C7E' }
+                            }}
+                          >
+                            व्हाट्सएप
+                          </Button>
+
+                          <Button
+                            variant="contained"
+                            size="small"
+                            startIcon={<CallIcon sx={{ fontSize: 14 }} />}
+                            onClick={() => openNativeDialer(item.phone)}
+                            sx={{
+                              bgcolor: '#1b5e20',
+                              color: '#ffffff',
+                              fontSize: '0.72rem',
+                              fontWeight: 800,
+                              borderRadius: '8px',
+                              py: 0.4,
+                              px: 1.1,
+                              textTransform: 'none',
+                              '&:hover': { bgcolor: '#125420' }
+                            }}
+                          >
+                            कॉल करें
+                          </Button>
+                        </Box>
                       </Box>
-                    </Box>
-
-                    {/* Action Row */}
-                    <Box sx={{ pt: 1, borderTop: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 0.8 }}>
-                      <Chip
-                        label={item.operatorIncluded ? '✅ चालक सहित' : 'केवल मशीन'}
-                        size="small"
-                        sx={{ bgcolor: '#f1f8e9', color: '#2e7d32', fontWeight: 800, fontSize: '0.66rem', height: 22, borderRadius: '6px' }}
-                      />
-
-                      <Box sx={{ display: 'flex', gap: 0.8 }}>
-                        <Button
-                          variant="outlined"
-                          size="small"
-                          startIcon={<WhatsAppIcon sx={{ color: '#25D366', fontSize: 15 }} />}
-                          onClick={() => {
-                            const msg = isChhattisgarhi
-                              ? `प्रणाम, मोला कस्टम हायरिंग सेंटर ले (${item.title} - ${item.rate}) रेंटल बर जानकारी अउ बुकिंग करना हे।`
-                              : `नमस्ते, मुझे कस्टम हायरिंग सेंटर से (${item.title} - ${item.rate}) रेंटल हेतु जानकारी व बुकिंग मार्गदर्शन चाहिए।`;
-                            openNativeWhatsApp(item.isHelpline ? '' : item.phone, msg);
-                          }}
-                          sx={{
-                            borderColor: '#25D366',
-                            color: '#128C7E',
-                            fontSize: '0.72rem',
-                            fontWeight: 800,
-                            borderRadius: '8px',
-                            py: 0.4,
-                            px: 1,
-                            textTransform: 'none',
-                            '&:hover': { bgcolor: '#e8f5e9', borderColor: '#128C7E' }
-                          }}
-                        >
-                          व्हाट्सएप
-                        </Button>
-
-                        <Button
-                          variant="contained"
-                          size="small"
-                          startIcon={<CallIcon sx={{ fontSize: 14 }} />}
-                          onClick={() => { openNativeDialer(item.phone); }}
-                          sx={{
-                            bgcolor: '#1b5e20',
-                            color: '#ffffff',
-                            fontSize: '0.72rem',
-                            fontWeight: 800,
-                            borderRadius: '8px',
-                            py: 0.4,
-                            px: 1.2,
-                            textTransform: 'none',
-                            '&:hover': { bgcolor: '#125420' }
-                          }}
-                        >
-                          कॉल करें
-                        </Button>
-                      </Box>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
+                    </CardContent>
+                  </Card>
+                </Grid>
+              ))}
+            </Grid>
+          )}
         </Box>
       )}
 
@@ -742,112 +784,154 @@ export const ChaupalTab = () => {
             </Button>
           </Box>
 
-          {/* Q&A Cards Grid */}
-          <Grid container spacing={1.5}>
-            {filteredQuestions.map((q) => (
-              <Grid item xs={12} md={6} key={q.id} sx={{ display: 'flex' }}>
-                <Card
-                  className="touch-card"
-                  sx={{
-                    borderRadius: '16px',
-                    border: '1px solid #e2e8f0',
-                    bgcolor: '#ffffff',
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
-                    transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                    '&:hover': { boxShadow: '0 6px 16px rgba(0,0,0,0.06)' }
-                  }}
-                >
-                  <CardContent sx={{ p: 1.8, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
-                    <Box>
-                      {/* Top Bar */}
-                      <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
-                          <Chip
-                            label={q.crop}
+          {/* Q&A Cards Grid or Clean Empty State */}
+          {filteredQuestions.length === 0 ? (
+            <Paper
+              elevation={0}
+              sx={{
+                p: 4,
+                textAlign: 'center',
+                borderRadius: '16px',
+                border: '1.5px dashed #cbd5e1',
+                bgcolor: '#f8fafc',
+                my: 2
+              }}
+            >
+              <Typography sx={{ fontSize: '2.5rem', mb: 1 }}>💬</Typography>
+              <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#334155', mb: 0.5 }}>
+                {isChhattisgarhi ? 'चौपाल म अभी कोनो सवाल नइ हे' : 'चौपाल में अभी कोई प्रश्न नहीं है'}
+              </Typography>
+              <Typography variant="body2" sx={{ color: '#64748b', fontSize: '0.82rem', mb: 2, maxWidth: 360, mx: 'auto' }}>
+                {isChhattisgarhi
+                  ? 'अपन खेती-किसानी से जुड़े कोनो भी सवाल पूछव, कृषि वैज्ञानिक अऊ किसान संगी जवाब दिहीं।'
+                  : 'अपनी खेती-किसानी से संबंधित कोई भी सवाल पूछें, कृषि विशेषज्ञ और साथी किसान समाधान देंगे।'}
+              </Typography>
+              <Button
+                variant="contained"
+                size="small"
+                startIcon={<AddCircleIcon />}
+                onClick={() => setOpenAskModal(true)}
+                sx={{
+                  bgcolor: '#1b5e20',
+                  fontWeight: 800,
+                  fontSize: '0.78rem',
+                  borderRadius: '10px',
+                  px: 2.2,
+                  py: 0.8,
+                  textTransform: 'none',
+                  '&:hover': { bgcolor: '#125420' }
+                }}
+              >
+                + {isChhattisgarhi ? 'नवा सवाल पूछव' : 'पहला सवाल पूछें'}
+              </Button>
+            </Paper>
+          ) : (
+            <Grid container spacing={1.5}>
+              {filteredQuestions.map((q) => (
+                <Grid item xs={12} md={6} key={q.id} sx={{ display: 'flex' }}>
+                  <Card
+                    className="touch-card"
+                    sx={{
+                      borderRadius: '16px',
+                      border: '1px solid #e2e8f0',
+                      bgcolor: '#ffffff',
+                      width: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      justifyContent: 'space-between',
+                      boxShadow: '0 2px 8px rgba(15, 23, 42, 0.04)',
+                      transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
+                      '&:hover': { boxShadow: '0 6px 16px rgba(0,0,0,0.06)' }
+                    }}
+                  >
+                    <CardContent sx={{ p: 1.8, display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+                      <Box>
+                        {/* Top Bar */}
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.8 }}>
+                            <Chip
+                              label={q.crop}
+                              size="small"
+                              sx={{ bgcolor: '#e0f2fe', color: '#0369a1', fontWeight: 800, fontSize: '0.68rem', height: 22, borderRadius: '6px' }}
+                            />
+                            <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
+                              {q.author} • {q.time}
+                            </Typography>
+                          </Box>
+
+                          <IconButton
                             size="small"
-                            sx={{ bgcolor: '#e0f2fe', color: '#0369a1', fontWeight: 800, fontSize: '0.68rem', height: 22, borderRadius: '6px' }}
-                          />
-                          <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-                            {q.author} • {q.time}
-                          </Typography>
+                            onClick={() => speakText(`${q.question}. समाधान: ${q.bestAnswer}`)}
+                            sx={{ color: '#166534', bgcolor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', p: 0.5 }}
+                          >
+                            <VolumeUpIcon sx={{ fontSize: 15 }} />
+                          </IconButton>
                         </Box>
 
-                        <IconButton
-                          size="small"
-                          onClick={() => speakText(`${q.question}. समाधान: ${q.bestAnswer}`)}
-                          sx={{ color: '#166534', bgcolor: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', p: 0.5 }}
+                        {/* Question Text */}
+                        <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#0f172a', fontSize: '0.92rem', mb: 1.2, lineHeight: 1.35 }}>
+                          ❓ {q.question}
+                        </Typography>
+
+                        {/* Verified Answer Paper */}
+                        <Paper
+                          elevation={0}
+                          sx={{
+                            p: 1.2,
+                            bgcolor: '#f0fdf4',
+                            border: '1.2px solid #bbf7d0',
+                            borderRadius: '12px',
+                            mb: 1
+                          }}
                         >
-                          <VolumeUpIcon sx={{ fontSize: 15 }} />
-                        </IconButton>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, mb: 0.3 }}>
+                            <VerifiedIcon sx={{ color: '#16a34a', fontSize: 16 }} />
+                            <Typography variant="caption" sx={{ fontWeight: 800, color: '#166534', fontSize: '0.74rem' }}>
+                              कृषि वैज्ञानिक समाधान:
+                            </Typography>
+                          </Box>
+                          <Typography variant="body2" sx={{ color: '#1e293b', fontSize: '0.8rem', lineHeight: 1.45 }}>
+                            {q.bestAnswer || (q.replies && q.replies[q.replies.length - 1]?.text) || 'समाधान प्रक्रियाधीन है।'}
+                          </Typography>
+                        </Paper>
                       </Box>
 
-                      {/* Question Text */}
-                      <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#0f172a', fontSize: '0.92rem', mb: 1.2, lineHeight: 1.35 }}>
-                        ❓ {q.question}
-                      </Typography>
-
-                      {/* Verified Answer Paper */}
-                      <Paper
-                        elevation={0}
-                        sx={{
-                          p: 1.2,
-                          bgcolor: '#f0fdf4',
-                          border: '1.2px solid #bbf7d0',
-                          borderRadius: '12px',
-                          mb: 1
-                        }}
-                      >
-                        <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.6, mb: 0.3 }}>
-                          <VerifiedIcon sx={{ color: '#16a34a', fontSize: 16 }} />
-                          <Typography variant="caption" sx={{ fontWeight: 800, color: '#166534', fontSize: '0.74rem' }}>
-                            कृषि वैज्ञानिक समाधान:
-                          </Typography>
-                        </Box>
-                        <Typography variant="body2" sx={{ color: '#1e293b', fontSize: '0.8rem', lineHeight: 1.45 }}>
-                          {q.bestAnswer || (q.replies && q.replies[q.replies.length - 1]?.text) || 'समाधान प्रक्रियाधीन है।'}
+                      {/* Bottom Action */}
+                      <Box sx={{ pt: 0.8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.7rem' }}>
+                          {q.answersCount || (q.replies?.length ?? 1)} उत्तर दर्ज
                         </Typography>
-                      </Paper>
-                    </Box>
 
-                    {/* Bottom Action */}
-                    <Box sx={{ pt: 0.8, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.7rem' }}>
-                        {q.answersCount || (q.replies?.length ?? 1)} उत्तर दर्ज
-                      </Typography>
-
-                      <Button
-                        size="small"
-                        variant="outlined"
-                        startIcon={<ReplyIcon sx={{ fontSize: 15 }} />}
-                        onClick={() => {
-                          setSelectedQuestionForReply(q);
-                          setReplyForm({ author: activeFarmer?.name || '', role: 'किसान भाई', text: '' });
-                          setOpenReplyModal(true);
-                        }}
-                        sx={{
-                          color: '#1b5e20',
-                          borderColor: '#a5d6a7',
-                          fontSize: '0.72rem',
-                          fontWeight: 800,
-                          borderRadius: '8px',
-                          py: 0.3,
-                          px: 1.2,
-                          textTransform: 'none',
-                          '&:hover': { bgcolor: '#e8f5e9', borderColor: '#2e7d32' }
-                        }}
-                      >
-                        उत्तर लिखें
-                      </Button>
-                    </Box>
-                  </CardContent>
-                </Card>
-              </Grid>
-            ))}
-          </Grid>
+                        <Button
+                          size="small"
+                          variant="outlined"
+                          startIcon={<ReplyIcon sx={{ fontSize: 15 }} />}
+                          onClick={() => {
+                            setSelectedQuestionForReply(q);
+                            setReplyForm({ author: activeFarmer?.name || '', role: 'किसान भाई', text: '' });
+                            setOpenReplyModal(true);
+                          }}
+                          sx={{
+                            color: '#1b5e20',
+                            borderColor: '#a5d6a7',
+                            fontSize: '0.72rem',
+                            fontWeight: 800,
+                            borderRadius: '8px',
+                            py: 0.3,
+                            px: 1.2,
+                            textTransform: 'none',
+                            '&:hover': { bgcolor: '#e8f5e9', borderColor: '#2e7d32' }
+                          }}
+                        >
+                          उत्तर लिखें
+                        </Button>
+                      </Box>
+                    </CardContent>
+                  </Card>
+                </Grid>
+              ))}
+            </Grid>
+          )}
         </Box>
       )}
 

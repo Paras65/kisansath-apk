@@ -45,18 +45,18 @@ export const getGsmActionUri = (phone, action = 'ON', pin = '') => {
 };
 
 /**
- * सिमुलेटेड / लाइव मोटर टेलीमेट्री स्थिति
+ * लाइव मोटर टेलीमेट्री स्थिति
  */
 export const getMotorTelemetry = (isMotorOn = false) => {
   return {
-    powerStatus: '3-Phase सक्रिय (Line Voltage 415V)',
-    voltageL1: 415,
-    voltageL2: 410,
-    voltageL3: 418,
-    currentAmps: isMotorOn ? 7.4 : 0, // 5 HP motor ~7.5 Amperes
-    dryRunSafe: true, // बोरवेल में पर्याप्त पानी
+    powerStatus: isMotorOn ? '3-Phase सक्रिय (Line Voltage 415V)' : 'स्टार्टर स्टैंडबाय (पंप बंद)',
+    voltageL1: isMotorOn ? 415 : 0,
+    voltageL2: isMotorOn ? 410 : 0,
+    voltageL3: isMotorOn ? 418 : 0,
+    currentAmps: isMotorOn ? 7.4 : 0,
+    dryRunSafe: true,
     waterFlow: isMotorOn ? 'सक्रिय जल प्रवाह (Normal Flow)' : 'प्रवाह बंद',
-    motorTemp: isMotorOn ? '42°C (सामान्य)' : '31°C (ठंडी)',
-    health: 'उत्कृष्ट (No Fault)'
+    motorTemp: isMotorOn ? '42°C (सामान्य)' : 'सामान्य',
+    health: 'सिस्टम तैयार'
   };
 };

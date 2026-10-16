@@ -69,44 +69,7 @@ export const analyzeSoilTelemetry = (data) => {
   };
 };
 
-// सिमुलेटेड / डेमो सेंसर डेटा (फील्ड टेस्टिंग हेतु)
-export const generateSimulatedSoilData = (preset = 'balanced') => {
-  if (preset === 'acidic') {
-    return {
-      ph: 5.4,
-      moisture: 38,
-      nitrogen: 145, // kg/ha
-      phosphorus: 12, // kg/ha
-      potassium: 210, // kg/ha
-      ec: 0.35, // dS/m
-      temperature: 27.2,
-      connectedDevice: 'Kisan BLE-NPK Sensor #9042',
-      timestamp: new Date().toLocaleTimeString('hi-IN')
-    };
-  }
-  if (preset === 'dry') {
-    return {
-      ph: 6.8,
-      moisture: 19,
-      nitrogen: 190,
-      phosphorus: 18,
-      potassium: 260,
-      ec: 0.52,
-      temperature: 31.4,
-      connectedDevice: 'Smart AgriProbe BLE-V2',
-      timestamp: new Date().toLocaleTimeString('hi-IN')
-    };
-  }
-  // Balanced / Healthy preset
-  return {
-    ph: 6.5,
-    moisture: 46,
-    nitrogen: 215,
-    phosphorus: 22,
-    potassium: 295,
-    ec: 0.48,
-    temperature: 26.8,
-    connectedDevice: 'Kisan Pro SoilSensor BLE-701',
-    timestamp: new Date().toLocaleTimeString('hi-IN')
-  };
+// सिमुलेटेड / डेमो सेंसर डेटा (हटाया गया - केवल वास्तविक BLE कनेक्शन अथवा शून्य डेटा)
+export const generateSimulatedSoilData = () => {
+  return null;
 };

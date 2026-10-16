@@ -58,18 +58,13 @@ export const LoggedInNativeDashboard = ({
   setOpenTokenGuide = () => {}
 }) => {
   const safePlots = Array.isArray(farmerPlots) ? farmerPlots : [];
-  const farmerAcres = Number(activeFarmer?.totalAcres || activeFarmer?.totalLandAcres || activeFarmer?.acres) || (safePlots.reduce((sum, p) => sum + (Number(p?.areaAcres) || 0), 0)) || 1.0;
-  const activePlot = (safePlots && safePlots.length > 0) ? (safePlots[selectedPlotIndex] || safePlots[0]) : {
-    name: isChhattisgarhi ? 'खेत 1' : 'खेत 1',
-    crop: 'धान',
-    variety: 'महामाया',
-    areaAcres: farmerAcres,
-    sowDate: '2026-07-15'
-  };
-  const activePlotAnalysis = analyzePlotLifecycle(activePlot || {}, weather || {});
+  const farmerAcres = Number(activeFarmer?.totalAcres || activeFarmer?.totalLandAcres || activeFarmer?.acres) || (safePlots.reduce((sum, p) => sum + (Number(p?.areaAcres) || 0), 0)) || 0;
+  const activePlot = (safePlots && safePlots.length > 0) ? (safePlots[selectedPlotIndex] || safePlots[0]) : null;
+  const activePlotAnalysis = activePlot ? analyzePlotLifecycle(activePlot, weather || {}) : null;
   const paddyProcurement = calculatePaddyProcurement(farmerAcres, appConfig.paddyScheme?.maxQuintalsPerAcre || 21);
   const totalPaddyQtl = paddyProcurement.maxQuintals;
   const totalMspPayout = paddyProcurement.totalPayout;
+
 
   return (
     <Box sx={{ width: '100%' }}>
@@ -307,9 +302,9 @@ export const LoggedInNativeDashboard = ({
               <AgricultureIcon sx={{ fontSize: 22 }} />
             </Box>
             <Chip
-              label={`${safePlots.length || 1} ${isChhattisgarhi ? 'फसल चालू' : 'फसल सक्रिय'}`}
+              label={`${safePlots.length} ${isChhattisgarhi ? 'फसल चालू' : 'फसल सक्रिय'}`}
               size="small"
-              sx={{ bgcolor: '#dcfce7', color: '#166534', fontWeight: 800, fontSize: '0.65rem', height: 20 }}
+              sx={{ bgcolor: safePlots.length > 0 ? '#dcfce7' : '#f1f5f9', color: safePlots.length > 0 ? '#166534' : '#64748b', fontWeight: 800, fontSize: '0.65rem', height: 20 }}
             />
           </Box>
           <Box>
@@ -317,10 +312,10 @@ export const LoggedInNativeDashboard = ({
               {isChhattisgarhi ? 'सक्रिय फसलें अऊ रकबा' : 'सक्रिय फसलें व कुल रकबा'}
             </Typography>
             <Typography variant="h6" sx={{ fontWeight: 900, color: '#0f172a', fontSize: '1.08rem', lineHeight: 1.25, mt: 0.2 }}>
-              {farmerAcres} एकड़ ({safePlots.length || 1} फसल)
+              {farmerAcres > 0 ? `${farmerAcres} एकड़` : (isChhattisgarhi ? 'कोई रकबा नहीं' : 'शून्य रकबा')} ({safePlots.length} {isChhattisgarhi ? 'फसल' : 'फसल'})
             </Typography>
             <Typography variant="caption" sx={{ color: '#16a34a', fontWeight: 700, fontSize: '0.68rem', mt: 0.4, display: 'flex', alignItems: 'center', gap: 0.4 }}>
-              🌾 {activePlot?.crop || 'धान'} ({activePlot?.sowDate ? 'सक्रिय' : 'कैलेंडर'}) →
+              {safePlots.length > 0 ? `🌾 ${activePlot?.crop || 'धान'} (${activePlot?.sowDate ? 'सक्रिय' : 'कैलेंडर'}) →` : `🌾 + ${isChhattisgarhi ? 'नई फसल जोड़व' : 'नई फसल जोड़ें'} →`}
             </Typography>
           </Box>
         </Paper>
@@ -579,107 +574,145 @@ export const LoggedInNativeDashboard = ({
               </Box>
             )}
 
-            {/* Stage Visual Timeline Box */}
-            <Box
-              sx={{
-                p: 1.8,
-                borderRadius: 3,
-                bgcolor: '#f0fdf4',
-                border: '1.5px solid #bbf7d0',
-                mb: 1.8
-              }}
-            >
-              <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1, flexWrap: 'wrap', gap: 1 }}>
-                <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#166534', fontSize: '0.94rem' }}>
-                  🌾 {activePlot.name || 'खेत 1'} ({activePlotAnalysis.cropRule?.name || activePlot.crop || 'धान'}{activePlot.variety ? ` - ${activePlot.variety}` : ''}) — {activePlot.areaAcres || farmerAcres} एकड़
-                </Typography>
-                <Chip
-                  label={`⏱️ ${isChhattisgarhi ? (activePlotAnalysis.dayLabelCg || activePlotAnalysis.dayLabel) : activePlotAnalysis.dayLabel}`}
-                  size="small"
-                  sx={{ bgcolor: '#dcfce7', color: '#166534', fontWeight: 800, fontSize: '0.7rem', height: 22 }}
-                />
-              </Box>
-
-              {/* 5-Step Visual Checkpoints Progression */}
-              <Box sx={{ position: 'relative', my: 2.2, px: 1 }}>
-                <Box sx={{ position: 'absolute', top: 14, left: 24, right: 24, height: 4, bgcolor: '#cbd5e1', zIndex: 1, borderRadius: 2 }} />
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    top: 14,
-                    left: 24,
-                    width: `${Math.min(Math.max(activePlotAnalysis.progressPercent || 35, 10), 92)}%`,
-                    height: 4,
-                    bgcolor: '#16a34a',
-                    zIndex: 2,
-                    borderRadius: 2,
-                    transition: 'width 0.4s ease'
-                  }}
-                />
-
-                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 3 }}>
-                  {[
-                    { label: isChhattisgarhi ? 'बोवाई/रोपाई' : 'बुआई/रोपाई', minP: 0, doneP: 20 },
-                    { label: isChhattisgarhi ? 'कल्ले फूटना' : 'कल्ले फूटना', minP: 20, doneP: 45 },
-                    { label: isChhattisgarhi ? 'गभोट/फूल' : 'गभोट/फूल', minP: 45, doneP: 70 },
-                    { label: isChhattisgarhi ? 'दूधिया/बाली' : 'दूधिया/बाली', minP: 70, doneP: 90 },
-                    { label: isChhattisgarhi ? 'कटाई अऊ मंडी' : 'कटाई व मंडी', minP: 90, doneP: 100 }
-                  ].map((step, sIdx) => {
-                    const pct = activePlotAnalysis.progressPercent || 35;
-                    const isDone = pct >= step.doneP;
-                    const isActive = pct >= step.minP && pct < step.doneP;
-                    return (
-                      <Box key={sIdx} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>
-                        <Box
-                          sx={{
-                            width: 28,
-                            height: 28,
-                            borderRadius: '50%',
-                            bgcolor: isDone ? '#16a34a' : '#ffffff',
-                            color: isDone ? '#ffffff' : (isActive ? '#16a34a' : '#64748b'),
-                            border: `3px solid ${isDone ? '#16a34a' : (isActive ? '#16a34a' : '#cbd5e1')}`,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '0.7rem',
-                            fontWeight: 900,
-                            boxShadow: isActive ? '0 0 0 4px rgba(22, 163, 74, 0.2)' : 'none'
-                          }}
-                        >
-                          {isDone ? '✓' : sIdx + 1}
-                        </Box>
-                        <Typography variant="caption" sx={{ fontSize: '0.66rem', fontWeight: isActive ? 800 : 700, color: isActive ? '#166534' : '#64748b', whiteSpace: 'nowrap' }}>
-                          {step.label}
-                        </Typography>
-                      </Box>
-                    );
-                  })}
-                </Box>
-              </Box>
-
-              {/* Today's Recommended Action Box */}
+            {/* Stage Visual Timeline Box or Empty Onboarding Card */}
+            {!activePlot || !activePlotAnalysis ? (
               <Box
                 sx={{
-                  p: 1.4,
-                  borderRadius: 2.5,
-                  bgcolor: '#ffffff',
-                  border: '1px solid #bbf7d0',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: 1
+                  p: 3,
+                  textAlign: 'center',
+                  borderRadius: 3,
+                  bgcolor: '#f8fafc',
+                  border: '1.5px dashed #86efac',
+                  mb: 1.8
                 }}
               >
-                <Typography sx={{ fontSize: '1.1rem', lineHeight: 1 }}>💡</Typography>
-                <Box>
-                  <Typography variant="caption" sx={{ color: '#166534', fontWeight: 800, fontSize: '0.78rem', display: 'block' }}>
-                    {isChhattisgarhi ? `आज के जरूरी काम (${activeFarmer.name || 'किसान साथी'} बर):` : `आज का आवश्यक कृषि कार्य (${activeFarmer.name || 'किसान साथी'} के लिए):`}
+                <Typography sx={{ fontSize: '2.4rem', mb: 1 }}>🌱</Typography>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#166534', mb: 0.5 }}>
+                  {isChhattisgarhi ? 'अपन पहली फसल जोड़व' : 'अपनी पहली फसल जोड़ें'}
+                </Typography>
+                <Typography variant="body2" sx={{ color: '#64748b', fontSize: '0.82rem', mb: 2, maxWidth: 380, mx: 'auto' }}>
+                  {isChhattisgarhi
+                    ? 'फसल जोड़े के बाद ओकर बुआई तारीख से लेकर खाद-दवाई अऊ मंडी बेचे तक के सब जानकारी लाइव दिखही।'
+                    : 'फसल जोड़ने के बाद बुआई तारीख से लेकर खाद-पानी और मंडी बिक्री तक की पूरी समय-सारणी लाइव दिखाई देगी।'}
+                </Typography>
+                <Button
+                  variant="contained"
+                  size="small"
+                  onClick={() => setOpenMeraKhet(true)}
+                  sx={{
+                    borderRadius: 2.5,
+                    fontWeight: 800,
+                    bgcolor: '#16a34a',
+                    px: 2.5,
+                    py: 0.8,
+                    '&:hover': { bgcolor: '#15803d' }
+                  }}
+                >
+                  + {isChhattisgarhi ? 'नवा फसल जोड़व' : 'नई फसल जोड़ें'}
+                </Button>
+              </Box>
+            ) : (
+              <Box
+                sx={{
+                  p: 1.8,
+                  borderRadius: 3,
+                  bgcolor: '#f0fdf4',
+                  border: '1.5px solid #bbf7d0',
+                  mb: 1.8
+                }}
+              >
+                <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1, flexWrap: 'wrap', gap: 1 }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#166534', fontSize: '0.94rem' }}>
+                    🌾 {activePlot.name || 'खेत 1'} ({activePlotAnalysis.cropRule?.name || activePlot.crop || 'धान'}{activePlot.variety ? ` - ${activePlot.variety}` : ''}) — {activePlot.areaAcres || farmerAcres} एकड़
                   </Typography>
-                  <Typography variant="caption" sx={{ color: '#14532d', fontSize: '0.76rem', lineHeight: 1.4, display: 'block', mt: 0.2 }}>
-                    {activePlotAnalysis.currentStage?.task || (isChhattisgarhi ? 'खेत के रोज देखरेख करव अऊ उचित नमी बना के रखव।' : 'खेत की नियमित निगरानी करें और उचित नमी बनाए रखें।')}
-                  </Typography>
+                  <Chip
+                    label={`⏱️ ${isChhattisgarhi ? (activePlotAnalysis.dayLabelCg || activePlotAnalysis.dayLabel) : activePlotAnalysis.dayLabel}`}
+                    size="small"
+                    sx={{ bgcolor: '#dcfce7', color: '#166534', fontWeight: 800, fontSize: '0.7rem', height: 22 }}
+                  />
+                </Box>
+
+                {/* 5-Step Visual Checkpoints Progression */}
+                <Box sx={{ position: 'relative', my: 2.2, px: 1 }}>
+                  <Box sx={{ position: 'absolute', top: 14, left: 24, right: 24, height: 4, bgcolor: '#cbd5e1', zIndex: 1, borderRadius: 2 }} />
+                  <Box
+                    sx={{
+                      position: 'absolute',
+                      top: 14,
+                      left: 24,
+                      width: `${Math.min(Math.max(activePlotAnalysis.progressPercent || 35, 10), 92)}%`,
+                      height: 4,
+                      bgcolor: '#16a34a',
+                      zIndex: 2,
+                      borderRadius: 2,
+                      transition: 'width 0.4s ease'
+                    }}
+                  />
+
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'relative', zIndex: 3 }}>
+                    {[
+                      { label: isChhattisgarhi ? 'बोवाई/रोपाई' : 'बुआई/रोपाई', minP: 0, doneP: 20 },
+                      { label: isChhattisgarhi ? 'कल्ले फूटना' : 'कल्ले फूटना', minP: 20, doneP: 45 },
+                      { label: isChhattisgarhi ? 'गभोट/फूल' : 'गभोट/फूल', minP: 45, doneP: 70 },
+                      { label: isChhattisgarhi ? 'दूधिया/बाली' : 'दूधिया/बाली', minP: 70, doneP: 90 },
+                      { label: isChhattisgarhi ? 'कटाई अऊ मंडी' : 'कटाई व मंडी', minP: 90, doneP: 100 }
+                    ].map((step, sIdx) => {
+                      const pct = activePlotAnalysis.progressPercent || 35;
+                      const isDone = pct >= step.doneP;
+                      const isActive = pct >= step.minP && pct < step.doneP;
+                      return (
+                        <Box key={sIdx} sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 0.5 }}>
+                          <Box
+                            sx={{
+                              width: 28,
+                              height: 28,
+                              borderRadius: '50%',
+                              bgcolor: isDone ? '#16a34a' : '#ffffff',
+                              color: isDone ? '#ffffff' : (isActive ? '#16a34a' : '#64748b'),
+                              border: `3px solid ${isDone ? '#16a34a' : (isActive ? '#16a34a' : '#cbd5e1')}`,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              fontSize: '0.7rem',
+                              fontWeight: 900,
+                              boxShadow: isActive ? '0 0 0 4px rgba(22, 163, 74, 0.2)' : 'none'
+                            }}
+                          >
+                            {isDone ? '✓' : sIdx + 1}
+                          </Box>
+                          <Typography variant="caption" sx={{ fontSize: '0.66rem', fontWeight: isActive ? 800 : 700, color: isActive ? '#166534' : '#64748b', whiteSpace: 'nowrap' }}>
+                            {step.label}
+                          </Typography>
+                        </Box>
+                      );
+                    })}
+                  </Box>
+                </Box>
+
+                {/* Today's Recommended Action Box */}
+                <Box
+                  sx={{
+                    p: 1.4,
+                    borderRadius: 2.5,
+                    bgcolor: '#ffffff',
+                    border: '1px solid #bbf7d0',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: 1
+                  }}
+                >
+                  <Typography sx={{ fontSize: '1.1rem', lineHeight: 1 }}>💡</Typography>
+                  <Box>
+                    <Typography variant="caption" sx={{ color: '#166534', fontWeight: 800, fontSize: '0.78rem', display: 'block' }}>
+                      {isChhattisgarhi ? `आज के जरूरी काम (${activeFarmer?.name || 'किसान साथी'} बर):` : `आज का आवश्यक कृषि कार्य (${activeFarmer?.name || 'किसान साथी'} के लिए):`}
+                    </Typography>
+                    <Typography variant="caption" sx={{ color: '#14532d', fontSize: '0.76rem', lineHeight: 1.4, display: 'block', mt: 0.2 }}>
+                      {activePlotAnalysis.currentStage?.task || (isChhattisgarhi ? 'खेत के रोज देखरेख करव अऊ उचित नमी बना के रखव।' : 'खेत की नियमित निगरानी करें और उचित नमी बनाए रखें।')}
+                    </Typography>
+                  </Box>
                 </Box>
               </Box>
-            </Box>
+            )}
 
             {/* Quick Action Navigation Buttons */}
             <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
@@ -723,7 +756,7 @@ export const LoggedInNativeDashboard = ({
                   '&:hover': { bgcolor: '#e0f2fe', borderColor: '#38bdf8' }
                 }}
               >
-                🧮 {activePlot.areaAcres || farmerAcres} {isChhattisgarhi ? 'एकड़ के सटीक खाद हिसाब' : 'एकड़ का सटीक खाद हिसाब'}
+                🧮 {activePlot?.areaAcres || farmerAcres} {isChhattisgarhi ? 'एकड़ के सटीक खाद हिसाब' : 'एकड़ का सटीक खाद हिसाब'}
               </Button>
             </Box>
           </Card>
@@ -806,7 +839,7 @@ export const LoggedInNativeDashboard = ({
                       />
                     </Box>
                     <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.74rem', display: 'block', mt: 0.2 }}>
-                      {deviceRegistry?.motor?.phone ? `SIM: +91 ${deviceRegistry.motor.phone}` : 'SIM: +91 98270-XXXXX'} • 3-फेज बिजली उपलब्ध • ऑटो कट-ऑफ सक्रिय
+                      {deviceRegistry?.motor?.phone ? `SIM: +91 ${deviceRegistry.motor.phone}` : (isChhattisgarhi ? 'सिम नंबर दर्ज नइये' : 'सिम नंबर दर्ज नहीं')} • 3-फेज बिजली उपलब्ध • ऑटो कट-ऑफ
                     </Typography>
                   </Box>
                 </Box>
@@ -869,7 +902,9 @@ export const LoggedInNativeDashboard = ({
                       />
                     </Box>
                     <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.74rem', display: 'block', mt: 0.2 }}>
-                      मिट्टी नमी: {weather?.soilMoisture?.percentage || 44}% • pH: 6.8 • बैटरी: {deviceRegistry?.soilProbe?.battery || 88}% • अंतिम सिंक: आज
+                      {deviceRegistry?.soilProbe?.connected && deviceRegistry?.soilProbe?.lastReading
+                        ? `मिट्टी नमी: ${deviceRegistry.soilProbe.lastReading.moisture}% • pH: ${deviceRegistry.soilProbe.lastReading.ph} • बैटरी: ${deviceRegistry?.soilProbe?.battery || 100}%`
+                        : (weather?.soilMoisture?.percentage ? `अनुमानित मृदा नमी: ${weather.soilMoisture.percentage}% • प्रोब स्टैंडबाय` : 'प्रोब स्टैंडबाय • कनेक्ट करने हेतु टैप करें')}
                     </Typography>
                   </Box>
                 </Box>
