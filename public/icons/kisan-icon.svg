@@ -1,240 +1,300 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <!-- Background Outer Squircle 3D Gradient -->
+    <!-- Deep 3D Emerald Ambient Background -->
     <linearGradient id="bgGrad3D" x1="15%" y1="0%" x2="85%" y2="100%">
       <stop offset="0%" stop-color="#2e7d32"/>
-      <stop offset="35%" stop-color="#1b5e20"/>
-      <stop offset="85%" stop-color="#0e3d13"/>
-      <stop offset="100%" stop-color="#08260b"/>
+      <stop offset="38%" stop-color="#17521c"/>
+      <stop offset="82%" stop-color="#0a300e"/>
+      <stop offset="100%" stop-color="#041806"/>
     </linearGradient>
 
-    <!-- Top Gloss Rim Reflection -->
-    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
-      <stop offset="25%" stop-color="#a5d6a7" stop-opacity="0.3"/>
-      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.4"/>
-    </linearGradient>
+    <!-- Volumetric Radial Center Glow -->
+    <radialGradient id="centerSpotlight" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#4caf50" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#1b5e20" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#020e03" stop-opacity="0.55"/>
+    </radialGradient>
 
-    <!-- 3D Rising Sun / Morning Bloom -->
-    <radialGradient id="sunGlow" cx="50%" cy="40%" r="55%" fx="50%" fy="35%">
-      <stop offset="0%" stop-color="#fff9c4" stop-opacity="1"/>
-      <stop offset="25%" stop-color="#ffe082" stop-opacity="0.95"/>
-      <stop offset="55%" stop-color="#ffb300" stop-opacity="0.65"/>
-      <stop offset="80%" stop-color="#f57c00" stop-opacity="0.2"/>
+    <!-- 3D Golden Sun Corona -->
+    <radialGradient id="sunGlow" cx="50%" cy="46%" r="54%" fx="50%" fy="42%">
+      <stop offset="0%" stop-color="#fffde7" stop-opacity="1"/>
+      <stop offset="24%" stop-color="#ffe082" stop-opacity="0.95"/>
+      <stop offset="52%" stop-color="#ffb300" stop-opacity="0.62"/>
+      <stop offset="78%" stop-color="#e65100" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="#1b5e20" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- 3D Golden Grain Metallic Gradient -->
-    <linearGradient id="goldGrain3D" x1="20%" y1="0%" x2="90%" y2="100%">
-      <stop offset="0%" stop-color="#fffde7"/>
-      <stop offset="20%" stop-color="#fff59d"/>
-      <stop offset="50%" stop-color="#fbc02d"/>
-      <stop offset="80%" stop-color="#f57f17"/>
-      <stop offset="100%" stop-color="#b26a00"/>
+    <!-- 3D Spherical Sun Orb Gradient (Off-center light source) -->
+    <radialGradient id="sunSphere3D" cx="50%" cy="50%" r="50%" fx="34%" fy="30%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="22%" stop-color="#fff59d"/>
+      <stop offset="58%" stop-color="#fbc02d"/>
+      <stop offset="88%" stop-color="#f57f17"/>
+      <stop offset="100%" stop-color="#c65102"/>
+    </radialGradient>
+
+    <!-- 3D Sculpted Metallic Gold Grain Gradient -->
+    <linearGradient id="goldGrain3D" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="14%" stop-color="#fff59d"/>
+      <stop offset="46%" stop-color="#fbc02d"/>
+      <stop offset="76%" stop-color="#e65100"/>
+      <stop offset="100%" stop-color="#7c3800"/>
     </linearGradient>
 
-    <!-- 3D Grain Highlight (Light side) -->
+    <!-- 3D Grain Specular Ridge -->
     <linearGradient id="grainHi" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-      <stop offset="60%" stop-color="#fff59d" stop-opacity="0.4"/>
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#fff9c4" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#fbc02d" stop-opacity="0"/>
     </linearGradient>
 
-    <!-- 3D Emerald Sprout Leaf Gradient (Bright Side) -->
-    <linearGradient id="leafGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#c8e6c9"/>
-      <stop offset="25%" stop-color="#81c784"/>
-      <stop offset="70%" stop-color="#43a047"/>
-      <stop offset="100%" stop-color="#2e7d32"/>
+    <!-- 3D Metallic Gold Embossed Text Gradient -->
+    <linearGradient id="brandTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fff8e1"/>
+      <stop offset="72%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
     </linearGradient>
 
-    <!-- 3D Emerald Sprout Leaf Gradient (Shadow Side) -->
+    <!-- 3D Gold Horizon Bar -->
+    <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#ffd54f" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#ffd54f" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 3D Glossy Leaf (Lit Side) -->
+    <linearGradient id="leafGradLight" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f1f8e9"/>
+      <stop offset="20%" stop-color="#aed581"/>
+      <stop offset="60%" stop-color="#43a047"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+
+    <!-- 3D Glossy Leaf (Shaded Side) -->
     <linearGradient id="leafGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#4caf50"/>
-      <stop offset="40%" stop-color="#2e7d32"/>
-      <stop offset="80%" stop-color="#1b5e20"/>
-      <stop offset="100%" stop-color="#0b380f"/>
+      <stop offset="42%" stop-color="#2e7d32"/>
+      <stop offset="82%" stop-color="#124116"/>
+      <stop offset="100%" stop-color="#061e08"/>
     </linearGradient>
 
-    <!-- Terraced 3D Field Layer 1 -->
+    <!-- 3D Water Dewdrop -->
+    <radialGradient id="dewGrad" cx="50%" cy="50%" r="50%" fx="32%" fy="28%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e8f5e9" stop-opacity="0.55"/>
+      <stop offset="82%" stop-color="#2e7d32" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0a2e0d" stop-opacity="0.85"/>
+    </radialGradient>
+
+    <!-- 3D Field Terraces -->
     <linearGradient id="fieldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#2e7d32"/>
-      <stop offset="100%" stop-color="#144617"/>
+      <stop offset="100%" stop-color="#0f3812"/>
     </linearGradient>
-
-    <!-- Terraced 3D Field Layer 2 -->
     <linearGradient id="fieldGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#1b5e20"/>
-      <stop offset="100%" stop-color="#0a280d"/>
+      <stop offset="0%" stop-color="#16501b"/>
+      <stop offset="45%" stop-color="#0d3510"/>
+      <stop offset="100%" stop-color="#041505"/>
     </linearGradient>
 
-    <!-- Drop Shadow Filter for 3D Floating Elements -->
-    <filter id="shadow3D" x="-20%" y="-20%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="12" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
-      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.3"/>
+    <!-- Volumetric Light Beam -->
+    <linearGradient id="beamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#fff9c4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fff9c4" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Heavy 3D Floating Emblem Shadow -->
+    <filter id="shadow3D" x="-25%" y="-25%" width="155%" height="155%">
+      <feDropShadow dx="0" dy="14" stdDeviation="11" flood-color="#020d03" flood-opacity="0.65"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
     </filter>
 
-    <!-- Soft Grain Shadow Filter -->
+    <!-- Individual Grain 3D Depth Shadow -->
     <filter id="grainShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#0a2a0d" flood-opacity="0.5"/>
+      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#2a1200" flood-opacity="0.55"/>
     </filter>
 
-    <!-- Ambient Occlusion / Deep Shadow -->
-    <filter id="deepShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
-      <feOffset dx="0" dy="14" result="offsetblur"/>
-      <feComponentTransfer>
-        <feFuncA type="linear" slope="0.5"/>
-      </feComponentTransfer>
-      <feMerge> 
-        <feMergeNode/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
+    <!-- 3D Embossed Text Shadow -->
+    <filter id="textShadow3D" x="-15%" y="-25%" width="130%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#020c03" flood-opacity="0.92"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#5d3a00" flood-opacity="0.7"/>
     </filter>
 
-    <!-- 3D Badge Drop Shadow -->
-    <filter id="squircleShadow" x="-10%" y="-10%" width="120%" height="125%">
-      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#051a08" flood-opacity="0.55"/>
-      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    <!-- Sun Ambient Depth -->
+    <filter id="deepShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#041a06" flood-opacity="0.55"/>
     </filter>
   </defs>
 
-  <!-- 1. BASE SQUIRCLE WITH 3D ELEVATION -->
-  <rect x="20" y="16" width="472" height="472" rx="112" fill="url(#bgGrad3D)" filter="url(#squircleShadow)"/>
+  <!-- 1. FULL-BLEED 3D EMERALD BACKGROUND -->
+  <rect x="0" y="0" width="512" height="512" rx="0" fill="url(#bgGrad3D)"/>
+  <rect x="0" y="0" width="512" height="512" rx="0" fill="url(#centerSpotlight)"/>
 
-  <!-- 2. INSET 3D BEVEL RIM LIGHTING -->
-  <rect x="23" y="19" width="466" height="466" rx="109" fill="none" stroke="url(#rimGrad)" stroke-width="4.5"/>
-  <rect x="26" y="22" width="460" height="460" rx="106" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+  <!-- 2. FULL-BLEED 3D CONTOURED CHHATTISGARH FIELDS -->
+  <!-- Back Terrace with Rim Highlight -->
+  <path d="M0 364 C105 316, 196 326, 256 344 C320 364, 412 350, 512 304 L512 512 L0 512 Z"
+        fill="url(#fieldGrad1)" opacity="0.96"/>
+  <path d="M0 364 C105 316, 196 326, 256 344 C320 364, 412 350, 512 304"
+        stroke="#81c784" stroke-width="2.2" fill="none" opacity="0.42"/>
 
-  <!-- 3. RISING SUN 3D RADIANCE BLOOM -->
-  <circle cx="256" cy="205" r="135" fill="url(#sunGlow)"/>
+  <!-- Front Terrace with 3D Bevel Rim -->
+  <path d="M0 398 C120 356, 215 368, 276 384 C340 400, 422 386, 512 344 L512 512 L0 512 Z"
+        fill="url(#fieldGrad2)" filter="url(#shadow3D)"/>
+  <path d="M0 398 C120 356, 215 368, 276 384 C340 400, 422 386, 512 344"
+        stroke="#66bb6a" stroke-width="2" fill="none" opacity="0.45"/>
 
-  <!-- 3D Sun Orb with Golden Rim -->
-  <circle cx="256" cy="195" r="76" fill="#fbc02d" opacity="0.9" filter="url(#deepShadow)"/>
-  <circle cx="256" cy="195" r="76" fill="url(#goldGrain3D)"/>
-  <!-- Specular Sun Highlight -->
-  <ellipse cx="256" cy="160" rx="46" ry="22" fill="#ffffff" opacity="0.45"/>
+  <!-- Subtle Lower Furrow Highlight -->
+  <path d="M0 472 Q170 448 300 462 Q415 474 512 444" stroke="#43a047" stroke-width="1.8" fill="none" opacity="0.28"/>
 
-  <!-- Sun Rays (Diffused 3D Sheen) -->
-  <g stroke="#ffe082" stroke-width="4.5" stroke-linecap="round" opacity="0.55">
-    <line x1="256" y1="88" x2="256" y2="60"/>
-    <line x1="345" y1="125" x2="368" y2="102"/>
-    <line x1="382" y1="195" x2="410" y2="195"/>
-    <line x1="167" y1="125" x2="144" y2="102"/>
-    <line x1="130" y1="195" x2="102" y2="195"/>
+  <!-- 3. 3D MAIN EMBLEM GROUP -->
+  <g transform="translate(256, 198) scale(0.86) translate(-256, -235)">
+    <!-- Sun Radiance Corona -->
+    <circle cx="256" cy="202" r="195" fill="url(#sunGlow)"/>
+
+    <!-- Volumetric God-Rays -->
+    <g opacity="0.55">
+      <polygon points="256,200 226,45 286,45" fill="url(#beamGrad)"/>
+      <polygon points="256,200 335,70 385,105" fill="url(#beamGrad)"/>
+      <polygon points="256,200 127,105 177,70" fill="url(#beamGrad)"/>
+    </g>
+
+    <!-- Smart-Mitan Signal Halo Arcs -->
+    <path d="M152 172 A110 110 0 0 1 360 172" stroke="#fff9c4" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.34"/>
+    <path d="M126 160 A138 138 0 0 1 386 160" stroke="#ffe082" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.20"/>
+
+    <!-- 3D Spherical Sun Orb -->
+    <circle cx="256" cy="200" r="76" fill="url(#sunSphere3D)" filter="url(#deepShadow)"/>
+    <circle cx="256" cy="200" r="75" stroke="#fff9c4" stroke-width="2" fill="none" opacity="0.45"/>
+    <ellipse cx="242" cy="166" rx="34" ry="15" transform="rotate(-18 242 166)" fill="#ffffff" opacity="0.55"/>
+
+    <!-- 3D GOLDEN PADDY STALK (Sculpted Volume + Crisp Specular) -->
+    <g filter="url(#shadow3D)">
+      <!-- 3D Rounded Central Stem -->
+      <path d="M256 120 Q254 260 256 410" stroke="#5d3200" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M256 120 Q254 260 256 410" stroke="url(#goldGrain3D)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+      <path d="M254.5 120 Q252.5 260 254.5 410" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+      <!-- Crown Grain -->
+      <g filter="url(#grainShadow)">
+        <path d="M256 92 C270 114, 270 144, 256 158 C242 144, 242 114, 256 92 Z" fill="url(#goldGrain3D)"/>
+        <path d="M255 96 C262 114, 261 138, 254 149 C249 136, 249 114, 255 96 Z" fill="url(#grainHi)"/>
+        <line x1="256" y1="92" x2="256" y2="66" stroke="#ffe082" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 1: Upper Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M252 140 C226 132, 208 160, 224 180 C244 184, 256 168, 252 140 Z" fill="url(#goldGrain3D)"/>
+        <path d="M249 143 C230 137, 215 157, 225 172 C235 173, 245 160, 249 143 Z" fill="url(#grainHi)"/>
+        <line x1="224" y1="180" x2="196" y2="160" stroke="#ffe082" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M260 140 C286 132, 304 160, 288 180 C268 184, 256 168, 260 140 Z" fill="url(#goldGrain3D)"/>
+        <path d="M263 143 C282 137, 297 157, 287 172 C277 173, 267 160, 263 143 Z" fill="url(#grainHi)"/>
+        <line x1="288" y1="180" x2="316" y2="160" stroke="#ffe082" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 2: Mid-Upper Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M250 178 C214 170, 192 202, 214 227 C237 230, 254 210, 250 178 Z" fill="url(#goldGrain3D)"/>
+        <path d="M247 182 C220 176, 200 200, 217 219 C231 220, 244 205, 247 182 Z" fill="url(#grainHi)"/>
+        <line x1="214" y1="227" x2="178" y2="203" stroke="#ffe082" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M262 178 C298 170, 320 202, 298 227 C275 230, 258 210, 262 178 Z" fill="url(#goldGrain3D)"/>
+        <path d="M265 182 C292 176, 312 200, 295 219 C281 220, 268 205, 265 182 Z" fill="url(#grainHi)"/>
+        <line x1="298" y1="227" x2="334" y2="203" stroke="#ffe082" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 3: Plump Central Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M248 222 C204 214, 180 252, 206 280 C232 284, 252 260, 248 222 Z" fill="url(#goldGrain3D)"/>
+        <path d="M244 227 C210 220, 189 249, 209 271 C228 272, 243 254, 244 227 Z" fill="url(#grainHi)"/>
+        <line x1="206" y1="280" x2="164" y2="254" stroke="#ffe082" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M264 222 C308 214, 332 252, 306 280 C280 284, 260 260, 264 222 Z" fill="url(#goldGrain3D)"/>
+        <path d="M268 227 C302 220, 323 249, 303 271 C284 272, 269 254, 268 227 Z" fill="url(#grainHi)"/>
+        <line x1="306" y1="280" x2="348" y2="254" stroke="#ffe082" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 4: Lower Heavy Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M248 272 C200 264, 176 306, 204 337 C232 340, 252 314, 248 272 Z" fill="url(#goldGrain3D)"/>
+        <path d="M244 277 C208 271, 186 304, 207 327 C226 328, 242 307, 244 277 Z" fill="url(#grainHi)"/>
+        <line x1="204" y1="337" x2="158" y2="310" stroke="#ffe082" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M264 272 C312 264, 336 306, 308 337 C280 340, 260 314, 264 272 Z" fill="url(#goldGrain3D)"/>
+        <path d="M268 277 C304 271, 326 304, 305 327 C286 328, 270 307, 268 277 Z" fill="url(#grainHi)"/>
+        <line x1="308" y1="337" x2="354" y2="310" stroke="#ffe082" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 3D GLOSSY SPROUT LEAVES WITH GLASSY DEWDROPS -->
+    <g filter="url(#shadow3D)">
+      <!-- Left Leaf -->
+      <path d="M254 358 C194 316, 134 344, 118 405 C158 414, 222 396, 254 358 Z" fill="url(#leafGradLight)"/>
+      <path d="M254 358 C214 348, 164 374, 118 405 C166 400, 220 382, 254 358 Z" fill="url(#leafGradDark)"/>
+      <!-- 3D Raised Midrib -->
+      <path d="M254 360 Q178 370 118 405" stroke="#0b380f" stroke-width="4.5" fill="none" opacity="0.45"/>
+      <path d="M254 358 Q178 368 118 405" stroke="#e8f5e9" stroke-width="3" fill="none" opacity="0.95"/>
+      <path d="M238 358 Q186 346 140 378" stroke="#ffffff" stroke-width="2.2" fill="none" opacity="0.62"/>
+      <!-- 3D Glassy Dewdrops -->
+      <circle cx="176" cy="365" r="7" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="173.5" cy="362.5" r="2.2" fill="#ffffff"/>
+      <circle cx="152" cy="382" r="4.5" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="150.5" cy="380.5" r="1.4" fill="#ffffff"/>
+
+      <!-- Right Leaf -->
+      <path d="M258 358 C318 316, 378 344, 394 405 C354 414, 290 396, 258 358 Z" fill="url(#leafGradLight)"/>
+      <path d="M258 358 C298 348, 348 374, 394 405 C346 400, 292 382, 258 358 Z" fill="url(#leafGradDark)"/>
+      <!-- 3D Raised Midrib -->
+      <path d="M258 360 Q334 370 394 405" stroke="#0b380f" stroke-width="4.5" fill="none" opacity="0.45"/>
+      <path d="M258 358 Q334 368 394 405" stroke="#e8f5e9" stroke-width="3" fill="none" opacity="0.95"/>
+      <path d="M274 358 Q326 346 372 378" stroke="#ffffff" stroke-width="2.2" fill="none" opacity="0.62"/>
+      <!-- 3D Glassy Dewdrops -->
+      <circle cx="336" cy="365" r="7" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="333.5" cy="362.5" r="2.2" fill="#ffffff"/>
+      <circle cx="360" cy="382" r="4.5" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="358.5" cy="380.5" r="1.4" fill="#ffffff"/>
+    </g>
   </g>
 
-  <!-- 4. 3D CONTOURED FIELDS (KHET KI MEAD / FURROWS) -->
-  <!-- Back Tier -->
-  <path d="M22 410 C110 350, 200 355, 256 375 C315 395, 395 385, 490 330 L490 440 C465 480, 420 488, 380 488 L132 488 C90 488, 45 470, 22 430 Z" 
-        fill="url(#fieldGrad1)" opacity="0.95"/>
-  
-  <!-- Front Tier with Depth Edge -->
-  <path d="M22 445 C125 395, 220 405, 275 422 C335 438, 410 422, 490 380 L490 450 C460 485, 410 488, 380 488 L132 488 C70 488, 35 470, 22 445 Z" 
-        fill="url(#fieldGrad2)" filter="url(#grainShadow)"/>
-
-  <!-- Field Furrow Accent Lines (Tilled Earth Perspective) -->
-  <path d="M80 455 Q200 425 310 440 Q400 452 460 420" stroke="#43a047" stroke-width="2.5" fill="none" opacity="0.35"/>
-  <path d="M120 472 Q220 448 330 460 Q410 470 450 450" stroke="#2e7d32" stroke-width="2" fill="none" opacity="0.45"/>
-
-  <!-- 5. 3D GOLDEN PADDY / WHEAT STALK (धान की सुनहरी 3D बाली) -->
-  <g filter="url(#shadow3D)">
-    <!-- Central Curved Stem (3D Round Shading) -->
-    <path d="M256 120 Q254 260 256 415" stroke="#8d5600" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <path d="M256 120 Q254 260 256 415" stroke="url(#goldGrain3D)" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-    <path d="M255 120 Q253 260 255 415" stroke="#fff9c4" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.8"/>
-
-    <!-- Top Crown Grain (Awn / Tip) -->
-    <g filter="url(#grainShadow)">
-      <path d="M256 95 C268 115, 268 142, 256 155 C244 142, 244 115, 256 95 Z" fill="url(#goldGrain3D)"/>
-      <path d="M256 98 C263 115, 263 138, 256 148 C252 138, 252 115, 256 98 Z" fill="url(#grainHi)"/>
-      <!-- Grain Awn / Fur -->
-      <line x1="256" y1="95" x2="256" y2="72" stroke="#fbc02d" stroke-width="2.5" stroke-linecap="round"/>
-    </g>
-
-    <!-- Pair 1: Upper Grains -->
-    <!-- Left 1 -->
-    <g filter="url(#grainShadow)">
-      <path d="M252 142 C228 135, 212 160, 226 178 C244 182, 255 168, 252 142 Z" fill="url(#goldGrain3D)"/>
-      <path d="M250 144 C232 139, 218 158, 228 172 C238 174, 248 162, 250 144 Z" fill="url(#grainHi)"/>
-      <line x1="226" y1="178" x2="202" y2="162" stroke="#fbc02d" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <!-- Right 1 -->
-    <g filter="url(#grainShadow)">
-      <path d="M260 142 C284 135, 300 160, 286 178 C268 182, 257 168, 260 142 Z" fill="url(#goldGrain3D)"/>
-      <path d="M262 144 C280 139, 294 158, 284 172 C274 174, 264 162, 262 144 Z" fill="url(#grainHi)"/>
-      <line x1="286" y1="178" x2="310" y2="162" stroke="#fbc02d" stroke-width="2" stroke-linecap="round"/>
-    </g>
-
-    <!-- Pair 2: Mid-Upper Grains -->
-    <!-- Left 2 -->
-    <g filter="url(#grainShadow)">
-      <path d="M250 180 C216 172, 196 202, 216 225 C237 228, 253 210, 250 180 Z" fill="url(#goldGrain3D)"/>
-      <path d="M248 183 C222 177, 204 200, 220 218 C234 220, 246 206, 248 183 Z" fill="url(#grainHi)"/>
-      <line x1="216" y1="225" x2="184" y2="205" stroke="#fbc02d" stroke-width="2.2" stroke-linecap="round"/>
-    </g>
-    <!-- Right 2 -->
-    <g filter="url(#grainShadow)">
-      <path d="M262 180 C296 172, 316 202, 296 225 C275 228, 259 210, 262 180 Z" fill="url(#goldGrain3D)"/>
-      <path d="M264 183 C290 177, 308 200, 292 218 C278 220, 266 206, 264 183 Z" fill="url(#grainHi)"/>
-      <line x1="296" y1="225" x2="328" y2="205" stroke="#fbc02d" stroke-width="2.2" stroke-linecap="round"/>
-    </g>
-
-    <!-- Pair 3: Plump Central Grains -->
-    <!-- Left 3 -->
-    <g filter="url(#grainShadow)">
-      <path d="M248 224 C206 216, 184 252, 208 278 C232 282, 252 260, 248 224 Z" fill="url(#goldGrain3D)"/>
-      <path d="M245 228 C212 222, 193 250, 212 270 C230 272, 245 255, 245 228 Z" fill="url(#grainHi)"/>
-      <line x1="208" y1="278" x2="170" y2="255" stroke="#fbc02d" stroke-width="2.4" stroke-linecap="round"/>
-    </g>
-    <!-- Right 3 -->
-    <g filter="url(#grainShadow)">
-      <path d="M264 224 C306 216, 328 252, 304 278 C280 282, 260 260, 264 224 Z" fill="url(#goldGrain3D)"/>
-      <path d="M267 228 C300 222, 319 250, 300 270 C282 272, 267 255, 267 228 Z" fill="url(#grainHi)"/>
-      <line x1="304" y1="278" x2="342" y2="255" stroke="#fbc02d" stroke-width="2.4" stroke-linecap="round"/>
-    </g>
-
-    <!-- Pair 4: Lower Heavy Grains -->
-    <!-- Left 4 -->
-    <g filter="url(#grainShadow)">
-      <path d="M248 274 C202 266, 180 306, 206 335 C232 338, 252 314, 248 274 Z" fill="url(#goldGrain3D)"/>
-      <path d="M245 278 C210 272, 190 304, 210 326 C228 328, 244 308, 245 278 Z" fill="url(#grainHi)"/>
-      <line x1="206" y1="335" x2="164" y2="310" stroke="#fbc02d" stroke-width="2.5" stroke-linecap="round"/>
-    </g>
-    <!-- Right 4 -->
-    <g filter="url(#grainShadow)">
-      <path d="M264 274 C310 266, 332 306, 306 335 C280 338, 260 314, 264 274 Z" fill="url(#goldGrain3D)"/>
-      <path d="M267 278 C302 272, 322 304, 302 326 C284 328, 268 308, 267 278 Z" fill="url(#grainHi)"/>
-      <line x1="306" y1="335" x2="348" y2="310" stroke="#fbc02d" stroke-width="2.5" stroke-linecap="round"/>
-    </g>
+  <!-- 4. 3D EMBOSSED METALLIC BRAND TITLE: "किसान मितान" -->
+  <g filter="url(#textShadow3D)">
+    <!-- 3D Extruded Depth Layer -->
+    <text
+      x="256"
+      y="428"
+      text-anchor="middle"
+      font-family="'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif"
+      font-size="48"
+      font-weight="900"
+      letter-spacing="0.5"
+      fill="#4e2c00"
+      opacity="0.9"
+    >किसान मितान</text>
+    <!-- Main 3D Metallic Gold Face -->
+    <text
+      x="256"
+      y="425"
+      text-anchor="middle"
+      font-family="'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif"
+      font-size="48"
+      font-weight="900"
+      letter-spacing="0.5"
+      fill="url(#brandTextGrad)"
+    >किसान मितान</text>
   </g>
 
-  <!-- 6. 3D GLOSSY EMERALD SPROUT LEAVES (नवअंकुरित 3D पत्तियां) -->
-  <g filter="url(#shadow3D)">
-    <!-- Left Leaf - 3D Bevelled Halves -->
-    <!-- Left Leaf Light Half -->
-    <path d="M254 360 C198 322, 140 348, 126 405 C162 412, 222 396, 254 360 Z" 
-          fill="url(#leafGradLight)"/>
-    <!-- Left Leaf Shadow Half & Vein -->
-    <path d="M254 360 C215 350, 168 375, 126 405 C170 400, 220 382, 254 360 Z" 
-          fill="url(#leafGradDark)"/>
-    <!-- Leaf Spine & Gloss Sheen -->
-    <path d="M254 360 Q180 370 126 405" stroke="#c8e6c9" stroke-width="3" fill="none" opacity="0.9"/>
-    <path d="M240 364 Q190 355 145 385" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.6"/>
+  <!-- 3D Metallic Gold Horizon Accent & Center Gem -->
+  <rect x="130" y="439" width="252" height="3.5" rx="1.75" fill="url(#goldLineGrad)"/>
+  <circle cx="256" cy="440.75" r="4.5" fill="#fff9c4" filter="url(#grainShadow)"/>
 
-    <!-- Right Leaf - 3D Bevelled Halves -->
-    <!-- Right Leaf Light Half -->
-    <path d="M258 360 C314 322, 372 348, 386 405 C350 412, 290 396, 258 360 Z" 
-          fill="url(#leafGradLight)"/>
-    <!-- Right Leaf Shadow Half -->
-    <path d="M258 360 C297 350, 344 375, 386 405 C342 400, 292 382, 258 360 Z" 
-          fill="url(#leafGradDark)"/>
-    <!-- Leaf Spine & Gloss Sheen -->
-    <path d="M258 360 Q332 370 386 405" stroke="#c8e6c9" stroke-width="3" fill="none" opacity="0.9"/>
-    <path d="M272 364 Q322 355 367 385" stroke="#ffffff" stroke-width="2" fill="none" opacity="0.6"/>
-  </g>
-
-  <!-- 7. TOP CORNER SPECULAR 3D GLOSS ARCH -->
-  <path d="M50 80 C80 40, 140 26, 220 24 C140 36, 80 70, 50 120 Z" fill="#ffffff" opacity="0.25"/>
+  <!-- 5. TOP-LEFT GLASSY SPECULAR SHEEN -->
+  <path d="M0 0 C90 0, 210 14, 275 36 C175 26, 68 68, 0 120 Z" fill="#ffffff" opacity="0.16"/>
 </svg>
