@@ -211,7 +211,7 @@ export const SettingsTab = ({
         </Box>
 
         <Chip
-          label={`v${appConfig.appVersion} • ${isNativePlatform() ? 'Android TWA' : 'PWA'}`}
+          label={`v${appConfig.appVersion}`}
           size="small"
           sx={{ bgcolor: '#ffeb3b', color: '#1b5e20', fontWeight: 900, fontSize: '0.72rem', height: 24 }}
         />

@@ -986,9 +986,9 @@ function App() {
             width: '100%',
             maxWidth: '1536px',
             mx: 'auto',
-            px: { xs: 1.5, sm: 2.5, md: 3, lg: 4, xl: 5 },
+            px: { xs: 1.25, sm: 2.5, md: 3.5, lg: 4, xl: 5 },
             py: { xs: 1.5, sm: 2.5, md: 3 },
-            pb: { xs: '76px', md: '28px' }
+            pb: { xs: '84px', md: '36px' }
           }}
         >
           <ErrorBoundary key={currentTab} onReset={() => handleTabChange('home')}>
@@ -1088,7 +1088,7 @@ function App() {
             sx={{
               display: { xs: 'block', md: 'none' },
               mt: 3,
-              mb: 1,
+              mb: 1.5,
               p: 2,
               borderRadius: 3,
               bgcolor: '#ffffff',

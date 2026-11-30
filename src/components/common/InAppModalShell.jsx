@@ -18,6 +18,13 @@ export const getModalWrappers = (inline) => ({
   ActionsWrap: inline ? Box : DialogActions,
 });
 
+const INLINE_MAX_WIDTH = {
+  xs: 480,
+  sm: 720,
+  md: 960,
+  lg: 1240,
+};
+
 export const InAppModalShell = ({
   inline = false,
   open = true,
@@ -32,11 +39,15 @@ export const InAppModalShell = ({
     return (
       <Paper
         elevation={0}
+        className="fade-in"
         sx={{
-          borderRadius: 3.5,
+          width: '100%',
+          maxWidth: INLINE_MAX_WIDTH[maxWidth] || 960,
+          mx: 'auto',
+          borderRadius: { xs: 3, sm: 3.5 },
           overflow: 'hidden',
           border: '1px solid #e2e8f0',
-          boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
+          boxShadow: '0 8px 28px rgba(15, 23, 42, 0.08)',
           bgcolor: '#fafbf9',
           ...inlineSx,
         }}
