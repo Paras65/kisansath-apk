@@ -276,7 +276,7 @@ export const DeviceHubModal = ({
               {isChhattisgarhi ? '📡 स्मार्ट डिवाइस अउ ब्लूटूथ हब' : '📡 स्मार्ट डिवाइस एवं ब्लूटूथ हब'}
             </Typography>
             <Typography variant="caption" sx={{ color: '#c8e6c9', fontSize: '0.74rem' }}>
-              {isChhattisgarhi ? 'केंद्रीय कमांड सेंटर • डिवाइस नियंत्रण' : 'केंद्रीय कमांड सेंटर • वर्टिकल एकॉर्डियन नियंत्रण (Zero-Scroll)'}
+              {isChhattisgarhi ? 'केंद्रीय कमांड सेंटर • डिवाइस नियंत्रण' : 'केंद्रीय कमांड सेंटर • स्मार्ट डिवाइस नियंत्रण'}
             </Typography>
           </Box>
         </Box>
@@ -1053,7 +1053,7 @@ export const DeviceHubModal = ({
       {!inline && (
         <ActionsWrap sx={{ p: 2, bgcolor: '#ffffff', borderTop: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
           <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-            {isChhattisgarhi ? 'किसान साथी • सबो हार्डवेयर रजिस्ट्री (Zero-Scroll)' : 'किसान साथी • ऑल-इन-वन हार्डवेयर रजिस्ट्री (Zero-Scroll)'}
+            {isChhattisgarhi ? 'किसान साथी • सबो स्मार्ट हार्डवेयर हब' : 'किसान साथी • स्मार्ट हार्डवेयर हब'}
           </Typography>
           <Button onClick={handleClose} variant="contained" sx={{ bgcolor: '#1b5e20', borderRadius: '10px', fontWeight: 800 }}>
             {isChhattisgarhi ? 'पूरा (Done)' : 'पूर्ण (Done)'}

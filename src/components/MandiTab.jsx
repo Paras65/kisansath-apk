@@ -843,9 +843,9 @@ export const MandiTab = ({ selectedDistrict = 'रायपुर' }) => {
                   </Paper>
                 )}
 
-                {/* GODL India Attribution & Provenance */}
+                {/* Official Source Attribution */}
                 <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.66rem', lineHeight: 1.3, display: 'block', pt: 0.3 }}>
-                  स्रोतः data.gov.in (Agmarknet) • DMI, कृषि एवं किसान कल्याण मंत्रालय, भारत सरकार • GODL-India अनुपालित • शून्य फर्जी डेटा नीति।
+                  स्रोतः data.gov.in (Agmarknet) • कृषि एवं किसान कल्याण मंत्रालय, भारत सरकार
                 </Typography>
               </Box>
             </Collapse>
