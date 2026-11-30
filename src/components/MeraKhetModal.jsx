@@ -66,7 +66,14 @@ const FieldGpsTrackerModal = lazy(() => import('./FieldGpsTrackerModal').then((m
 const SoilIotSensorModal = lazy(() => import('./SoilIotSensorModal').then((m) => ({ default: m.SoilIotSensorModal })));
 const MotorControllerModal = lazy(() => import('./MotorControllerModal').then((m) => ({ default: m.MotorControllerModal })));
 
-export const MeraKhetModal = ({ open = true, onClose = () => {}, selectedDistrict = 'रायपुर', weatherContext, inline = false }) => {
+export const MeraKhetModal = ({
+  open = true,
+  onClose = () => {},
+  selectedDistrict = 'रायपुर',
+  weatherContext,
+  inline = false,
+  initialMeasuredAcres = null,
+}) => {
   const { isChhattisgarhi } = useLanguage();
   const [farmer, setFarmer] = useState(getActiveFarmer());
   const [plots, setPlots] = useState([]);
@@ -155,16 +162,39 @@ export const MeraKhetModal = ({ open = true, onClose = () => {}, selectedDistric
     }
   };
 
-  // New Plot Form State
-  const [newPlot, setNewPlot] = useState({
-    plotName: '',
-    cropId: 'paddy',
-    cropName: 'धान (Paddy)',
-    areaAcres: '1.0',
-    sowDate: new Date().toISOString().split('T')[0],
-    season: 'खरीफ (Kharif)',
-    notes: '',
+  // New Plot Form State (auto-prefill from GPS measurement if available)
+  const [newPlot, setNewPlot] = useState(() => {
+    let prefillAcres = '1.0';
+    if (initialMeasuredAcres && Number(initialMeasuredAcres) > 0) {
+      prefillAcres = String(initialMeasuredAcres);
+    } else {
+      try {
+        const storedGps = localStorage.getItem('kisan_last_gps_acres');
+        if (storedGps && Number(storedGps) > 0) prefillAcres = storedGps;
+      } catch {}
+    }
+    return {
+      plotName: '',
+      cropId: 'paddy',
+      cropName: 'धान (Paddy)',
+      areaAcres: prefillAcres,
+      sowDate: new Date().toISOString().split('T')[0],
+      season: 'खरीफ (Kharif)',
+      notes: '',
+    };
   });
+
+  useEffect(() => {
+    if (initialMeasuredAcres && Number(initialMeasuredAcres) > 0) {
+      setNewPlot((prev) => ({ ...prev, areaAcres: String(initialMeasuredAcres) }));
+      if (farmer) {
+        setOpenAddPlotDialog(true);
+      }
+      try {
+        localStorage.removeItem('kisan_last_gps_acres');
+      } catch {}
+    }
+  }, [initialMeasuredAcres, farmer]);
 
   // Load Farmer and Plots on mount or open
   useEffect(() => {

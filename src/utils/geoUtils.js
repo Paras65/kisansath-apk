@@ -19,6 +19,55 @@ export const calculateDistanceMeters = (lat1, lon1, lat2, lon2) => {
 };
 
 /**
+ * GPS बिंदुओं को स्थानीय समतल मीटर (Cartesian x, y) में बदलें
+ * @param {Array<{lat: number, lng: number}>} points
+ * @returns {Array<{x: number, y: number}>}
+ */
+export const projectPointsToMeters = (points) => {
+  if (!points || points.length === 0) return [];
+  const refLat = points[0].lat;
+  const refLon = points[0].lng;
+  const latRad = (refLat * Math.PI) / 180;
+
+  return points.map((p) => ({
+    x: (((p.lng - refLon) * Math.PI) / 180) * EARTH_RADIUS * Math.cos(latRad),
+    y: (((p.lat - refLat) * Math.PI) / 180) * EARTH_RADIUS,
+  }));
+};
+
+/**
+ * जांचें कि क्या बहुभुज की गैर-संलग्न भुजाएँ आपस में कटती हैं (Self-Intersection / Figure-8)
+ * @param {Array<{lat: number, lng: number}>} points
+ * @returns {boolean}
+ */
+export const hasSelfIntersection = (points) => {
+  if (!points || points.length < 4) return false;
+  const xy = projectPointsToMeters(points);
+  const n = xy.length;
+
+  const orient = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  const segmentsIntersect = (p1, p2, p3, p4) => {
+    const o1 = orient(p1, p2, p3);
+    const o2 = orient(p1, p2, p4);
+    const o3 = orient(p3, p4, p1);
+    const o4 = orient(p3, p4, p2);
+    return (o1 > 0) !== (o2 > 0) && (o3 > 0) !== (o4 > 0);
+  };
+
+  for (let i = 0; i < n; i++) {
+    const a = xy[i];
+    const b = xy[(i + 1) % n];
+    for (let j = i + 2; j < n; j++) {
+      if (i === 0 && j === n - 1) continue; // adjacent closing edge
+      const c = xy[j];
+      const d = xy[(j + 1) % n];
+      if (segmentsIntersect(a, b, c, d)) return true;
+    }
+  }
+  return false;
+};
+
+/**
  * GPS बिंदुओं के बहुभुज (Polygon) का कुल क्षेत्रफल (Shoelace Formula with Local Cartesian Projection)
  * @param {Array<{lat: number, lng: number}>} points
  * @returns {{ sqMeters: number, acres: number, hectares: number, dismil: number, bigha: number }}
@@ -28,17 +77,7 @@ export const calculatePolygonArea = (points) => {
     return { sqMeters: 0, acres: 0, hectares: 0, dismil: 0, bigha: 0 };
   }
 
-  // Centroid reference point
-  const refLat = points[0].lat;
-  const refLon = points[0].lng;
-  const latRad = (refLat * Math.PI) / 180;
-
-  // Project spherical coords to flat meters relative to centroid
-  const xyPoints = points.map((p) => {
-    const x = ((p.lng - refLon) * Math.PI / 180) * EARTH_RADIUS * Math.cos(latRad);
-    const y = ((p.lat - refLat) * Math.PI / 180) * EARTH_RADIUS;
-    return { x, y };
-  });
+  const xyPoints = projectPointsToMeters(points);
 
   // Shoelace formula
   let areaSum = 0;

@@ -254,6 +254,7 @@ function App() {
   const [openDeviceHub, setOpenDeviceHub] = useState(false);
   const [openFaqModal, setOpenFaqModal] = useState(false);
   const [openTokenModal, setOpenTokenModal] = useState(false);
+  const [gpsMeasuredAcres, setGpsMeasuredAcres] = useState(null);
   const [directAnswerData, setDirectAnswerData] = useState(null);
   const [globalCheckingUpdate, setGlobalCheckingUpdate] = useState(false);
 
@@ -1035,9 +1036,13 @@ function App() {
                 <MeraKhetModal
                   inline
                   open
-                  onClose={() => handleTabChange('home')}
+                  onClose={() => {
+                    setGpsMeasuredAcres(null);
+                    handleTabChange('home');
+                  }}
                   selectedDistrict={selectedDistrict}
                   weatherContext={getCachedWeather(selectedDistrict)}
+                  initialMeasuredAcres={gpsMeasuredAcres}
                 />
               )}
               {currentTab === 'gps' && (
@@ -1045,7 +1050,10 @@ function App() {
                   inline
                   open
                   onClose={() => handleTabChange('home')}
-                  onSaveArea={() => handleTabChange('khet')}
+                  onSaveArea={(acres) => {
+                    setGpsMeasuredAcres(acres);
+                    handleTabChange('khet');
+                  }}
                 />
               )}
               {currentTab === 'soil-iot' && (

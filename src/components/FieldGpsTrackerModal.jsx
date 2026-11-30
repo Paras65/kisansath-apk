@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Dialog,
   DialogTitle,
@@ -26,11 +26,15 @@ import TerrainIcon from '@mui/icons-material/Terrain';
 import SaveIcon from '@mui/icons-material/Save';
 import DirectionsWalkIcon from '@mui/icons-material/DirectionsWalk';
 import ScreenLockPortraitIcon from '@mui/icons-material/ScreenLockPortrait';
+import AddLocationAltIcon from '@mui/icons-material/AddLocationAlt';
+import UndoIcon from '@mui/icons-material/Undo';
 
 import {
   calculatePolygonArea,
   calculatePerimeter,
-  calculateDistanceMeters
+  calculateDistanceMeters,
+  projectPointsToMeters,
+  hasSelfIntersection
 } from '../utils/geoUtils';
 import { speakText, stopSpeech } from '../utils/speech';
 import { vibrateDevice, setNativeKeepScreenOn } from '../utils/capacitorUtils';
@@ -38,10 +42,34 @@ import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
 import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 
+const GPS_DRAFT_KEY = 'kisan_gps_walk_draft';
+
 export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveArea, plotName = 'खेत', inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
-  const [trackingState, setTrackingState] = useState('idle'); // 'idle' | 'tracking' | 'paused' | 'completed'
-  const [points, setPoints] = useState([]);
+  const [trackingState, setTrackingState] = useState(() => {
+    try {
+      const raw = localStorage.getItem(GPS_DRAFT_KEY);
+      if (raw) {
+        const draft = JSON.parse(raw);
+        if (draft && Array.isArray(draft.points) && draft.points.length > 0 && Date.now() - (draft.updatedAt || 0) < 24 * 60 * 60 * 1000) {
+          return draft.trackingState === 'completed' ? 'completed' : 'paused';
+        }
+      }
+    } catch {}
+    return 'idle';
+  }); // 'idle' | 'tracking' | 'paused' | 'completed'
+  const [points, setPoints] = useState(() => {
+    try {
+      const raw = localStorage.getItem(GPS_DRAFT_KEY);
+      if (raw) {
+        const draft = JSON.parse(raw);
+        if (draft && Array.isArray(draft.points) && draft.points.length > 0 && Date.now() - (draft.updatedAt || 0) < 24 * 60 * 60 * 1000) {
+          return draft.points;
+        }
+      }
+    } catch {}
+    return [];
+  });
   const [currentAccuracy, setCurrentAccuracy] = useState(null);
   const [gpsError, setGpsError] = useState('');
   const [wakeLockActive, setWakeLockActive] = useState(false);
@@ -50,6 +78,20 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
   const watchIdRef = useRef(null);
   const wakeLockRef = useRef(null);
   const simIntervalRef = useRef(null);
+
+  // Persist walk draft so tab switches or accidental refreshes never lose field progress
+  useEffect(() => {
+    try {
+      if (points.length > 0 && !simulationActive) {
+        localStorage.setItem(
+          GPS_DRAFT_KEY,
+          JSON.stringify({ points, trackingState, updatedAt: Date.now() })
+        );
+      } else if (points.length === 0) {
+        localStorage.removeItem(GPS_DRAFT_KEY);
+      }
+    } catch {}
+  }, [points, trackingState, simulationActive]);
 
   // Screen Wake Lock API ताकि किसान जब खेत की मेड़ पर चले तो स्क्रीन बंद न हो
   const requestWakeLock = async () => {
@@ -67,30 +109,39 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
     }
   };
 
-  const releaseWakeLock = () => {
+  const releaseWakeLock = useCallback(() => {
     setNativeKeepScreenOn(false);
     if (wakeLockRef.current) {
       wakeLockRef.current.release().catch(() => {});
       wakeLockRef.current = null;
     }
     setWakeLockActive(false);
-  };
+  }, []);
+
+  const stopTracking = useCallback(() => {
+    if (watchIdRef.current) {
+      navigator.geolocation.clearWatch(watchIdRef.current);
+      watchIdRef.current = null;
+    }
+    if (simIntervalRef.current) {
+      clearInterval(simIntervalRef.current);
+      simIntervalRef.current = null;
+      setSimulationActive(false);
+    }
+    releaseWakeLock();
+  }, [releaseWakeLock]);
 
   // Cleanup on unmount or close
   useEffect(() => {
     if (!open) {
       stopTracking();
-      releaseWakeLock();
       stopSpeech();
-      if (simIntervalRef.current) clearInterval(simIntervalRef.current);
     }
     return () => {
       stopTracking();
-      releaseWakeLock();
       stopSpeech();
-      if (simIntervalRef.current) clearInterval(simIntervalRef.current);
     };
-  }, [open]);
+  }, [open, stopTracking]);
 
   const startTracking = () => {
     setGpsError('');
@@ -120,11 +171,16 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
         const roundedAcc = Math.round(accuracy);
         setCurrentAccuracy(roundedAcc);
 
-        // Strict Precision Gate: Only accept points if satellite accuracy <= 12 meters
-        // This eliminates 20-30% acreage distortion caused by weak cellular/multipath triangulation
-        if (accuracy > 12) {
+        // Precision Gate: Accept satellite points <= 15m; inform farmer if weak
+        if (accuracy > 15) {
+          setGpsError(
+            isChhattisgarhi
+              ? `⚠️ GPS सिग्नल कमजोर हे (±${roundedAcc}m) — खुले आसमान के नीचे रहव।`
+              : `⚠️ GPS सिग्नल कमजोर है (±${roundedAcc}m) — खुले आसमान के नीचे रहें; सटीक बिंदु की प्रतीक्षा है।`
+          );
           return;
         }
+        setGpsError('');
 
         setPoints((prev) => {
           const now = Date.now();
@@ -192,17 +248,45 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
     startTracking();
   };
 
-  const stopTracking = () => {
-    if (watchIdRef.current) {
-      navigator.geolocation.clearWatch(watchIdRef.current);
-      watchIdRef.current = null;
+  // Manual corner pinning for 4-corner or irregular bund measurement
+  const handleMarkCorner = () => {
+    if (!navigator.geolocation) {
+      setGpsError('इस डिवाइस में GPS सुविधा उपलब्ध नहीं है।');
+      return;
     }
-    if (simIntervalRef.current) {
-      clearInterval(simIntervalRef.current);
-      simIntervalRef.current = null;
-      setSimulationActive(false);
-    }
-    releaseWakeLock();
+    setGpsError('');
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude, accuracy } = position.coords;
+        const roundedAcc = Math.round(accuracy);
+        setCurrentAccuracy(roundedAcc);
+        if (accuracy > 25) {
+          setGpsError(
+            isChhattisgarhi
+              ? `⚠️ अभी सिग्नल कमजोर हे (±${roundedAcc}m) — कुछ सेकंड रुकके फेर कोना जोड़व।`
+              : `⚠️ अभी सिग्नल कमजोर है (±${roundedAcc}m) — कुछ सेकंड रुककर फिर कोना जोड़ें।`
+          );
+          return;
+        }
+        setPoints((prev) => [...prev, { lat: latitude, lng: longitude, time: Date.now(), accuracy: roundedAcc }]);
+        if (trackingState === 'idle') setTrackingState('paused');
+        vibrateDevice(80);
+      },
+      () => {
+        setGpsError('वर्तमान कोना जोड़ने में समस्या आई। कृपया लोकेशन अनुमति जांचें।');
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 2000 }
+    );
+  };
+
+  const handleUndoLastPoint = () => {
+    setPoints((prev) => {
+      const next = prev.slice(0, -1);
+      if (next.length === 0 && trackingState === 'paused') {
+        setTrackingState('idle');
+      }
+      return next;
+    });
   };
 
   const finishTracking = () => {
@@ -224,6 +308,9 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
     setTrackingState('idle');
     setCurrentAccuracy(null);
     setGpsError('');
+    try {
+      localStorage.removeItem(GPS_DRAFT_KEY);
+    } catch {}
   };
 
   // Demo / Simulated Boundary Walk (छत्तीसगढ़ के खेत का 2.4 एकड़ सिमुलेशन)
@@ -269,8 +356,9 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
   // Calculated metrics
   const areaData = calculatePolygonArea(points);
   const perimeterData = calculatePerimeter(points);
+  const isSelfIntersecting = points.length >= 4 && hasSelfIntersection(points);
 
-  // SVG Projection for Field Boundary Walk Visualizer
+  // Uniform Aspect-Ratio SVG Projection for Field Boundary Walk Visualizer
   const renderSvgMap = () => {
     if (points.length < 2) {
       return (
@@ -280,33 +368,37 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
             {trackingState === 'tracking' ? 'चलना शुरू करें, मेड़ का नक्शा यहाँ बनेगा...' : 'मेड़ पर चलने के लिए नीचे "सीमा नापना शुरू करें" दबाएं'}
           </Typography>
           <Typography variant="caption" sx={{ color: '#666' }}>
-            प्रत्येक 2 मीटर पर GPS बिंदु अपने आप जुड़ेंगे
+            प्रत्येक 2 मीटर पर या "कोना जोड़ें" से बिंदु जुड़ेंगे
           </Typography>
         </Box>
       );
     }
 
-    const minLat = Math.min(...points.map((p) => p.lat));
-    const maxLat = Math.max(...points.map((p) => p.lat));
-    const minLng = Math.min(...points.map((p) => p.lng));
-    const maxLng = Math.max(...points.map((p) => p.lng));
+    const xyPoints = projectPointsToMeters(points);
+    const minX = Math.min(...xyPoints.map((p) => p.x));
+    const maxX = Math.max(...xyPoints.map((p) => p.x));
+    const minY = Math.min(...xyPoints.map((p) => p.y));
+    const maxY = Math.max(...xyPoints.map((p) => p.y));
 
     const width = 320;
     const height = 180;
     const padding = 25;
 
-    const latSpan = maxLat - minLat || 0.0001;
-    const lngSpan = maxLng - minLng || 0.0001;
+    const spanX = maxX - minX || 1;
+    const spanY = maxY - minY || 1;
+    const uniformScale = Math.min((width - 2 * padding) / spanX, (height - 2 * padding) / spanY);
+    const offsetX = (width - spanX * uniformScale) / 2;
+    const offsetY = (height - spanY * uniformScale) / 2;
 
-    const project = (p) => {
-      const x = padding + ((p.lng - minLng) / lngSpan) * (width - 2 * padding);
-      const y = height - (padding + ((p.lat - minLat) / latSpan) * (height - 2 * padding));
-      return `${x},${y}`;
+    const project = (pt) => {
+      const x = offsetX + (pt.x - minX) * uniformScale;
+      const y = height - (offsetY + (pt.y - minY) * uniformScale);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
     };
 
-    const polyPoints = points.map(project).join(' ');
-    const lastP = points[points.length - 1];
-    const [lastX, lastY] = project(lastP).split(',');
+    const polyPoints = xyPoints.map(project).join(' ');
+    const [firstX, firstY] = project(xyPoints[0]).split(',');
+    const [lastX, lastY] = project(xyPoints[xyPoints.length - 1]).split(',');
 
     return (
       <Box sx={{ width: '100%', height: 200, bgcolor: '#e8f5e9', borderRadius: 3, overflow: 'hidden', position: 'relative', border: '1.5px solid #81c784' }}>
@@ -330,8 +422,8 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
           )}
 
           {/* Start Point */}
-          {points.length > 0 && (
-            <circle cx={project(points[0]).split(',')[0]} cy={project(points[0]).split(',')[1]} r="6" fill="#1b5e20" stroke="#fff" strokeWidth="2" />
+          {xyPoints.length > 0 && (
+            <circle cx={firstX} cy={firstY} r="6" fill="#1b5e20" stroke="#fff" strokeWidth="2" />
           )}
 
           {/* Current Live Point (Pulsing) */}
@@ -352,9 +444,16 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
   };
 
   const handleApplyToMeraKhet = () => {
-    if (onSaveArea && areaData.acres > 0) {
-      onSaveArea(areaData.acres);
-      onClose();
+    if (areaData.acres > 0) {
+      try {
+        localStorage.setItem('kisan_last_gps_acres', String(areaData.acres));
+        localStorage.removeItem(GPS_DRAFT_KEY);
+      } catch {}
+      if (onSaveArea) {
+        onSaveArea(areaData.acres);
+      } else {
+        onClose();
+      }
     }
   };
 
@@ -471,6 +570,14 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
         {/* Visual Map */}
         <Box sx={{ mb: 2 }}>{renderSvgMap()}</Box>
 
+        {isSelfIntersecting && (
+          <Alert severity="warning" sx={{ mb: 2, borderRadius: 2, fontSize: '0.78rem' }}>
+            {isChhattisgarhi
+              ? '⚠️ मेड़ के रद्दा आपस म कटत हे! सही रकबा बर खेत के आर-पार झन जावव, केवल बाहरी मेड़ म रेंगव।'
+              : '⚠️ सीमा रेखा आपस में कट रही है! सटीक रकबे के लिए खेत के बीच से न गुजरें, केवल बाहरी मेड़ पर चलें।'}
+          </Alert>
+        )}
+
         {/* Real-time Calculated Metrics */}
         <Grid container spacing={1.5} sx={{ mb: 2 }}>
           <Grid item xs={6}>
@@ -536,6 +643,33 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
 
         {/* Action Controls */}
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
+          {trackingState !== 'completed' && (
+            <Box sx={{ display: 'flex', gap: 1 }}>
+              <Button
+                variant="outlined"
+                size="small"
+                fullWidth
+                startIcon={<AddLocationAltIcon />}
+                onClick={handleMarkCorner}
+                disabled={simulationActive}
+                sx={{ fontWeight: 700, borderRadius: 2.5, color: '#1b5e20', borderColor: '#81c784' }}
+              >
+                {isChhattisgarhi ? '📍 कोना जोड़व' : '📍 कोना जोड़ें'}
+              </Button>
+              {points.length > 0 && (
+                <Button
+                  variant="outlined"
+                  size="small"
+                  startIcon={<UndoIcon />}
+                  onClick={handleUndoLastPoint}
+                  disabled={simulationActive}
+                  sx={{ fontWeight: 700, borderRadius: 2.5, color: '#b45309', borderColor: '#fcd34d', whiteSpace: 'nowrap' }}
+                >
+                  {isChhattisgarhi ? 'हटाव' : 'पिछला हटाएं'}
+                </Button>
+              )}
+            </Box>
+          )}
           {trackingState === 'idle' && (
             <Button
               variant="contained"
