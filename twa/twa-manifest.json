@@ -20,8 +20,8 @@
     "path": "./kisan-release-key.keystore",
     "alias": "kisan-alias"
   },
-  "appVersionName": "1.0.110",
-  "appVersionCode": 111,
+  "appVersionName": "1.0.111",
+  "appVersionCode": 112,
   "shortcuts": [
     {
       "name": "फसल डॉक्टर",

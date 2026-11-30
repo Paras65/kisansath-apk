@@ -102,42 +102,29 @@ const scoreVoice = (v) => {
 
   let score = 100; // Base score for any confirmed Hindi-capable voice
 
-  // Bhaira Kaka is an elderly village uncle / grandfather (काका) - prioritize male voices within Hindi!
-  const isExplicitMale =
+  // Kisan Mitan (किसान मितान) — Prioritize Natural Neural & Studio-Quality Hindi Voices!
+  const isNaturalOrNeural =
+    name.includes('natural') ||
+    name.includes('neural') ||
+    uri.includes('natural') ||
+    uri.includes('neural');
+  const isGoogleVoice = name.includes('google') || uri.includes('google');
+  const isOnlineVoice = name.includes('online') || uri.includes('online');
+
+  const isPreferredMitanVoice =
     fullId.includes('madhur') ||
-    fullId.includes('prabhat') ||
-    fullId.includes('rishi') ||
-    fullId.includes('neel') ||
-    fullId.includes('hemant') ||
-    fullId.includes('cmn') || // Google WaveNet/Neural Hindi male model
-    fullId.includes('male') ||
-    fullId.includes('पुरुष');
-
-  const isExplicitFemale =
     fullId.includes('swara') ||
+    fullId.includes('prabhat') ||
     fullId.includes('neerja') ||
-    fullId.includes('kalpana') ||
-    fullId.includes('lekha') ||
-    fullId.includes('cfn') || // Google female model
-    fullId.includes('hie') ||
-    fullId.includes('female') ||
-    fullId.includes('महिला') ||
-    fullId.includes('woman');
+    fullId.includes('cmn') ||
+    fullId.includes('cfn');
 
-  // Microsoft Natural Neural voices
-  if (name.includes('natural') || name.includes('neural')) score += 45;
-  if (name.includes('google')) score += 30;
-  if (name.includes('online')) score += 15;
-
-  // Gender weighting for Bhaira Kaka persona:
-  if (isExplicitMale) {
-    score += 100; // Heavily favor authentic male Hindi voice (e.g. Microsoft Madhur, Google CMN)
-  } else if (isExplicitFemale) {
-    score += 15; // Still a valid Hindi voice (e.g. Swara/Kalpana), 100x better than English gibberish!
-  } else {
-    // Neutral Hindi (e.g. "Google हिन्दी")
-    score += 35;
-  }
+  // Quality-first weighting: Natural Neural > Google > Online > Standard
+  if (isNaturalOrNeural) score += 120;
+  if (isGoogleVoice) score += 70;
+  if (isOnlineVoice) score += 30;
+  if (isPreferredMitanVoice) score += 45;
+  if (fullId.includes('madhur') || fullId.includes('cmn') || fullId.includes('male')) score += 15;
 
   // Slight bonus if marked system default
   if (v.default) score += 5;
@@ -181,27 +168,23 @@ const selectBestVoice = () => {
 
   if (bestVoice && highestScore > 0) {
     const fullId = `${bestVoice.name || ''} ${bestVoice.voiceURI || ''}`.toLowerCase();
-    const isMale =
-      fullId.includes('madhur') ||
-      fullId.includes('prabhat') ||
-      fullId.includes('rishi') ||
-      fullId.includes('neel') ||
-      fullId.includes('hemant') ||
-      fullId.includes('cmn') ||
-      fullId.includes('male') ||
-      fullId.includes('पुरुष');
+    const isNeural =
+      fullId.includes('natural') ||
+      fullId.includes('neural') ||
+      fullId.includes('google') ||
+      fullId.includes('online');
 
     return {
       voice: bestVoice,
       lang: 'hi-IN',
       hasHindiVoice: true,
-      isMaleVoice: isMale
+      isNeuralVoice: isNeural
     };
   }
 
   // NO GENUINE HINDI VOICE EXISTS in the browser (e.g. desktop Windows with only English US voices)!
   // Never return voices[0] or an English voice to prevent alien gibberish.
-  return { voice: null, lang: 'hi-IN', hasHindiVoice: false, isMaleVoice: false };
+  return { voice: null, lang: 'hi-IN', hasHindiVoice: false, isNeuralVoice: false };
 };
 
 /**
@@ -472,7 +455,7 @@ const speakViaWebSpeech = (cleanText, onEndCallback, forceWebSpeech = false) => 
   webSpeechQueue = [...sentences];
   isWebSpeechQueueActive = true;
 
-  const { voice, lang, hasHindiVoice, isMaleVoice } = selectBestVoice();
+  const { voice, lang, hasHindiVoice } = selectBestVoice();
   let chosenVoice = voice;
 
   const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
@@ -528,8 +511,10 @@ const speakViaWebSpeech = (cleanText, onEndCallback, forceWebSpeech = false) => 
       utterance.voice = voiceToUse;
     }
     utterance.lang = 'hi-IN'; // STRICTLY hi-IN! Never an English locale!
-    utterance.rate = (voiceInfo && voiceInfo.isMaleVoice) ? 0.90 : 0.86; // Natural elder pace
-    utterance.pitch = (voiceInfo && voiceInfo.isMaleVoice) ? 0.85 : 0.62; // Deeper baritone inflection
+    utterance.volume = 1.0;
+    // Premium smooth Mitan prosody: keep neural voices at natural pitch (1.0) so they never sound robotic
+    utterance.rate = (voiceInfo && voiceInfo.isNeuralVoice) ? 0.98 : 0.94;
+    utterance.pitch = (voiceInfo && voiceInfo.isNeuralVoice) ? 1.0 : 0.96;
 
     utterance.onstart = () => {
       if (sessionId !== currentSpeechSessionId) return;
@@ -539,7 +524,12 @@ const speakViaWebSpeech = (cleanText, onEndCallback, forceWebSpeech = false) => 
 
     utterance.onend = () => {
       if (sessionId !== currentSpeechSessionId || !isWebSpeechQueueActive) return;
-      playNextSentence();
+      // Subtle 65ms natural breath pause between sentences for smooth conversational flow
+      setTimeout(() => {
+        if (sessionId === currentSpeechSessionId && isWebSpeechQueueActive) {
+          playNextSentence();
+        }
+      }, 65);
     };
 
     utterance.onerror = (e) => {
@@ -616,15 +606,11 @@ const fallbackAudioStream = (cleanText, onEndCallback) => {
       audio.src = url;
       currentAudio = audio;
 
-      // CRITICAL BHAIRA KAKA BARITONE TRANSFORMATION:
-      // Google Translate TTS is natively a high female voice (~215Hz).
-      // By setting preservesPitch = false and playbackRate = 0.82:
-      // The audio is pitch-shifted down by 18% (resampled down to ~176Hz masculine baritone),
-      // while maintaining a lively, natural speaking tempo (~140 words/min) that never feels slow or sluggish!
-      audio.preservesPitch = false;
-      if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = false;
-      if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = false;
-      audio.playbackRate = 0.82;
+      // Smooth natural Kisan Mitan stream: preserve natural pitch and clear conversational tempo
+      audio.preservesPitch = true;
+      if ('mozPreservesPitch' in audio) audio.mozPreservesPitch = true;
+      if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+      audio.playbackRate = 0.96;
 
       audio.onended = () => {
         playNextChunk();
