@@ -1,8 +1,8 @@
 {
-  "version": "1.0.103",
+  "version": "1.0.104",
   "minSupportedVersion": "1.0.0",
   "apkDownloadUrl": "https://github.com/Paras65/kisansath-apk/releases/latest/download/kisan-saathi.apk",
-  "releaseName": "किसान मितान छत्तीसगढ़ v1.0.103",
-  "releaseNotes": "✨ सभी मॉड्यूल (मेरा खेत, GPS, मिट्टी सेंसर, टोकन गाइड, मोटर, डिवाइस हब, FAQ, कानूनी पृष्ठ) अब पूर्ण-पृष्ठ (नेटिव पेज) अनुभव में।",
+  "releaseName": "किसान मितान छत्तीसगढ़ v1.0.104",
+  "releaseNotes": "🎨 सभी कार्ड व UI तत्वों के कॉर्नर रेडियस (borderRadius) का संतुलित सुधार — गोल/कैप्सूल आकार से स्वच्छ आधुनिक कार्ड लेआउट।",
   "updatedAt": "2026-11-30"
 }
