@@ -39,6 +39,7 @@ import { notify } from '../services/notificationService';
 import { openNativeSms, vibrateDevice } from '../utils/capacitorUtils';
 import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
+import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 
 export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherContext, inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
@@ -131,12 +132,16 @@ export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherC
     speakText(msg);
   };
 
-  const HeaderWrap = inline ? Box : DialogTitle;
-  const ContentWrap = inline ? Box : DialogContent;
-  const ActionsWrap = inline ? Box : DialogActions;
+  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(inline);
 
-  const innerContent = (
-    <>
+  return (
+    <InAppModalShell
+      inline={inline}
+      open={open}
+      onClose={handleModalClose}
+      maxWidth="sm"
+      inlineSx={{ boxShadow: '0 4px 20px rgba(1,87,155,0.1)' }}
+    >
       <HeaderWrap sx={{ bgcolor: '#01579b', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <PowerSettingsNewIcon sx={{ color: '#81d4fa', fontSize: 28 }} />
@@ -387,20 +392,6 @@ export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherC
           {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
         </Button>
       </ActionsWrap>
-    </>
-  );
-
-  if (inline) {
-    return (
-      <Paper elevation={0} sx={{ borderRadius: 3.5, overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(1,87,155,0.1)', bgcolor: '#fafbf9' }}>
-        {innerContent}
-      </Paper>
-    );
-  }
-
-  return (
-    <Dialog open={open} onClose={handleModalClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
-      {innerContent}
-    </Dialog>
+    </InAppModalShell>
   );
 };

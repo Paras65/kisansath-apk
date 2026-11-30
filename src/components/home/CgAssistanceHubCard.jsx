@@ -210,7 +210,7 @@ export const CgAssistanceHubCard = ({
               <Button
                 size="small"
                 variant="outlined"
-                href={appConfig.portals?.tokenTuharHathUrl || appConfig.portals?.tokenUrl || 'http://khadya.cg.nic.in/'}
+                href={appConfig.portals?.tokenTuharHathUrl || appConfig.portals?.tokenUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 endIcon={<OpenInNewIcon sx={{ fontSize: 12 }} />}

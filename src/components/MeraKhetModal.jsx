@@ -60,6 +60,7 @@ import { speakText, stopSpeech } from '../utils/speech';
 import { fetchLiveWeather, getCachedWeather } from '../services/weatherService';
 import { appConfig } from '../config/appConfig';
 import { useLanguage } from '../utils/i18n';
+import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 
 const FieldGpsTrackerModal = lazy(() => import('./FieldGpsTrackerModal').then((m) => ({ default: m.FieldGpsTrackerModal })));
 const SoilIotSensorModal = lazy(() => import('./SoilIotSensorModal').then((m) => ({ default: m.SoilIotSensorModal })));
@@ -301,12 +302,26 @@ export const MeraKhetModal = ({ open = true, onClose = () => {}, selectedDistric
     }
   };
 
-  const HeaderWrap = inline ? Box : DialogTitle;
-  const ContentWrap = inline ? Box : DialogContent;
-  const ActionsWrap = inline ? Box : DialogActions;
+  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(inline);
 
-  const mainShellContent = (
+  return (
     <>
+      <InAppModalShell
+        inline={inline}
+        open={open}
+        onClose={handleModalClose}
+        maxWidth="lg"
+        paperSx={{
+          borderRadius: { xs: 2.5, sm: 3.5 },
+          maxHeight: '94vh',
+          bgcolor: '#f8faf6',
+          boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
+        }}
+        inlineSx={{
+          borderRadius: { xs: 2.5, sm: 3.5 },
+          bgcolor: '#f8faf6',
+        }}
+      >
       {/* Dialog Header */}
       <HeaderWrap
         sx={{
@@ -1035,42 +1050,7 @@ export const MeraKhetModal = ({ open = true, onClose = () => {}, selectedDistric
             {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
           </Button>
         </ActionsWrap>
-    </>
-  );
-
-  return (
-    <>
-      {inline ? (
-        <Paper
-          elevation={0}
-          sx={{
-            borderRadius: { xs: 2.5, sm: 3.5 },
-            overflow: 'hidden',
-            border: '1px solid #e2e8f0',
-            bgcolor: '#f8faf6',
-            boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
-          }}
-        >
-          {mainShellContent}
-        </Paper>
-      ) : (
-        <Dialog
-          open={open}
-          onClose={handleModalClose}
-          fullWidth
-          maxWidth="lg"
-          PaperProps={{
-            sx: {
-              borderRadius: { xs: 2.5, sm: 3.5 },
-              maxHeight: '94vh',
-              bgcolor: '#f8faf6',
-              boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
-            },
-          }}
-        >
-          {mainShellContent}
-        </Dialog>
-      )}
+      </InAppModalShell>
 
       {/* ========================================================= */}
       {/* DIALOG 2: ADD NEW PLOT MODAL */}

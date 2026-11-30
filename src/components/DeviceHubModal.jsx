@@ -46,6 +46,7 @@ import { notify } from '../services/notificationService';
 import { openNativeDialer, openNativeSms, vibrateDevice } from '../utils/capacitorUtils';
 import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
+import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 
 export const DeviceHubModal = ({
   open = true,
@@ -229,12 +230,25 @@ export const DeviceHubModal = ({
 
   const telemetry = getMotorTelemetry(isMotorOn);
 
-  const HeaderWrap = inline ? Box : DialogTitle;
-  const ContentWrap = inline ? Box : DialogContent;
-  const ActionsWrap = inline ? Box : DialogActions;
+  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(inline);
 
-  const innerContent = (
-    <>
+  return (
+    <InAppModalShell
+      inline={inline}
+      open={open}
+      onClose={handleClose}
+      maxWidth="md"
+      paperSx={{
+        borderRadius: { xs: 0, sm: '20px' },
+        bgcolor: '#f8faf6',
+        m: { xs: 0, sm: 2 },
+        maxHeight: { xs: '100%', sm: '92vh' }
+      }}
+      inlineSx={{
+        borderRadius: '20px',
+        bgcolor: '#f8faf6',
+      }}
+    >
       {/* Modal Header */}
       <HeaderWrap
         sx={{
@@ -1039,42 +1053,6 @@ export const DeviceHubModal = ({
           {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'पूरा (Done)' : 'पूर्ण (Done)')}
         </Button>
       </ActionsWrap>
-    </>
-  );
-
-  if (inline) {
-    return (
-      <Paper
-        elevation={0}
-        sx={{
-          borderRadius: '20px',
-          overflow: 'hidden',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
-          bgcolor: '#f8faf6',
-        }}
-      >
-        {innerContent}
-      </Paper>
-    );
-  }
-
-  return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      fullWidth
-      maxWidth="md"
-      PaperProps={{
-        sx: {
-          borderRadius: { xs: 0, sm: '20px' },
-          bgcolor: '#f8faf6',
-          m: { xs: 0, sm: 2 },
-          maxHeight: { xs: '100%', sm: '92vh' }
-        }
-      }}
-    >
-      {innerContent}
-    </Dialog>
+    </InAppModalShell>
   );
 };

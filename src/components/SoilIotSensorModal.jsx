@@ -36,6 +36,7 @@ import { speakText, stopSpeech } from '../utils/speech';
 import { notify } from '../services/notificationService';
 import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
+import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 
 export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToCalculator, plotName = 'खेत', inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
@@ -136,12 +137,16 @@ export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToC
     }
   };
 
-  const HeaderWrap = inline ? Box : DialogTitle;
-  const ContentWrap = inline ? Box : DialogContent;
-  const ActionsWrap = inline ? Box : DialogActions;
+  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(inline);
 
-  const innerContent = (
-    <>
+  return (
+    <InAppModalShell
+      inline={inline}
+      open={open}
+      onClose={handleModalClose}
+      maxWidth="sm"
+      inlineSx={{ boxShadow: '0 4px 20px rgba(0,77,64,0.1)' }}
+    >
       <HeaderWrap sx={{ bgcolor: '#004d40', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <ScienceIcon sx={{ color: '#80cbc4', fontSize: 26 }} />
@@ -392,20 +397,6 @@ export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToC
           )}
         </Box>
       </ActionsWrap>
-    </>
-  );
-
-  if (inline) {
-    return (
-      <Paper elevation={0} sx={{ borderRadius: 3.5, overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,77,64,0.1)', bgcolor: '#fafbf9' }}>
-        {innerContent}
-      </Paper>
-    );
-  }
-
-  return (
-    <Dialog open={open} onClose={handleModalClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
-      {innerContent}
-    </Dialog>
+    </InAppModalShell>
   );
 };

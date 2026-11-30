@@ -31,6 +31,7 @@ import { appConfig } from '../config/appConfig';
 import { speakText, stopSpeech } from '../utils/speech';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
 import { calculatePaddyProcurement, stepAcre } from '../utils/unitConverter';
+import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 
 export const TokenGuideModal = ({
   open = true,
@@ -72,19 +73,23 @@ export const TokenGuideModal = ({
 
   const tokenPortalUrl =
     appConfig.portals?.tokenTuharHathUrl ||
-    appConfig.portals?.tokenUrl ||
-    'https://kisan.cg.nic.in/';
+    appConfig.portals?.tokenUrl;
   const foodHelpline =
     appConfig.helpline?.foodDeptHelpline ||
     appConfig.contacts?.foodDeptHelpline ||
     '1800-233-3663';
 
-  const HeaderWrap = inline ? Box : DialogTitle;
-  const ContentWrap = inline ? Box : DialogContent;
-  const ActionsWrap = inline ? Box : DialogActions;
+  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(inline);
 
-  const innerContent = (
-    <>
+  return (
+    <InAppModalShell
+      inline={inline}
+      open={open}
+      onClose={() => { stopSpeech(); onClose(); }}
+      maxWidth="md"
+      paperSx={{ m: { xs: 1, sm: 2 } }}
+      inlineSx={{ bgcolor: '#fafafa' }}
+    >
       {/* Modal Header */}
       <HeaderWrap
         sx={{
@@ -650,41 +655,6 @@ export const TokenGuideModal = ({
           </Button>
         </Box>
       </ActionsWrap>
-    </>
-  );
-
-  if (inline) {
-    return (
-      <Paper
-        elevation={0}
-        sx={{
-          borderRadius: 3.5,
-          overflow: 'hidden',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
-          bgcolor: '#fafafa',
-        }}
-      >
-        {innerContent}
-      </Paper>
-    );
-  }
-
-  return (
-    <Dialog
-      open={open}
-      onClose={() => { stopSpeech(); onClose(); }}
-      maxWidth="md"
-      fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 3.5,
-          overflow: 'hidden',
-          m: { xs: 1, sm: 2 }
-        }
-      }}
-    >
-      {innerContent}
-    </Dialog>
+    </InAppModalShell>
   );
 };

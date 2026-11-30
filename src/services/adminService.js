@@ -523,11 +523,11 @@ export const getAdminExternalConfig = async () => {
       },
       portals: {
         name: 'External Government Portals',
-        agristack: 'https://cgfr.agristack.gov.in/',
-        bhuiyan: 'https://bhuiyan.cg.nic.in/',
-        khadya: 'http://khadya.cg.nic.in/',
-        pmkisan: 'https://pmkisan.gov.in/',
-        creda: 'https://creda.cgstate.gov.in/',
+        agristack: appConfig.portals.agristackUrl,
+        bhuiyan: appConfig.portals.bhuiyanUrl,
+        khadya: appConfig.portals.tokenUrl,
+        pmkisan: appConfig.portals.pmKisanUrl,
+        creda: appConfig.portals.credaUrl,
         envKeys: {
           agristack: 'VITE_PORTAL_AGRISTACK_URL',
           bhuiyan: 'VITE_PORTAL_BHUIYAN_URL',

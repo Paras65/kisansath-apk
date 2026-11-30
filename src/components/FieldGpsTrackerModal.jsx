@@ -36,6 +36,7 @@ import { speakText, stopSpeech } from '../utils/speech';
 import { vibrateDevice, setNativeKeepScreenOn } from '../utils/capacitorUtils';
 import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
+import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 
 export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveArea, plotName = 'खेत', inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
@@ -357,12 +358,10 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
     }
   };
 
-  const HeaderWrap = inline ? Box : DialogTitle;
-  const ContentWrap = inline ? Box : DialogContent;
-  const ActionsWrap = inline ? Box : DialogActions;
+  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(inline);
 
-  const innerContent = (
-    <>
+  return (
+    <InAppModalShell inline={inline} open={open} onClose={onClose} maxWidth="sm">
       <HeaderWrap
         sx={{
           bgcolor: '#1b5e20',
@@ -662,20 +661,6 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
           {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
         </Button>
       </ActionsWrap>
-    </>
-  );
-
-  if (inline) {
-    return (
-      <Paper elevation={0} sx={{ borderRadius: 3.5, overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(27,94,32,0.1)', bgcolor: '#fafbf9' }}>
-        {innerContent}
-      </Paper>
-    );
-  }
-
-  return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
-      {innerContent}
-    </Dialog>
+    </InAppModalShell>
   );
 };

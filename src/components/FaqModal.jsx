@@ -26,6 +26,7 @@ import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 import EmailIcon from '@mui/icons-material/Email';
 
 import { useLanguage } from '../utils/i18n';
+import { InAppModalShell, getModalWrappers } from './common/InAppModalShell';
 import { appConfig } from '../config/appConfig';
 import { speakText, stopSpeech } from '../utils/speech';
 import { notify } from '../services/notificationService';
@@ -180,12 +181,23 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
     onClose();
   };
 
-  const HeaderWrap = inline ? Box : DialogTitle;
-  const ContentWrap = inline ? Box : DialogContent;
-  const ActionsWrap = inline ? Box : DialogActions;
+  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(inline);
 
-  const innerContent = (
-    <>
+  return (
+    <InAppModalShell
+      inline={inline}
+      open={open}
+      onClose={handleClose}
+      maxWidth="md"
+      paperSx={{
+        boxShadow: '0 8px 32px rgba(27,94,32,0.25)',
+        maxHeight: '92vh',
+      }}
+      inlineSx={{
+        boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
+        bgcolor: '#f8fafc',
+      }}
+    >
       {/* Header */}
       <HeaderWrap
         sx={{
@@ -441,42 +453,6 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
             : (isChhattisgarhi ? 'समझ गेन (बंद करव)' : 'समझ गया (बंद करें)')}
         </Button>
       </ActionsWrap>
-    </>
-  );
-
-  if (inline) {
-    return (
-      <Paper
-        elevation={0}
-        sx={{
-          borderRadius: 3.5,
-          overflow: 'hidden',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
-          bgcolor: '#f8fafc',
-        }}
-      >
-        {innerContent}
-      </Paper>
-    );
-  }
-
-  return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      maxWidth="md"
-      fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 3.5,
-          overflow: 'hidden',
-          boxShadow: '0 8px 32px rgba(27,94,32,0.25)',
-          maxHeight: '92vh',
-        }
-      }}
-    >
-      {innerContent}
-    </Dialog>
+    </InAppModalShell>
   );
 };
