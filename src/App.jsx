@@ -64,6 +64,7 @@ const FieldGpsTrackerModal = lazy(() => import('./components/FieldGpsTrackerModa
 const SoilIotSensorModal = lazy(() => import('./components/SoilIotSensorModal').then((m) => ({ default: m.SoilIotSensorModal })));
 const MotorControllerModal = lazy(() => import('./components/MotorControllerModal').then((m) => ({ default: m.MotorControllerModal })));
 const ShareModal = lazy(() => import('./components/ShareModal').then((m) => ({ default: m.ShareModal })));
+const LegalInfoPage = lazy(() => import('./components/LegalInfoPage').then((m) => ({ default: m.LegalInfoPage })));
 
 let kakaBrainPromise = null;
 const loadKakaBrain = () => {
@@ -1079,6 +1080,13 @@ function App() {
                   onClose={() => handleTabChange('home')}
                 />
               )}
+              {['privacy', 'terms', 'disclaimer', 'about', 'contact'].includes(currentTab) && (
+                <LegalInfoPage
+                  page={currentTab}
+                  onNavigate={handleTabChange}
+                  onClose={() => handleTabChange('home')}
+                />
+              )}
             </Suspense>
           </ErrorBoundary>
 
@@ -1202,6 +1210,29 @@ function App() {
               <Typography variant="caption" sx={{ color: '#64748b', display: 'flex', alignItems: 'center', gap: 0.5 }}>
                 {isChhattisgarhi ? '🔒 100% सुरक्षित • बिना नेट के भी चलही' : '🔒 100% सुरक्षित • ऑफलाइन सुलभ'}
               </Typography>
+            </Box>
+            <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1.4, flexWrap: 'wrap', mt: 1, pt: 0.8, borderTop: '1px dashed #e2e8f0' }}>
+              {[
+                { id: 'privacy', path: '/privacy', label: isChhattisgarhi ? 'गोपनीयता नीति' : 'गोपनीयता नीति' },
+                { id: 'terms', path: '/terms', label: isChhattisgarhi ? 'नियम व शर्त' : 'नियम व शर्तें' },
+                { id: 'disclaimer', path: '/disclaimer', label: 'अस्वीकरण' },
+                { id: 'about', path: '/about', label: isChhattisgarhi ? 'हमर बारे म' : 'हमारे बारे में' },
+                { id: 'contact', path: '/contact', label: isChhattisgarhi ? 'संपर्क करव' : 'संपर्क करें' },
+              ].map((link) => (
+                <Typography
+                  key={link.id}
+                  component="a"
+                  href={link.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleTabChange(link.id);
+                  }}
+                  variant="caption"
+                  sx={{ color: '#475569', fontWeight: 700, fontSize: '0.7rem', textDecoration: 'none', '&:hover': { color: '#1b5e20', textDecoration: 'underline' } }}
+                >
+                  {link.label}
+                </Typography>
+              ))}
             </Box>
           </Box>
         </Box>
@@ -1400,21 +1431,44 @@ function App() {
               </Box>
             </Box>
 
-            {/* Bottom Copyright Sub-Bar */}
+            {/* Bottom Legal Links & Copyright Sub-Bar */}
             <Box
               sx={{
-                pt: 2.5,
+                pt: 2,
                 borderTop: '1px solid #f1f5f9',
                 display: 'flex',
-                flexDirection: { xs: 'column', sm: 'row' },
+                flexDirection: { xs: 'column', md: 'row' },
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                gap: 1
+                gap: 1.2
               }}
             >
               <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.75rem' }}>
                 © {new Date().getFullYear()} {appConfig.appName} • {appConfig.stateName} किसान कल्याण मंच • सर्वाधिकार सुरक्षित
               </Typography>
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap', justifyContent: 'center' }}>
+                {[
+                  { id: 'privacy', path: '/privacy', label: 'गोपनीयता नीति' },
+                  { id: 'terms', path: '/terms', label: 'नियम व शर्तें' },
+                  { id: 'disclaimer', path: '/disclaimer', label: 'अस्वीकरण' },
+                  { id: 'about', path: '/about', label: 'हमारे बारे में' },
+                  { id: 'contact', path: '/contact', label: 'संपर्क करें' },
+                ].map((link) => (
+                  <Typography
+                    key={link.id}
+                    component="a"
+                    href={link.path}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleTabChange(link.id);
+                    }}
+                    variant="caption"
+                    sx={{ color: '#475569', fontWeight: 700, fontSize: '0.74rem', textDecoration: 'none', '&:hover': { color: '#1b5e20', textDecoration: 'underline' } }}
+                  >
+                    {link.label}
+                  </Typography>
+                ))}
+              </Box>
               <Typography variant="caption" sx={{ color: '#94a3b8', fontSize: '0.72rem' }}>
                 {isChhattisgarhi
                   ? 'भारतीय किसान मन बर ❤️ ले बने • बिना इंटरनेट के घलो सुलभ'

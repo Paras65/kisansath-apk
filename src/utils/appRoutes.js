@@ -93,6 +93,36 @@ export const APP_ROUTES = {
     aliases: [],
     isPrimaryTab: false,
   },
+  privacy: {
+    id: 'privacy',
+    path: '/privacy',
+    aliases: ['/privacy-policy'],
+    isPrimaryTab: false,
+  },
+  terms: {
+    id: 'terms',
+    path: '/terms',
+    aliases: ['/terms-and-conditions'],
+    isPrimaryTab: false,
+  },
+  disclaimer: {
+    id: 'disclaimer',
+    path: '/disclaimer',
+    aliases: [],
+    isPrimaryTab: false,
+  },
+  about: {
+    id: 'about',
+    path: '/about',
+    aliases: ['/about-us'],
+    isPrimaryTab: false,
+  },
+  contact: {
+    id: 'contact',
+    path: '/contact',
+    aliases: ['/contact-us'],
+    isPrimaryTab: false,
+  },
 };
 
 const ROUTE_ALIAS_MAP = {
@@ -126,6 +156,15 @@ const ROUTE_ALIAS_MAP = {
   'motor-controller': 'motor',
   tubewell: 'motor',
   share: 'share',
+  privacy: 'privacy',
+  'privacy-policy': 'privacy',
+  terms: 'terms',
+  'terms-and-conditions': 'terms',
+  disclaimer: 'disclaimer',
+  about: 'about',
+  'about-us': 'about',
+  contact: 'contact',
+  'contact-us': 'contact',
 };
 
 const SCHEMES_SUBTAB_MAP = {

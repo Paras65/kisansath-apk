@@ -22,7 +22,6 @@ import CalculateIcon from '@mui/icons-material/Calculate';
 import StorefrontIcon from '@mui/icons-material/Storefront';
 import ForumIcon from '@mui/icons-material/Forum';
 import AndroidIcon from '@mui/icons-material/Android';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import SensorsIcon from '@mui/icons-material/Sensors';
 import SettingsIcon from '@mui/icons-material/Settings';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
@@ -240,33 +239,8 @@ export const Header = ({
           gap: { xs: 0.6, md: 1.5 }
         }}
       >
-        {/* App Logo, Name & Universal Back Button */}
+        {/* App Logo & Name */}
         <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.8, sm: 1.2 }, flexShrink: 0 }}>
-          {currentTab !== 'home' && (
-            <Tooltip title={isChhattisgarhi ? "होम स्क्रीन म वापस जावव" : "होम स्क्रीन पर वापस जाएं"}>
-              <IconButton
-                onClick={() => {
-                  stopSpeech();
-                  onNavigate('home');
-                }}
-                aria-label="वापस होम"
-                sx={{
-                  color: '#fff',
-                  bgcolor: 'rgba(255,255,255,0.18)',
-                  width: { xs: 34, sm: 38 },
-                  height: { xs: 34, sm: 38 },
-                  borderRadius: 2.5,
-                  border: '1px solid rgba(255,255,255,0.25)',
-                  mr: 0.4,
-                  flexShrink: 0,
-                  '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' }
-                }}
-              >
-                <ArrowBackIcon sx={{ fontSize: { xs: 18, sm: 20 } }} />
-              </IconButton>
-            </Tooltip>
-          )}
-
           <Box
             onClick={handleLogoClick}
             sx={{ display: 'flex', alignItems: 'center', gap: 1.2, cursor: 'pointer', flexShrink: 0, userSelect: 'none' }}
