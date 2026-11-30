@@ -1,1 +1,300 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Deep 3D Emerald Ambient Background -->
+    <linearGradient id="bgGrad3D" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#2e7d32"/>
+      <stop offset="38%" stop-color="#17521c"/>
+      <stop offset="82%" stop-color="#0a300e"/>
+      <stop offset="100%" stop-color="#041806"/>
+    </linearGradient>
+
+    <!-- Volumetric Radial Center Glow -->
+    <radialGradient id="centerSpotlight" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#4caf50" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#1b5e20" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#020e03" stop-opacity="0.55"/>
+    </radialGradient>
+
+    <!-- 3D Golden Sun Corona -->
+    <radialGradient id="sunGlow" cx="50%" cy="46%" r="54%" fx="50%" fy="42%">
+      <stop offset="0%" stop-color="#fffde7" stop-opacity="1"/>
+      <stop offset="24%" stop-color="#ffe082" stop-opacity="0.95"/>
+      <stop offset="52%" stop-color="#ffb300" stop-opacity="0.62"/>
+      <stop offset="78%" stop-color="#e65100" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#1b5e20" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 3D Spherical Sun Orb Gradient (Off-center light source) -->
+    <radialGradient id="sunSphere3D" cx="50%" cy="50%" r="50%" fx="34%" fy="30%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="22%" stop-color="#fff59d"/>
+      <stop offset="58%" stop-color="#fbc02d"/>
+      <stop offset="88%" stop-color="#f57f17"/>
+      <stop offset="100%" stop-color="#c65102"/>
+    </radialGradient>
+
+    <!-- 3D Sculpted Metallic Gold Grain Gradient -->
+    <linearGradient id="goldGrain3D" x1="15%" y1="0%" x2="88%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="14%" stop-color="#fff59d"/>
+      <stop offset="46%" stop-color="#fbc02d"/>
+      <stop offset="76%" stop-color="#e65100"/>
+      <stop offset="100%" stop-color="#7c3800"/>
+    </linearGradient>
+
+    <!-- 3D Grain Specular Ridge -->
+    <linearGradient id="grainHi" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#fff9c4" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#fbc02d" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 3D Metallic Gold Embossed Text Gradient -->
+    <linearGradient id="brandTextGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="35%" stop-color="#fff8e1"/>
+      <stop offset="72%" stop-color="#ffd54f"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <!-- 3D Gold Horizon Bar -->
+    <linearGradient id="goldLineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#ffd54f" stop-opacity="0.85"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#ffd54f" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 3D Glossy Leaf (Lit Side) -->
+    <linearGradient id="leafGradLight" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f1f8e9"/>
+      <stop offset="20%" stop-color="#aed581"/>
+      <stop offset="60%" stop-color="#43a047"/>
+      <stop offset="100%" stop-color="#1b5e20"/>
+    </linearGradient>
+
+    <!-- 3D Glossy Leaf (Shaded Side) -->
+    <linearGradient id="leafGradDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4caf50"/>
+      <stop offset="42%" stop-color="#2e7d32"/>
+      <stop offset="82%" stop-color="#124116"/>
+      <stop offset="100%" stop-color="#061e08"/>
+    </linearGradient>
+
+    <!-- 3D Water Dewdrop -->
+    <radialGradient id="dewGrad" cx="50%" cy="50%" r="50%" fx="32%" fy="28%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#e8f5e9" stop-opacity="0.55"/>
+      <stop offset="82%" stop-color="#2e7d32" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#0a2e0d" stop-opacity="0.85"/>
+    </radialGradient>
+
+    <!-- 3D Field Terraces -->
+    <linearGradient id="fieldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2e7d32"/>
+      <stop offset="100%" stop-color="#0f3812"/>
+    </linearGradient>
+    <linearGradient id="fieldGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#16501b"/>
+      <stop offset="45%" stop-color="#0d3510"/>
+      <stop offset="100%" stop-color="#041505"/>
+    </linearGradient>
+
+    <!-- Volumetric Light Beam -->
+    <linearGradient id="beamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#fff9c4" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#fff9c4" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Heavy 3D Floating Emblem Shadow -->
+    <filter id="shadow3D" x="-25%" y="-25%" width="155%" height="155%">
+      <feDropShadow dx="0" dy="14" stdDeviation="11" flood-color="#020d03" flood-opacity="0.65"/>
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+
+    <!-- Individual Grain 3D Depth Shadow -->
+    <filter id="grainShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="2" dy="5" stdDeviation="3.5" flood-color="#2a1200" flood-opacity="0.55"/>
+    </filter>
+
+    <!-- 3D Embossed Text Shadow -->
+    <filter id="textShadow3D" x="-15%" y="-25%" width="130%" height="170%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#020c03" flood-opacity="0.92"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#5d3a00" flood-opacity="0.7"/>
+    </filter>
+
+    <!-- Sun Ambient Depth -->
+    <filter id="deepShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#041a06" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+
+  <!-- 1. FULL-BLEED 3D EMERALD BACKGROUND -->
+  <rect x="0" y="0" width="512" height="512" rx="0" fill="url(#bgGrad3D)"/>
+  <rect x="0" y="0" width="512" height="512" rx="0" fill="url(#centerSpotlight)"/>
+
+  <!-- 2. FULL-BLEED 3D CONTOURED CHHATTISGARH FIELDS -->
+  <!-- Back Terrace with Rim Highlight -->
+  <path d="M0 364 C105 316, 196 326, 256 344 C320 364, 412 350, 512 304 L512 512 L0 512 Z"
+        fill="url(#fieldGrad1)" opacity="0.96"/>
+  <path d="M0 364 C105 316, 196 326, 256 344 C320 364, 412 350, 512 304"
+        stroke="#81c784" stroke-width="2.2" fill="none" opacity="0.42"/>
+
+  <!-- Front Terrace with 3D Bevel Rim -->
+  <path d="M0 398 C120 356, 215 368, 276 384 C340 400, 422 386, 512 344 L512 512 L0 512 Z"
+        fill="url(#fieldGrad2)" filter="url(#shadow3D)"/>
+  <path d="M0 398 C120 356, 215 368, 276 384 C340 400, 422 386, 512 344"
+        stroke="#66bb6a" stroke-width="2" fill="none" opacity="0.45"/>
+
+  <!-- Subtle Lower Furrow Highlight -->
+  <path d="M0 472 Q170 448 300 462 Q415 474 512 444" stroke="#43a047" stroke-width="1.8" fill="none" opacity="0.28"/>
+
+  <!-- 3. 3D MAIN EMBLEM GROUP -->
+  <g transform="translate(256, 198) scale(0.86) translate(-256, -235)">
+    <!-- Sun Radiance Corona -->
+    <circle cx="256" cy="202" r="195" fill="url(#sunGlow)"/>
+
+    <!-- Volumetric God-Rays -->
+    <g opacity="0.55">
+      <polygon points="256,200 226,45 286,45" fill="url(#beamGrad)"/>
+      <polygon points="256,200 335,70 385,105" fill="url(#beamGrad)"/>
+      <polygon points="256,200 127,105 177,70" fill="url(#beamGrad)"/>
+    </g>
+
+    <!-- Smart-Mitan Signal Halo Arcs -->
+    <path d="M152 172 A110 110 0 0 1 360 172" stroke="#fff9c4" stroke-width="2.8" stroke-linecap="round" fill="none" opacity="0.34"/>
+    <path d="M126 160 A138 138 0 0 1 386 160" stroke="#ffe082" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.20"/>
+
+    <!-- 3D Spherical Sun Orb -->
+    <circle cx="256" cy="200" r="76" fill="url(#sunSphere3D)" filter="url(#deepShadow)"/>
+    <circle cx="256" cy="200" r="75" stroke="#fff9c4" stroke-width="2" fill="none" opacity="0.45"/>
+    <ellipse cx="242" cy="166" rx="34" ry="15" transform="rotate(-18 242 166)" fill="#ffffff" opacity="0.55"/>
+
+    <!-- 3D GOLDEN PADDY STALK (Sculpted Volume + Crisp Specular) -->
+    <g filter="url(#shadow3D)">
+      <!-- 3D Rounded Central Stem -->
+      <path d="M256 120 Q254 260 256 410" stroke="#5d3200" stroke-width="11" stroke-linecap="round" fill="none"/>
+      <path d="M256 120 Q254 260 256 410" stroke="url(#goldGrain3D)" stroke-width="7.5" stroke-linecap="round" fill="none"/>
+      <path d="M254.5 120 Q252.5 260 254.5 410" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+      <!-- Crown Grain -->
+      <g filter="url(#grainShadow)">
+        <path d="M256 92 C270 114, 270 144, 256 158 C242 144, 242 114, 256 92 Z" fill="url(#goldGrain3D)"/>
+        <path d="M255 96 C262 114, 261 138, 254 149 C249 136, 249 114, 255 96 Z" fill="url(#grainHi)"/>
+        <line x1="256" y1="92" x2="256" y2="66" stroke="#ffe082" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 1: Upper Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M252 140 C226 132, 208 160, 224 180 C244 184, 256 168, 252 140 Z" fill="url(#goldGrain3D)"/>
+        <path d="M249 143 C230 137, 215 157, 225 172 C235 173, 245 160, 249 143 Z" fill="url(#grainHi)"/>
+        <line x1="224" y1="180" x2="196" y2="160" stroke="#ffe082" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M260 140 C286 132, 304 160, 288 180 C268 184, 256 168, 260 140 Z" fill="url(#goldGrain3D)"/>
+        <path d="M263 143 C282 137, 297 157, 287 172 C277 173, 267 160, 263 143 Z" fill="url(#grainHi)"/>
+        <line x1="288" y1="180" x2="316" y2="160" stroke="#ffe082" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 2: Mid-Upper Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M250 178 C214 170, 192 202, 214 227 C237 230, 254 210, 250 178 Z" fill="url(#goldGrain3D)"/>
+        <path d="M247 182 C220 176, 200 200, 217 219 C231 220, 244 205, 247 182 Z" fill="url(#grainHi)"/>
+        <line x1="214" y1="227" x2="178" y2="203" stroke="#ffe082" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M262 178 C298 170, 320 202, 298 227 C275 230, 258 210, 262 178 Z" fill="url(#goldGrain3D)"/>
+        <path d="M265 182 C292 176, 312 200, 295 219 C281 220, 268 205, 265 182 Z" fill="url(#grainHi)"/>
+        <line x1="298" y1="227" x2="334" y2="203" stroke="#ffe082" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 3: Plump Central Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M248 222 C204 214, 180 252, 206 280 C232 284, 252 260, 248 222 Z" fill="url(#goldGrain3D)"/>
+        <path d="M244 227 C210 220, 189 249, 209 271 C228 272, 243 254, 244 227 Z" fill="url(#grainHi)"/>
+        <line x1="206" y1="280" x2="164" y2="254" stroke="#ffe082" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M264 222 C308 214, 332 252, 306 280 C280 284, 260 260, 264 222 Z" fill="url(#goldGrain3D)"/>
+        <path d="M268 227 C302 220, 323 249, 303 271 C284 272, 269 254, 268 227 Z" fill="url(#grainHi)"/>
+        <line x1="306" y1="280" x2="348" y2="254" stroke="#ffe082" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+
+      <!-- Pair 4: Lower Heavy Grains -->
+      <g filter="url(#grainShadow)">
+        <path d="M248 272 C200 264, 176 306, 204 337 C232 340, 252 314, 248 272 Z" fill="url(#goldGrain3D)"/>
+        <path d="M244 277 C208 271, 186 304, 207 327 C226 328, 242 307, 244 277 Z" fill="url(#grainHi)"/>
+        <line x1="204" y1="337" x2="158" y2="310" stroke="#ffe082" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#grainShadow)">
+        <path d="M264 272 C312 264, 336 306, 308 337 C280 340, 260 314, 264 272 Z" fill="url(#goldGrain3D)"/>
+        <path d="M268 277 C304 271, 326 304, 305 327 C286 328, 270 307, 268 277 Z" fill="url(#grainHi)"/>
+        <line x1="308" y1="337" x2="354" y2="310" stroke="#ffe082" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <!-- 3D GLOSSY SPROUT LEAVES WITH GLASSY DEWDROPS -->
+    <g filter="url(#shadow3D)">
+      <!-- Left Leaf -->
+      <path d="M254 358 C194 316, 134 344, 118 405 C158 414, 222 396, 254 358 Z" fill="url(#leafGradLight)"/>
+      <path d="M254 358 C214 348, 164 374, 118 405 C166 400, 220 382, 254 358 Z" fill="url(#leafGradDark)"/>
+      <!-- 3D Raised Midrib -->
+      <path d="M254 360 Q178 370 118 405" stroke="#0b380f" stroke-width="4.5" fill="none" opacity="0.45"/>
+      <path d="M254 358 Q178 368 118 405" stroke="#e8f5e9" stroke-width="3" fill="none" opacity="0.95"/>
+      <path d="M238 358 Q186 346 140 378" stroke="#ffffff" stroke-width="2.2" fill="none" opacity="0.62"/>
+      <!-- 3D Glassy Dewdrops -->
+      <circle cx="176" cy="365" r="7" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="173.5" cy="362.5" r="2.2" fill="#ffffff"/>
+      <circle cx="152" cy="382" r="4.5" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="150.5" cy="380.5" r="1.4" fill="#ffffff"/>
+
+      <!-- Right Leaf -->
+      <path d="M258 358 C318 316, 378 344, 394 405 C354 414, 290 396, 258 358 Z" fill="url(#leafGradLight)"/>
+      <path d="M258 358 C298 348, 348 374, 394 405 C346 400, 292 382, 258 358 Z" fill="url(#leafGradDark)"/>
+      <!-- 3D Raised Midrib -->
+      <path d="M258 360 Q334 370 394 405" stroke="#0b380f" stroke-width="4.5" fill="none" opacity="0.45"/>
+      <path d="M258 358 Q334 368 394 405" stroke="#e8f5e9" stroke-width="3" fill="none" opacity="0.95"/>
+      <path d="M274 358 Q326 346 372 378" stroke="#ffffff" stroke-width="2.2" fill="none" opacity="0.62"/>
+      <!-- 3D Glassy Dewdrops -->
+      <circle cx="336" cy="365" r="7" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="333.5" cy="362.5" r="2.2" fill="#ffffff"/>
+      <circle cx="360" cy="382" r="4.5" fill="url(#dewGrad)" filter="url(#grainShadow)"/>
+      <circle cx="358.5" cy="380.5" r="1.4" fill="#ffffff"/>
+    </g>
+  </g>
+
+  <!-- 4. 3D EMBOSSED METALLIC BRAND TITLE: "किसान मितान" -->
+  <g filter="url(#textShadow3D)">
+    <!-- 3D Extruded Depth Layer -->
+    <text
+      x="256"
+      y="428"
+      text-anchor="middle"
+      font-family="'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif"
+      font-size="48"
+      font-weight="900"
+      letter-spacing="0.5"
+      fill="#4e2c00"
+      opacity="0.9"
+    >किसान मितान</text>
+    <!-- Main 3D Metallic Gold Face -->
+    <text
+      x="256"
+      y="425"
+      text-anchor="middle"
+      font-family="'Nirmala UI', 'Noto Sans Devanagari', 'Mangal', sans-serif"
+      font-size="48"
+      font-weight="900"
+      letter-spacing="0.5"
+      fill="url(#brandTextGrad)"
+    >किसान मितान</text>
+  </g>
+
+  <!-- 3D Metallic Gold Horizon Accent & Center Gem -->
+  <rect x="130" y="439" width="252" height="3.5" rx="1.75" fill="url(#goldLineGrad)"/>
+  <circle cx="256" cy="440.75" r="4.5" fill="#fff9c4" filter="url(#grainShadow)"/>
+
+  <!-- 5. TOP-LEFT GLASSY SPECULAR SHEEN -->
+  <path d="M0 0 C90 0, 210 14, 275 36 C175 26, 68 68, 0 120 Z" fill="#ffffff" opacity="0.16"/>
+</svg>
