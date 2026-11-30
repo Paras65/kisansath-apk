@@ -6,6 +6,7 @@ import PolicyIcon from '@mui/icons-material/Policy';
 import { appConfig } from '../config/appConfig';
 import { getFertilizers, getSchemes, getCachedModuleData, getDistrictSoilHealth } from '../services/apiService';
 import { useLanguage } from '../utils/i18n';
+import { parseRouteFromLocation } from '../utils/appRoutes';
 import { FERTILIZER_DOSES, SCHEMES } from '../data/kisanData';
 import { FertilizerCalculatorSubTab } from './calculator/FertilizerCalculatorSubTab';
 import { DhanMspCalculatorSubTab } from './calculator/DhanMspCalculatorSubTab';
@@ -105,12 +106,15 @@ export const CalculatorSchemesTab = ({ selectedDistrict = 'रायपुर' }
       return null;
     };
 
-    const params = new URLSearchParams(window.location.search);
-    const subtabParam = params.get('subtab');
-    const parsed = parseSubTab(subtabParam);
-    if (parsed !== null) {
-      setSubTab(parsed);
-    }
+    const syncSubTabFromLocation = () => {
+      const parsedRoute = parseRouteFromLocation(window.location);
+      const p = parseSubTab(parsedRoute.subTab);
+      if (p !== null) {
+        setSubTab(p);
+      }
+    };
+
+    syncSubTabFromLocation();
 
     const handleSwitchSubTab = (e) => {
       const target = e?.detail?.subTab ?? e?.detail?.subtab;
@@ -120,8 +124,12 @@ export const CalculatorSchemesTab = ({ selectedDistrict = 'रायपुर' }
       }
     };
 
+    window.addEventListener('popstate', syncSubTabFromLocation);
     window.addEventListener('kisan_switch_subtab', handleSwitchSubTab);
-    return () => window.removeEventListener('kisan_switch_subtab', handleSwitchSubTab);
+    return () => {
+      window.removeEventListener('popstate', syncSubTabFromLocation);
+      window.removeEventListener('kisan_switch_subtab', handleSwitchSubTab);
+    };
   }, []);
 
   const handleSubTabChange = (idx) => {

@@ -33,10 +33,11 @@ import { KakaWalkthroughButton } from './KakaWalkthroughButton';
 import { calculatePaddyProcurement, stepAcre } from '../utils/unitConverter';
 
 export const TokenGuideModal = ({
-  open,
-  onClose,
+  open = true,
+  onClose = () => {},
   initialAcres = 1.0,
-  farmerName = ''
+  farmerName = '',
+  inline = false
 }) => {
   const { isChhattisgarhi } = useLanguage();
   const [activeTab, setActiveTab] = useState(0); // 0: Calculator, 1: 4-Step Guide, 2: Rules & Documents
@@ -78,22 +79,14 @@ export const TokenGuideModal = ({
     appConfig.contacts?.foodDeptHelpline ||
     '1800-233-3663';
 
-  return (
-    <Dialog
-      open={open}
-      onClose={() => { stopSpeech(); onClose(); }}
-      maxWidth="md"
-      fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 3.5,
-          overflow: 'hidden',
-          m: { xs: 1, sm: 2 }
-        }
-      }}
-    >
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const innerContent = (
+    <>
       {/* Modal Header */}
-      <DialogTitle
+      <HeaderWrap
         sx={{
           background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#ffffff',
@@ -128,7 +121,7 @@ export const TokenGuideModal = ({
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
-      </DialogTitle>
+      </HeaderWrap>
 
       {/* Tabs Bar */}
       <Box sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: '#f8fafc' }}>
@@ -173,7 +166,7 @@ export const TokenGuideModal = ({
       </Box>
 
       {/* Modal Body Content */}
-      <DialogContent sx={{ p: { xs: 1.5, sm: 2.5 }, bgcolor: '#fafafa' }}>
+      <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 }, bgcolor: '#fafafa' }}>
         {/* ===================== TAB 0: CALCULATOR ===================== */}
         {activeTab === 0 && (
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -592,10 +585,10 @@ export const TokenGuideModal = ({
             </Alert>
           </Box>
         )}
-      </DialogContent>
+      </ContentWrap>
 
       {/* Action Footer */}
-      <DialogActions
+      <ActionsWrap
         sx={{
           p: { xs: 1.5, sm: 2 },
           bgcolor: '#ffffff',
@@ -631,7 +624,7 @@ export const TokenGuideModal = ({
             onClick={() => { stopSpeech(); onClose(); }}
             sx={{ color: '#64748b', fontWeight: 700, fontSize: '0.78rem' }}
           >
-            {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+            {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
           </Button>
 
           <Button
@@ -656,7 +649,42 @@ export const TokenGuideModal = ({
             {isChhattisgarhi ? '📱 टोकन पोर्टल खोलव (kisan.cg.nic.in) ➔' : '📱 टोकन पोर्टल खोलें (kisan.cg.nic.in) ➔'}
           </Button>
         </Box>
-      </DialogActions>
+      </ActionsWrap>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <Paper
+        elevation={0}
+        sx={{
+          borderRadius: 3.5,
+          overflow: 'hidden',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
+          bgcolor: '#fafafa',
+        }}
+      >
+        {innerContent}
+      </Paper>
+    );
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onClose={() => { stopSpeech(); onClose(); }}
+      maxWidth="md"
+      fullWidth
+      PaperProps={{
+        sx: {
+          borderRadius: 3.5,
+          overflow: 'hidden',
+          m: { xs: 1, sm: 2 }
+        }
+      }}
+    >
+      {innerContent}
     </Dialog>
   );
 };

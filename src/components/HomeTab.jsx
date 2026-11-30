@@ -36,8 +36,9 @@ import {
   subscribeDeviceRegistry
 } from '../services/deviceManagerService';
 import { SmartAuthCard } from './home/SmartAuthCard';
-import { LoggedInNativeDashboard } from './home/LoggedInNativeDashboard';
-import { GuestDashboard } from './home/GuestDashboard';
+
+const LoggedInNativeDashboard = lazy(() => import('./home/LoggedInNativeDashboard').then((m) => ({ default: m.LoggedInNativeDashboard })));
+const GuestDashboard = lazy(() => import('./home/GuestDashboard').then((m) => ({ default: m.GuestDashboard })));
 
 const MeraKhetModal = lazy(() => import('./MeraKhetModal').then((m) => ({ default: m.MeraKhetModal })));
 const FieldGpsTrackerModal = lazy(() => import('./FieldGpsTrackerModal').then((m) => ({ default: m.FieldGpsTrackerModal })));
@@ -129,6 +130,8 @@ export const HomeTab = ({
       if (modal === 'motor') setOpenMotorModal(true);
       else if (modal === 'khet') setOpenMeraKhet(true);
       else if (modal === 'token') setOpenTokenGuide(true);
+      else if (modal === 'gps') setOpenGpsTracker(true);
+      else if (modal === 'soil') setOpenSoilIot(true);
     };
     window.addEventListener('kisan-open-modal', handleVoiceModal);
 
@@ -511,7 +514,9 @@ export const HomeTab = ({
 
   return (
     <Box sx={{ pb: 1, pt: 0 }} className="fade-in">
-      {renderFarmerDashboard()}
+      <Suspense fallback={null}>
+        {renderFarmerDashboard()}
+      </Suspense>
 
       {/* Modals & Dialogs (On-Demand Lazy Loaded) */}
       <Suspense fallback={null}>

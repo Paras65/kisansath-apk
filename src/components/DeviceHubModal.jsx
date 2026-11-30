@@ -48,12 +48,13 @@ import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
 
 export const DeviceHubModal = ({
-  open,
-  onClose,
+  open = true,
+  onClose = () => {},
   onOpenGpsTracker,
   onOpenSoilIot,
   onOpenMotorModal,
-  onApplySoilToCalc
+  onApplySoilToCalc,
+  inline = false
 }) => {
   const { isChhattisgarhi } = useLanguage();
   const [registry, setRegistry] = useState(getDeviceRegistry());
@@ -228,27 +229,18 @@ export const DeviceHubModal = ({
 
   const telemetry = getMotorTelemetry(isMotorOn);
 
-  return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      fullWidth
-      maxWidth="md"
-      PaperProps={{
-        sx: {
-          borderRadius: { xs: 0, sm: '20px' },
-          bgcolor: '#f8faf6',
-          m: { xs: 0, sm: 2 },
-          maxHeight: { xs: '100%', sm: '92vh' }
-        }
-      }}
-    >
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const innerContent = (
+    <>
       {/* Modal Header */}
-      <DialogTitle
+      <HeaderWrap
         sx={{
           bgcolor: '#1b5e20',
           color: '#ffffff',
-          pt: { xs: 'calc(12px + env(safe-area-inset-top, 0px))', sm: 2 },
+          pt: inline ? 2 : { xs: 'calc(12px + env(safe-area-inset-top, 0px))', sm: 2 },
           px: { xs: 1.5, sm: 2 },
           pb: { xs: 1.5, sm: 2 },
           display: 'flex',
@@ -278,10 +270,10 @@ export const DeviceHubModal = ({
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
-      </DialogTitle>
+      </HeaderWrap>
 
       {/* Main Dialog Content (Pure Vertical Scroll, Zero Left-Right Swiping) */}
-      <DialogContent sx={{ p: { xs: 1.5, sm: 2.5 } }}>
+      <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 } }}>
         
         {/* Top Status Banner */}
         <Box
@@ -1036,17 +1028,53 @@ export const DeviceHubModal = ({
           </Collapse>
         </Card>
 
-      </DialogContent>
+      </ContentWrap>
 
       {/* Modal Bottom Actions */}
-      <DialogActions sx={{ p: 2, bgcolor: '#ffffff', borderTop: '1px solid #e2e8f0', justifyContent: 'space-between' }}>
+      <ActionsWrap sx={{ p: 2, bgcolor: '#ffffff', borderTop: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
         <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
           {isChhattisgarhi ? 'किसान साथी • सबो हार्डवेयर रजिस्ट्री (Zero-Scroll)' : 'किसान साथी • ऑल-इन-वन हार्डवेयर रजिस्ट्री (Zero-Scroll)'}
         </Typography>
         <Button onClick={handleClose} variant="contained" sx={{ bgcolor: '#1b5e20', borderRadius: '10px', fontWeight: 800 }}>
-          {isChhattisgarhi ? 'पूरा (Done)' : 'पूर्ण (Done)'}
+          {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'पूरा (Done)' : 'पूर्ण (Done)')}
         </Button>
-      </DialogActions>
+      </ActionsWrap>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <Paper
+        elevation={0}
+        sx={{
+          borderRadius: '20px',
+          overflow: 'hidden',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
+          bgcolor: '#f8faf6',
+        }}
+      >
+        {innerContent}
+      </Paper>
+    );
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      fullWidth
+      maxWidth="md"
+      PaperProps={{
+        sx: {
+          borderRadius: { xs: 0, sm: '20px' },
+          bgcolor: '#f8faf6',
+          m: { xs: 0, sm: 2 },
+          maxHeight: { xs: '100%', sm: '92vh' }
+        }
+      }}
+    >
+      {innerContent}
     </Dialog>
   );
 };

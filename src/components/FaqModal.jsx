@@ -14,7 +14,8 @@ import {
   AccordionDetails,
   TextField,
   InputAdornment,
-  Tooltip
+  Tooltip,
+  Paper
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlineRounded';
@@ -122,7 +123,7 @@ export const FAQ_ITEMS = [
   }
 ];
 
-export const FaqModal = ({ open, onClose }) => {
+export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -179,23 +180,14 @@ export const FaqModal = ({ open, onClose }) => {
     onClose();
   };
 
-  return (
-    <Dialog
-      open={open}
-      onClose={handleClose}
-      maxWidth="md"
-      fullWidth
-      PaperProps={{
-        sx: {
-          borderRadius: 3.5,
-          overflow: 'hidden',
-          boxShadow: '0 8px 32px rgba(27,94,32,0.25)',
-          maxHeight: '92vh',
-        }
-      }}
-    >
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const innerContent = (
+    <>
       {/* Header */}
-      <DialogTitle
+      <HeaderWrap
         sx={{
           bgcolor: '#1b5e20',
           color: '#fff',
@@ -220,9 +212,9 @@ export const FaqModal = ({ open, onClose }) => {
         <IconButton size="small" onClick={handleClose} sx={{ color: '#fff' }} aria-label="close">
           <CloseIcon fontSize="small" />
         </IconButton>
-      </DialogTitle>
+      </HeaderWrap>
 
-      <DialogContent sx={{ p: { xs: 1.5, sm: 2.5 }, bgcolor: '#f8fafc' }}>
+      <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 }, bgcolor: '#f8fafc' }}>
         {/* Search Bar */}
         <Box sx={{ mb: 1.8 }}>
           <TextField
@@ -426,9 +418,9 @@ export const FaqModal = ({ open, onClose }) => {
             })
           )}
         </Box>
-      </DialogContent>
+      </ContentWrap>
 
-      <DialogActions sx={{ p: 1.8, bgcolor: '#f1f5f9', justifyContent: 'space-between' }}>
+      <ActionsWrap sx={{ p: 1.8, bgcolor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
         <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
           {isChhattisgarhi ? '🔒 100% सुरक्षित • कोनो कागजात नई चाही • किसान साथी' : '🔒 100% सुरक्षित • शून्य कागज़ात • किसान कल्याण मंच'}
         </Typography>
@@ -444,9 +436,47 @@ export const FaqModal = ({ open, onClose }) => {
             '&:hover': { bgcolor: '#144a19' }
           }}
         >
-          {isChhattisgarhi ? 'समझ गेन (बंद करव)' : 'समझ गया (बंद करें)'}
+          {inline
+            ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं')
+            : (isChhattisgarhi ? 'समझ गेन (बंद करव)' : 'समझ गया (बंद करें)')}
         </Button>
-      </DialogActions>
+      </ActionsWrap>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <Paper
+        elevation={0}
+        sx={{
+          borderRadius: 3.5,
+          overflow: 'hidden',
+          border: '1px solid #e2e8f0',
+          boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
+          bgcolor: '#f8fafc',
+        }}
+      >
+        {innerContent}
+      </Paper>
+    );
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onClose={handleClose}
+      maxWidth="md"
+      fullWidth
+      PaperProps={{
+        sx: {
+          borderRadius: 3.5,
+          overflow: 'hidden',
+          boxShadow: '0 8px 32px rgba(27,94,32,0.25)',
+          maxHeight: '92vh',
+        }
+      }}
+    >
+      {innerContent}
     </Dialog>
   );
 };

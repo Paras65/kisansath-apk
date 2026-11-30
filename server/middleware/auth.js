@@ -1,16 +1,8 @@
 // किसान साथी - Farmer JWT Authentication & IDOR Authorization Middleware
 // Protects farmer profiles and plot modifications (Rule 10 & 13)
 
-import { verifyJwt } from '../utils/jwt.js';
+import { verifyJwt, getJwtSecret } from '../utils/jwt.js';
 import { recordSecurityAudit } from './errorHandler.js';
-
-const getJwtSecret = () => {
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    console.error('[CRITICAL SECURITY ERROR] JWT_SECRET is not configured in .env!');
-  }
-  return secret;
-};
 
 export const requireFarmerAuth = (req, res, next) => {
   const authHeader = req.headers.authorization;

@@ -3,6 +3,27 @@
 
 import crypto from 'node:crypto';
 
+let ephemeralDevSecret = null;
+
+/**
+ * Centralized JWT secret resolver (Single Source of Truth).
+ * Fails closed in production if JWT_SECRET is not configured.
+ */
+export const getJwtSecret = () => {
+  const secret = (process.env.JWT_SECRET || '').trim();
+  if (secret) return secret;
+
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('[CRITICAL SECURITY ERROR] JWT_SECRET is not configured in production environment.');
+  }
+
+  if (!ephemeralDevSecret) {
+    console.warn('[SECURITY WARNING] JWT_SECRET not set; using ephemeral per-process dev secret.');
+    ephemeralDevSecret = crypto.randomBytes(32).toString('hex');
+  }
+  return ephemeralDevSecret;
+};
+
 const base64UrlEncode = (str) =>
   Buffer.from(str)
     .toString('base64')
@@ -23,6 +44,9 @@ const base64UrlDecode = (str) => {
  * @param {number} expiresInSeconds (Default 30 days)
  */
 export const signJwt = (payload, secret, expiresInSeconds = 30 * 24 * 60 * 60) => {
+  if (!secret || typeof secret !== 'string') {
+    throw new Error('Cannot sign JWT without a valid secret');
+  }
   const header = { alg: 'HS256', typ: 'JWT' };
   const now = Math.floor(Date.now() / 1000);
   const fullPayload = { ...payload, iat: now, exp: now + expiresInSeconds };
@@ -48,11 +72,21 @@ export const signJwt = (payload, secret, expiresInSeconds = 30 * 24 * 60 * 60) =
  * @returns {Object|null} Decoded payload or null if invalid/expired
  */
 export const verifyJwt = (token, secret) => {
-  if (!token || typeof token !== 'string') return null;
+  if (!token || typeof token !== 'string' || !secret || typeof secret !== 'string') return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
 
   const [encodedHeader, encodedPayload, signature] = parts;
+
+  try {
+    const header = JSON.parse(base64UrlDecode(encodedHeader));
+    if (!header || header.alg !== 'HS256' || (header.typ && header.typ !== 'JWT')) {
+      return null;
+    }
+  } catch {
+    return null;
+  }
+
   const expectedSignature = crypto
     .createHmac('sha256', secret)
     .update(`${encodedHeader}.${encodedPayload}`)
@@ -61,7 +95,11 @@ export const verifyJwt = (token, secret) => {
     .replace(/\+/g, '-')
     .replace(/\//g, '_');
 
-  if (signature !== expectedSignature) return null;
+  const sigBuf = Buffer.from(signature, 'utf8');
+  const expectedBuf = Buffer.from(expectedSignature, 'utf8');
+  if (sigBuf.length !== expectedBuf.length || !crypto.timingSafeEqual(sigBuf, expectedBuf)) {
+    return null;
+  }
 
   try {
     const payload = JSON.parse(base64UrlDecode(encodedPayload));

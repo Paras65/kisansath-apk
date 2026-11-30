@@ -447,14 +447,15 @@ export const Header = ({
               onClick={onOpenDeviceHub}
               aria-label="स्मार्ट डिवाइस हब"
               sx={{
-                bgcolor: 'rgba(255,255,255,0.14)',
-                color: '#fff',
+                bgcolor: currentTab === 'devices' ? '#ffeb3b' : 'rgba(255,255,255,0.14)',
+                color: currentTab === 'devices' ? '#1b5e20' : '#fff',
                 width: { xs: 34, sm: 36 },
                 height: { xs: 34, sm: 36 },
                 borderRadius: 2.5,
+                border: currentTab === 'devices' ? '1.5px solid #ffffff' : '1px solid transparent',
                 display: { xs: 'none', md: 'inline-flex' },
                 transition: 'all 0.2s',
-                '&:hover': { bgcolor: 'rgba(255,255,255,0.25)' }
+                '&:hover': { bgcolor: currentTab === 'devices' ? '#fff59d' : 'rgba(255,255,255,0.25)' }
               }}
             >
               <SensorsIcon sx={{ fontSize: 20 }} />

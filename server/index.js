@@ -15,6 +15,7 @@ const __dirname = path.dirname(__filename);
 const openApiPath = path.resolve(__dirname, '../docs/openapi.yaml');
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 // Security Middleware: Payload bounding with support for camera photos (10mb)
@@ -28,8 +29,12 @@ app.use((req, res, next) => {
   res.setHeader('X-XSS-Protection', '1; mode=block');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
-  res.setHeader('Permissions-Policy', 'camera=(self), geolocation=(self), microphone=()');
+  res.setHeader('Permissions-Policy', 'camera=(self), geolocation=(self), microphone=(self)');
   res.setHeader('X-Permitted-Cross-Domain-Policies', 'none');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https:; font-src 'self' data: https:; frame-ancestors 'none';"
+  );
   next();
 });
 
@@ -71,13 +76,21 @@ app.use(
       // Allow mobile apps, native TWA, cURL or same-origin (origin is undefined)
       if (!origin) return callback(null, true);
 
-      // Match allowed list, prefix, init65 domain, or Cloudflare Pages domains (*.pages.dev)
+      let hostname = '';
+      try {
+        hostname = new URL(origin).hostname.toLowerCase();
+      } catch {
+        return callback(null, false);
+      }
+
+      // Match exact allowed origins or strict verified domain suffixes (never loose substring matching)
       const isAllowed =
         allowedOrigins.includes(origin) ||
-        allowedOrigins.some((o) => origin.startsWith(o)) ||
-        origin.endsWith('.pages.dev') ||
-        origin.includes('init65.co.in') ||
-        origin.includes('localhost') ||
+        hostname === 'init65.co.in' ||
+        hostname.endsWith('.init65.co.in') ||
+        hostname.endsWith('.pages.dev') ||
+        hostname === 'localhost' ||
+        hostname === '127.0.0.1' ||
         process.env.NODE_ENV !== 'production';
 
       if (isAllowed) {

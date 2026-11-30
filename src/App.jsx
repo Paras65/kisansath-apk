@@ -19,7 +19,6 @@ import ForumIcon from '@mui/icons-material/Forum';
 import { theme } from './theme';
 import { Header } from './components/Header';
 import { InstallPrompt } from './components/InstallPrompt';
-import { HomeTab } from './components/HomeTab';
 import { GlobalNotification } from './components/GlobalNotification';
 import { notify } from './services/notificationService';
 import {
@@ -37,12 +36,6 @@ import {
   subscribeVoiceState,
   isVoiceSupported,
 } from './utils/voiceRecognition';
-import {
-  queryKakaBrain,
-  detectDistrictFromText,
-  queryKakaAiExpert,
-  extractAcreage,
-} from './services/kakaBrainService';
 import { DraggableVoiceButton } from './components/DraggableVoiceButton';
 import { useLanguage } from './utils/i18n';
 import {
@@ -52,9 +45,10 @@ import {
   fetchLiveWeather,
 } from './services/weatherService';
 import { getActiveFarmer } from './services/farmerService';
-import { KakaDirectAnswerSheet } from './components/KakaDirectAnswerSheet';
 
 // On-Demand Code Splitting (Drastically reduces initial JS download on 2G/3G mobile networks)
+const HomeTab = lazy(() => import('./components/HomeTab').then((m) => ({ default: m.HomeTab })));
+const KakaDirectAnswerSheet = lazy(() => import('./components/KakaDirectAnswerSheet').then((m) => ({ default: m.KakaDirectAnswerSheet })));
 const CropDoctorTab = lazy(() => import('./components/CropDoctorTab').then((m) => ({ default: m.CropDoctorTab })));
 const CalculatorSchemesTab = lazy(() => import('./components/CalculatorSchemesTab').then((m) => ({ default: m.CalculatorSchemesTab })));
 const MandiTab = lazy(() => import('./components/MandiTab').then((m) => ({ default: m.MandiTab })));
@@ -63,9 +57,16 @@ const SettingsTab = lazy(() => import('./components/SettingsTab').then((m) => ({
 const AdminPortal = lazy(() => import('./components/AdminPortal').then((m) => ({ default: m.AdminPortal })));
 
 const DeviceHubModal = lazy(() => import('./components/DeviceHubModal').then((m) => ({ default: m.DeviceHubModal })));
-const SuperAdminModal = lazy(() => import('./components/SuperAdminModal').then((m) => ({ default: m.SuperAdminModal })));
 const FaqModal = lazy(() => import('./components/FaqModal').then((m) => ({ default: m.FaqModal })));
 const TokenGuideModal = lazy(() => import('./components/TokenGuideModal').then((m) => ({ default: m.TokenGuideModal })));
+
+let kakaBrainPromise = null;
+const loadKakaBrain = () => {
+  if (!kakaBrainPromise) {
+    kakaBrainPromise = import('./services/kakaBrainService');
+  }
+  return kakaBrainPromise;
+};
 
 // Lightweight Tab Loading Spinner for smooth transitions
 const TabLoadingFallback = () => (
@@ -87,6 +88,12 @@ import PublicIcon from '@mui/icons-material/Public';
 import SyncIcon from '@mui/icons-material/Sync';
 import { checkForAppUpdate } from './services/updateService';
 import { appConfig } from './config/appConfig';
+import {
+  parseRouteFromLocation,
+  normalizeRouteId,
+  syncBrowserHistory,
+  buildRouteUrl,
+} from './utils/appRoutes';
 
 class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -133,20 +140,7 @@ class ErrorBoundary extends React.Component {
 
 function App() {
   const { isChhattisgarhi, t } = useLanguage();
-  const [currentTab, setCurrentTab] = useState(() => {
-    if (typeof window !== 'undefined') {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        let tabParam = params.get('tab');
-        if (tabParam === 'calculator' || tabParam === 'fertilizer') tabParam = 'schemes';
-        if (tabParam === 'market') tabParam = 'mandi';
-        if (tabParam && ['home', 'doctor', 'schemes', 'mandi', 'chaupal'].includes(tabParam)) {
-          return tabParam;
-        }
-      } catch (e) {}
-    }
-    return 'home';
-  });
+  const [currentTab, setCurrentTab] = useState(() => parseRouteFromLocation().route);
   const [selectedDistrict, setSelectedDistrict] = useState(() => {
     try {
       const saved = localStorage.getItem('kisan_selected_district');
@@ -254,7 +248,6 @@ function App() {
   const [isSpeakingActive, setIsSpeakingActive] = useState(false);
   const [isVoiceListening, setIsVoiceListening] = useState(false);
   const [openDeviceHub, setOpenDeviceHub] = useState(false);
-  const [openAdminModal, setOpenAdminModal] = useState(false);
   const [openFaqModal, setOpenFaqModal] = useState(false);
   const [openTokenModal, setOpenTokenModal] = useState(false);
   const [directAnswerData, setDirectAnswerData] = useState(null);
@@ -276,50 +269,26 @@ function App() {
     }
   };
 
-  const [portalMode, setPortalMode] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('portal') === 'admin' || window.location.hash === '#admin') {
-        return 'admin';
-      }
-    }
-    return 'farmer';
-  });
+  const portalMode = currentTab === 'admin' ? 'admin' : 'farmer';
 
-  // Synchronize hash / URL changes for dedicated Admin Portal routing
+  // Synchronize hash changes (e.g. legacy #admin) with dedicated route state
   useEffect(() => {
-    const handleHashOrPopState = () => {
-      const params = new URLSearchParams(window.location.search);
-      if (window.location.hash === '#admin' || params.get('portal') === 'admin') {
-        setPortalMode('admin');
-      } else {
-        setPortalMode('farmer');
-      }
+    const handleHashChange = () => {
+      const parsed = parseRouteFromLocation(window.location);
+      setCurrentTab(parsed.route);
     };
-    window.addEventListener('hashchange', handleHashOrPopState);
-    window.addEventListener('popstate', handleHashOrPopState);
+    window.addEventListener('hashchange', handleHashChange);
     return () => {
-      window.removeEventListener('hashchange', handleHashOrPopState);
-      window.removeEventListener('popstate', handleHashOrPopState);
+      window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);
 
   const handleOpenAdminPortal = () => {
-    window.location.hash = 'admin';
-    setPortalMode('admin');
+    handleTabChange('admin');
   };
 
   const handleExitAdminPortal = () => {
-    try {
-      const url = new URL(window.location.href);
-      url.hash = '';
-      url.searchParams.delete('portal');
-      const cleanUrl = url.pathname + (url.searchParams.toString() ? `?${url.searchParams.toString()}` : '');
-      window.history.replaceState(null, '', cleanUrl);
-    } catch {
-      window.location.hash = '';
-    }
-    setPortalMode('farmer');
+    handleTabChange('home');
   };
 
   // Synchronize global speech state
@@ -338,24 +307,25 @@ function App() {
     return () => unsubscribe();
   }, []);
 
-  // Synchronize modal opening events
+  // Synchronize modal opening events to dedicated in-app routes
   useEffect(() => {
     const handleOpenModalEvent = (e) => {
       if (e.detail?.modal === 'faq') {
-        setOpenFaqModal(true);
+        handleTabChange('faq');
       } else if (e.detail?.modal === 'token') {
-        setOpenTokenModal(true);
+        handleTabChange('token');
+      } else if (e.detail?.modal === 'devices') {
+        handleTabChange('devices');
       }
     };
     window.addEventListener('kisan-open-modal', handleOpenModalEvent);
     return () => window.removeEventListener('kisan-open-modal', handleOpenModalEvent);
-  }, []);
+  }, [currentTab]);
 
   // Safe modal dismissal before voice navigation
   const closeAllActiveModals = () => {
     setDirectAnswerData(null);
     setOpenDeviceHub(false);
-    setOpenAdminModal(false);
     setOpenFaqModal(false);
     setOpenTokenModal(false);
     if (typeof document !== 'undefined') {
@@ -433,7 +403,14 @@ function App() {
     }
 
     startVoiceRecognition(
-      (transcript, route) => {
+      async (transcript, route) => {
+        const {
+          queryKakaBrain,
+          detectDistrictFromText,
+          queryKakaAiExpert,
+          extractAcreage,
+        } = await loadKakaBrain();
+
         if (!transcript || transcript.trim().length < 2) {
           const cachedWeather = getCachedWeather(selectedDistrict);
           const brain = queryKakaBrain('', isChhattisgarhi, {
@@ -619,10 +596,8 @@ function App() {
           closeAllActiveModals();
           if (targetRoute.type === 'tab') {
             handleTabChange(targetRoute.target);
-          } else if (targetRoute.target === 'faq') {
-            setOpenFaqModal(true);
-          } else if (targetRoute.target === 'token') {
-            setOpenTokenModal(true);
+          } else if (['faq', 'token', 'devices', 'settings', 'admin'].includes(targetRoute.target)) {
+            handleTabChange(targetRoute.target);
           } else if (targetRoute.target === 'motor' || targetRoute.target === 'khet') {
             handleTabChange('home');
             window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: targetRoute.target } }));
@@ -632,7 +607,7 @@ function App() {
         // 4. Dispatch Agentic Action Event (Immediate + 300ms post-render for component spotlight & auto-calculation)
         if (brain.action) {
           if (brain.action.type === 'OPEN_FAQ') {
-            setOpenFaqModal(true);
+            handleTabChange('faq');
           }
           window.dispatchEvent(new CustomEvent('kisan_kaka_action', { detail: brain.action }));
           setTimeout(() => {
@@ -702,8 +677,13 @@ function App() {
   };
 
   // Handle suggestion chip tap inside KakaDirectAnswerSheet (Multi-turn slot filling)
-  const handleDirectAnswerSuggestion = (suggestionText) => {
+  const handleDirectAnswerSuggestion = async (suggestionText) => {
     if (!suggestionText) return;
+    const {
+      queryKakaBrain,
+      detectDistrictFromText,
+      queryKakaAiExpert,
+    } = await loadKakaBrain();
     const spokenDist = detectDistrictFromText(suggestionText);
     const effectiveDist = spokenDist || selectedDistrict;
     if (spokenDist && spokenDist !== selectedDistrict) {
@@ -789,12 +769,8 @@ function App() {
     } else if (brain.route) {
       setDirectAnswerData(null);
       closeAllActiveModals();
-      if (brain.route.type === 'tab') {
+      if (brain.route.type === 'tab' || ['faq', 'token', 'devices', 'settings', 'admin'].includes(brain.route.target)) {
         handleTabChange(brain.route.target);
-      } else if (brain.route.target === 'faq') {
-        setOpenFaqModal(true);
-      } else if (brain.route.target === 'token') {
-        setOpenTokenModal(true);
       }
     }
 
@@ -809,25 +785,21 @@ function App() {
     if (!deepLink) return;
     closeAllActiveModals();
     if (deepLink.tab) {
-      handleTabChange(deepLink.tab);
-    } else if (deepLink.modal === 'faq') {
-      setOpenFaqModal(true);
-    } else if (deepLink.modal === 'token') {
-      setOpenTokenModal(true);
+      handleTabChange(deepLink.tab, { subTab: deepLink.subTab });
+    } else if (['faq', 'token', 'devices', 'settings', 'admin'].includes(deepLink.modal)) {
+      handleTabChange(deepLink.modal);
     } else if (deepLink.modal === 'motor' || deepLink.modal === 'khet') {
       handleTabChange('home');
       window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: deepLink.modal } }));
     }
   };
 
-  // Read URL query param if opened from PWA shortcut or external link
+  // Read URL route/query param on mount and normalize unknown fallback paths to /
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    let tabParam = params.get('tab');
-    if (tabParam === 'calculator' || tabParam === 'fertilizer') tabParam = 'schemes';
-    if (tabParam === 'market') tabParam = 'mandi';
-    if (tabParam && ['home', 'doctor', 'schemes', 'mandi', 'chaupal'].includes(tabParam)) {
-      setCurrentTab(tabParam);
+    const parsed = parseRouteFromLocation(window.location);
+    setCurrentTab(parsed.route);
+    if (parsed.isFallback) {
+      syncBrowserHistory('home', { replace: true });
     }
   }, []);
 
@@ -919,10 +891,9 @@ function App() {
 
         if (closeBtn) {
           closeBtn.click();
-          // Restore tab entry in browser history so next back press returns to home
+          // Restore current route entry in browser history so next back press returns cleanly
           try {
-            const currentUrl = currentTab === 'home' ? window.location.pathname : `${window.location.pathname}?tab=${currentTab}`;
-            window.history.pushState({ tab: currentTab }, '', currentUrl);
+            window.history.pushState({ tab: currentTab, route: currentTab }, '', buildRouteUrl(currentTab));
           } catch (err) {}
           return;
         }
@@ -944,53 +915,33 @@ function App() {
         }
 
         try {
-          const currentUrl = currentTab === 'home' ? window.location.pathname : `${window.location.pathname}?tab=${currentTab}`;
-          window.history.pushState({ tab: currentTab }, '', currentUrl);
+          window.history.pushState({ tab: currentTab, route: currentTab }, '', buildRouteUrl(currentTab));
         } catch (err) {}
         return;
       }
 
-      // 2) Return smoothly to home or target tab based on state / URL
-      if (e.state && e.state.tab) {
-        let destTab = e.state.tab;
-        if (destTab === 'calculator' || destTab === 'fertilizer') destTab = 'schemes';
-        if (destTab === 'market') destTab = 'mandi';
-        setCurrentTab(destTab);
+      // 2) Return smoothly to home or target route based on state / URL
+      const stateRoute = e.state?.route || e.state?.tab;
+      if (stateRoute) {
+        setCurrentTab(normalizeRouteId(stateRoute));
       } else {
-        try {
-          const params = new URLSearchParams(window.location.search);
-          let tabParam = params.get('tab');
-          if (tabParam === 'calculator' || tabParam === 'fertilizer') tabParam = 'schemes';
-          if (tabParam === 'market') tabParam = 'mandi';
-          if (tabParam && ['home', 'doctor', 'schemes', 'mandi', 'chaupal'].includes(tabParam)) {
-            setCurrentTab(tabParam);
-          } else if (currentTab !== 'home') {
-            setCurrentTab('home');
-          }
-        } catch {
-          if (currentTab !== 'home') setCurrentTab('home');
-        }
+        const parsed = parseRouteFromLocation(window.location);
+        setCurrentTab(parsed.route);
       }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [currentTab]);
 
-  const handleTabChange = (newTab) => {
-    stopSpeech(); // Stop any active speech when switching tabs
-    let normalizedTab = newTab;
-    if (normalizedTab === 'calculator' || normalizedTab === 'fertilizer') normalizedTab = 'schemes';
-    if (normalizedTab === 'market') normalizedTab = 'mandi';
+  const handleTabChange = (newTab, options = {}) => {
+    stopSpeech(); // Stop any active speech when switching routes
+    const normalizedTab = normalizeRouteId(newTab);
 
-    if (normalizedTab !== currentTab) {
-      try {
-        if (normalizedTab === 'home') {
-          window.history.replaceState({ tab: 'home' }, '', window.location.pathname);
-        } else {
-          // Push state for non-home tabs so Android/browser back button returns to home cleanly
-          window.history.pushState({ tab: normalizedTab }, '', window.location.pathname + `?tab=${normalizedTab}`);
-        }
-      } catch (e) {}
+    if (normalizedTab !== currentTab || options?.subTab) {
+      syncBrowserHistory(normalizedTab, {
+        replace: false,
+        subTab: options?.subTab || null,
+      });
       setCurrentTab(normalizedTab);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1022,7 +973,7 @@ function App() {
           onDetectLiveGps={handleDetectLiveGps}
           currentTab={currentTab}
           onNavigate={handleTabChange}
-          onOpenDeviceHub={() => setOpenDeviceHub(true)}
+          onOpenDeviceHub={() => handleTabChange('devices')}
           onOpenAdmin={handleOpenAdminPortal}
         />
 
@@ -1048,16 +999,16 @@ function App() {
           }}
         >
           <ErrorBoundary key={currentTab} onReset={() => handleTabChange('home')}>
-            {currentTab === 'home' && (
-              <HomeTab
-                onNavigate={handleTabChange}
-                selectedDistrict={selectedDistrict}
-                exactLocation={exactLocation}
-                isGpsLocation={isGpsLocation}
-                onDistrictChange={handleDistrictChange}
-              />
-            )}
             <Suspense fallback={<TabLoadingFallback />}>
+              {currentTab === 'home' && (
+                <HomeTab
+                  onNavigate={handleTabChange}
+                  selectedDistrict={selectedDistrict}
+                  exactLocation={exactLocation}
+                  isGpsLocation={isGpsLocation}
+                  onDistrictChange={handleDistrictChange}
+                />
+              )}
               {currentTab === 'doctor' && <CropDoctorTab selectedDistrict={selectedDistrict} />}
               {currentTab === 'schemes' && <CalculatorSchemesTab selectedDistrict={selectedDistrict} />}
               {currentTab === 'mandi' && <MandiTab selectedDistrict={selectedDistrict} />}
@@ -1070,6 +1021,31 @@ function App() {
                   isGpsLocation={isGpsLocation}
                   onOpenAdmin={handleOpenAdminPortal}
                   onNavigate={handleTabChange}
+                />
+              )}
+              {currentTab === 'faq' && (
+                <FaqModal inline open onClose={() => handleTabChange('home')} />
+              )}
+              {currentTab === 'token' && (
+                <TokenGuideModal inline open onClose={() => handleTabChange('home')} />
+              )}
+              {currentTab === 'devices' && (
+                <DeviceHubModal
+                  inline
+                  open
+                  onClose={() => handleTabChange('home')}
+                  onOpenGpsTracker={() => {
+                    handleTabChange('home');
+                    setTimeout(() => window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: 'gps' } })), 60);
+                  }}
+                  onOpenSoilIot={() => {
+                    handleTabChange('home');
+                    setTimeout(() => window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: 'soil' } })), 60);
+                  }}
+                  onOpenMotorModal={() => {
+                    handleTabChange('home');
+                    setTimeout(() => window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: 'motor' } })), 60);
+                  }}
                 />
               )}
             </Suspense>
@@ -1157,7 +1133,7 @@ function App() {
                 size="small"
                 variant="outlined"
                 startIcon={<HelpOutlineIcon sx={{ fontSize: 16 }} />}
-                onClick={() => setOpenFaqModal(true)}
+                onClick={() => handleTabChange('faq')}
                 sx={{
                   color: '#1b5e20',
                   borderColor: '#a7f3d0',
@@ -1339,7 +1315,7 @@ function App() {
                     size="small"
                     variant="outlined"
                     startIcon={<HelpOutlineIcon sx={{ fontSize: 17 }} />}
-                    onClick={() => setOpenFaqModal(true)}
+                    onClick={() => handleTabChange('faq')}
                     sx={{
                       justifyContent: 'flex-start',
                       color: '#166534',
@@ -1456,7 +1432,7 @@ function App() {
         >
           <Box sx={{ maxWidth: { xs: '100%', md: 680 }, mx: 'auto', width: '100%' }}>
           <BottomNavigation
-            value={currentTab === 'settings' ? false : currentTab}
+            value={['home', 'doctor', 'schemes', 'mandi', 'chaupal'].includes(currentTab) ? currentTab : false}
             onChange={(e, newTab) => handleTabChange(newTab)}
             showLabels
             sx={{
@@ -1560,13 +1536,6 @@ function App() {
               onClose={() => setOpenDeviceHub(false)}
             />
           )}
-          {/* Super Admin & Extension Worker Command Center */}
-          {openAdminModal && (
-            <SuperAdminModal
-              open={openAdminModal}
-              onClose={() => setOpenAdminModal(false)}
-            />
-          )}
           {/* Frequently Asked Questions (FAQs) Modal with Voice Readout */}
           {openFaqModal && (
             <FaqModal
@@ -1583,16 +1552,20 @@ function App() {
           )}
         </Suspense>
         {/* 👴🏻 Bhaira Kaka Direct Answer BottomSheet (Zero UI Chhakar / Conversational Slot-Filling) */}
-        <KakaDirectAnswerSheet
-          open={Boolean(directAnswerData)}
-          onClose={() => setDirectAnswerData(null)}
-          answer={directAnswerData}
-          isSpeaking={isSpeakingActive}
-          onSuggestionClick={handleDirectAnswerSuggestion}
-          onStartVoice={handleVoiceFab}
-          onDeepLink={handleDirectAnswerDeepLink}
-          isChhattisgarhi={isChhattisgarhi}
-        />
+        {Boolean(directAnswerData) && (
+          <Suspense fallback={null}>
+            <KakaDirectAnswerSheet
+              open={Boolean(directAnswerData)}
+              onClose={() => setDirectAnswerData(null)}
+              answer={directAnswerData}
+              isSpeaking={isSpeakingActive}
+              onSuggestionClick={handleDirectAnswerSuggestion}
+              onStartVoice={handleVoiceFab}
+              onDeepLink={handleDirectAnswerDeepLink}
+              isChhattisgarhi={isChhattisgarhi}
+            />
+          </Suspense>
+        )}
       </Box>
     </ThemeProvider>
   );

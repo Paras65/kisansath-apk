@@ -73,9 +73,7 @@ const FarmerProfileSchema = new mongoose.Schema(
     },
     pin: {
       type: String,
-      minlength: 4,
-      maxlength: 6,
-      default: '1234',
+      default: '',
       select: false,
     },
     village: {

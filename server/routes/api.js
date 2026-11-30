@@ -9,7 +9,7 @@ import CommunityQA from '../models/CommunityQA.js';
 import MarketListing from '../models/MarketListing.js';
 import FarmerProfile from '../models/FarmerProfile.js';
 import BroadcastAdvisory from '../models/BroadcastAdvisory.js';
-import { signJwt } from '../utils/jwt.js';
+import { signJwt, getJwtSecret } from '../utils/jwt.js';
 import { requireFarmerAuth, requireAdminAuth } from '../middleware/auth.js';
 import { diagnoseWithGeminiVision, chatWithGeminiCropDoctor, queryGeminiAgriculturalExpert } from '../services/geminiVisionService.js';
 import { getOrFetchLiveMandiRates } from '../services/mandiLiveService.js';
@@ -36,15 +36,6 @@ import { validateBody, validateParams, Schemas } from '../middleware/validate.js
 
 const router = express.Router();
 
-const getJwtSecret = () => {
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    console.error('[CRITICAL SECURITY ERROR] JWT_SECRET is not configured in .env! Using safe runtime fallback.');
-    return 'kisan_saathi_enterprise_hmac_256_secure_key_2026';
-  }
-  return secret;
-};
-
 // Enterprise Security Helper: Constant-Time String Comparison (Mitigates side-channel timing attacks)
 const timingSafeStringEqual = (a, b) => {
   if (typeof a !== 'string' || typeof b !== 'string') return false;
@@ -53,8 +44,29 @@ const timingSafeStringEqual = (a, b) => {
   return crypto.timingSafeEqual(hashA, hashB);
 };
 
+// Enterprise Security Helper: Salted Scrypt PIN Hashing & Verification
+const hashPin = (pin) => {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const derived = crypto.scryptSync(String(pin), salt, 32).toString('hex');
+  return `scrypt$${salt}$${derived}`;
+};
+
+const verifyPin = (pin, storedPin) => {
+  if (!storedPin || typeof storedPin !== 'string') return false;
+  if (storedPin.startsWith('scrypt$')) {
+    const [, salt, storedHex] = storedPin.split('$');
+    if (!salt || !storedHex) return false;
+    const derived = crypto.scryptSync(String(pin), salt, 32);
+    const storedBuf = Buffer.from(storedHex, 'hex');
+    if (derived.length !== storedBuf.length) return false;
+    return crypto.timingSafeEqual(derived, storedBuf);
+  }
+  return timingSafeStringEqual(storedPin, String(pin));
+};
+
 // Enterprise Security: In-Memory IP Brute-Force Rate Limiter with Automatic Bounded Memory Pruning
 const rateLimitMap = new Map();
+const MAX_RATE_LIMIT_ENTRIES = 10000;
 
 // Periodic prune every 5 minutes to prevent memory leaks from one-off IPs under high traffic
 if (typeof setInterval !== 'undefined') {
@@ -79,6 +91,10 @@ const checkRateLimit = (key, maxAttempts, windowMs) => {
   }
 
   record.count += 1;
+  if (!rateLimitMap.has(key) && rateLimitMap.size >= MAX_RATE_LIMIT_ENTRIES) {
+    const oldestKey = rateLimitMap.keys().next().value;
+    if (oldestKey !== undefined) rateLimitMap.delete(oldestKey);
+  }
   rateLimitMap.set(key, record);
 
   return {
@@ -125,7 +141,7 @@ const safeTechnicalError = (err) => {
 
 // 0. App Version Check (Rate-limit free In-App Update Engine)
 router.get('/version', (req, res) => {
-  const version = process.env.VITE_APP_VERSION || process.env.APP_VERSION || '1.0.93';
+  const version = process.env.VITE_APP_VERSION || process.env.APP_VERSION || '1.0.94';
   const appName = process.env.VITE_APP_NAME || 'किसान मितान';
   res.json({
     version,
@@ -544,6 +560,12 @@ router.get('/community-qa', async (req, res) => {
 
 router.post('/community-qa', validateBody('CreateCommunityQARequest', Schemas.CreateCommunityQARequest), async (req, res) => {
   try {
+    const clientIp = req.ip || 'unknown';
+    const rateCheck = checkRateLimit(`community-qa:${clientIp}`, 10, 60000);
+    if (rateCheck.isBlocked) {
+      return res.status(429).json({ error: 'कृपया थोड़ा रुकें। प्रति मिनट अधिकतम 10 प्रश्न पूछे जा सकते हैं।' });
+    }
+
     const { author, authorName, crop, question } = req.body || {};
     const cleanQuestion = sanitize(question, 500);
 
@@ -736,11 +758,23 @@ router.post('/farmer/auth', validateBody('FarmerAuthRequest', Schemas.FarmerAuth
     }
 
     const cleanPin = (pin || '1234').toString().trim().slice(0, 6);
+    const phoneRate = checkRateLimit(`farmer_phone_${cleanPhone}`, 8, 15 * 60000);
+    if (phoneRate.isBlocked) {
+      recordSecurityAudit(req, {
+        type: 'security',
+        severity: 'high',
+        statusCode: 429,
+        message: 'किसान खाते पर अत्यधिक गलत पिन प्रयास ब्लॉक (Account Lockout)',
+        technicalError: 'Per-phone login rate limit (8/15m) exceeded',
+      });
+      return res.status(429).json({ error: 'सुरक्षा कारणों से इस नंबर पर लॉगिन 15 मिनट के लिए रोका गया है।' });
+    }
+
     let farmer = await FarmerProfile.findOne({ phone: cleanPhone }).select('+pin');
 
     if (farmer) {
-      // Authenticate existing farmer with timing-safe constant-time comparison
-      if (farmer.pin && !timingSafeStringEqual(farmer.pin, cleanPin)) {
+      // Authenticate existing farmer with salted scrypt verification (migrates legacy plaintext PINs seamlessly)
+      if (farmer.pin && !verifyPin(cleanPin, farmer.pin)) {
         recordSecurityAudit(req, {
           type: 'auth',
           severity: 'medium',
@@ -750,7 +784,12 @@ router.post('/farmer/auth', validateBody('FarmerAuthRequest', Schemas.FarmerAuth
         });
         return res.status(401).json({ error: 'पिन गलत है। कृपया सही 4-अंकीय पिन दर्ज करें।' });
       }
+      if (farmer.pin && !farmer.pin.startsWith('scrypt$')) {
+        farmer.pin = hashPin(cleanPin);
+        await farmer.save();
+      }
       resetRateLimit(`farmer_${clientIp}`);
+      resetRateLimit(`farmer_phone_${cleanPhone}`);
       const token = signJwt({ phone: farmer.phone, id: farmer._id, role: 'farmer' }, getJwtSecret(), 7 * 86400); // 7-day expiry
       const farmerSafe = farmer.toObject ? farmer.toObject() : { ...farmer };
       delete farmerSafe.pin;
@@ -758,11 +797,11 @@ router.post('/farmer/auth', validateBody('FarmerAuthRequest', Schemas.FarmerAuth
       return res.json({ token, farmer: farmerSafe });
     }
 
-    // Register new farmer profile
+    // Register new farmer profile with salted scrypt PIN hash
     farmer = new FarmerProfile({
       phone: cleanPhone,
       name: sanitize(name || 'किसान साथी', 80),
-      pin: cleanPin,
+      pin: hashPin(cleanPin),
       village: sanitize(village || '', 80),
       district: sanitize(district || 'रायपुर', 80),
       totalLandAcres: Math.max(0, Number(totalLandAcres) || 0),
@@ -771,6 +810,7 @@ router.post('/farmer/auth', validateBody('FarmerAuthRequest', Schemas.FarmerAuth
 
     const saved = await farmer.save();
     resetRateLimit(`farmer_${clientIp}`);
+    resetRateLimit(`farmer_phone_${cleanPhone}`);
     const token = signJwt({ phone: saved.phone, id: saved._id, role: 'farmer' }, getJwtSecret(), 7 * 86400); // 7-day expiry
     const farmerSafe = saved.toObject ? saved.toObject() : { ...saved };
     delete farmerSafe.pin;
