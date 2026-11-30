@@ -220,17 +220,17 @@ export const DraggableVoiceButton = ({
     ? '/icons/kaka-listening.webp'
     : '/icons/kaka-idle.webp';
 
-  const emojiFallback = isSpeakingActive ? '🛑' : isVoiceListening ? '👂🏻' : '👴🏻';
+  const emojiFallback = isSpeakingActive ? '🛑' : isVoiceListening ? '👂🏻' : '🌾';
 
   const label = isSpeakingActive
-    ? (isChhattisgarhi ? 'काका ला रोको' : 'काका को रोकें')
+    ? (isChhattisgarhi ? 'मितान ला रोको' : 'मितान को रोकें')
     : isVoiceListening
-    ? (isChhattisgarhi ? 'काका सुनत हे… बोलव!' : 'काका सुन रहे हैं… बोलें!')
-    : (isChhattisgarhi ? 'काका ले पूछव' : 'काका से पूछें');
+    ? (isChhattisgarhi ? 'मितान सुनत हे… बोलव!' : 'मितान सुन रहे हैं… बोलें!')
+    : (isChhattisgarhi ? 'मितान ले पूछव' : 'मितान से पूछें');
 
   const tooltipTitle = isModalOpen
-    ? (isChhattisgarhi ? '👴🏻 काका (खिसकाए बर पकड़व)' : '👴🏻 काका (खिसकाने के लिए पकड़ें)')
-    : (isChhattisgarhi ? '👴🏻 काका ले पूछव (उंगली ले खिसकावव)' : '👴🏻 काका से पूछें (उंगली से खिसकाएं)');
+    ? (isChhattisgarhi ? '🌾 मितान (खिसकाए बर पकड़व)' : '🌾 मितान (खिसकाने के लिए पकड़ें)')
+    : (isChhattisgarhi ? '🌾 मितान ले पूछव (उंगली ले खिसकावव)' : '🌾 मितान से पूछें (उंगली से खिसकाएं)');
 
   if (!position) return null;
 
@@ -357,7 +357,7 @@ export const DraggableVoiceButton = ({
             <Box
               component="img"
               src={currentAvatarSrc}
-              alt="बहिरा काका"
+              alt="किसान मितान"
               sx={{
                 width: '100%',
                 height: '100%',
@@ -411,7 +411,7 @@ export const DraggableVoiceButton = ({
               <Box
                 component="img"
                 src={currentAvatarSrc}
-                alt="बहिरा काका"
+                alt="किसान मितान"
                 sx={{
                   width: '100%',
                   height: '100%',

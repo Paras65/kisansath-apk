@@ -434,7 +434,7 @@ export const SettingsTab = ({
                 🔊 बोलकर सुनो (Voice Assistant)
               </Typography>
               <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-                बहिरा काका वॉयस अवतार व ऑडियो सलाह
+                किसान मितान वॉयस अवतार व ऑडियो सलाह
               </Typography>
             </Box>
             <Button

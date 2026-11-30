@@ -504,16 +504,16 @@ function App() {
             setDirectAnswerData({
               ...brain.directAnswer,
               isLoadingAiExpert: true,
-              headline: isChhattisgarhi ? '👴🏻 काका सोचत हे... कृषि सलाह' : '👴🏻 काका सोच रहे हैं... कृषि सलाह',
-              headlineCg: '👴🏻 काका सोचत हे... कृषि सलाह',
+              headline: isChhattisgarhi ? '🌾 मितान सोचत हे... कृषि सलाह' : '🌾 मितान सोच रहे हैं... कृषि सलाह',
+              headlineCg: '🌾 मितान सोचत हे... कृषि सलाह',
               advisoryText: 'आपके सवाल का सटीक उत्तर तैयार किया जा रहा है...',
               advisoryTextCg: 'तोर सवाल के समाधान खोजे जावत हे, बस दू सेकंड धीरज धरव...',
             });
 
-            // Speak reassuring interim wait phrase immediately so farmer knows Kaka is consulting research!
+            // Speak reassuring interim wait phrase immediately so farmer knows Mitan is consulting research!
             const waitSpoken = isChhattisgarhi
-              ? (brain.directAnswer.spokenCg || brain.textCg || 'काका सलाह खोजत हे संगी, बस दू सेकंड धीरज धरव...')
-              : (brain.directAnswer.spokenHi || brain.textHi || 'काका सलाह निकाल रहे हैं भैया, बस दो सेकंड रुकिए...');
+              ? (brain.directAnswer.spokenCg || brain.textCg || 'मितान सलाह खोजत हे संगी, बस दू सेकंड धीरज धरव...')
+              : (brain.directAnswer.spokenHi || brain.textHi || 'मितान सलाह निकाल रहे हैं भैया, बस दो सेकंड रुकिए...');
             if (waitSpoken) speakText(waitSpoken);
 
             queryKakaAiExpert(transcript, isChhattisgarhi, liveContext)
@@ -531,8 +531,8 @@ function App() {
                   if (spoken) speakText(spoken);
                   notify.success(
                     isChhattisgarhi
-                      ? `👴🏻 काका: ${resolvedAnswer.headlineCg || resolvedAnswer.headline}`
-                      : `👴🏻 काका: ${resolvedAnswer.headline || resolvedAnswer.headlineCg}`
+                      ? `🌾 मितान: ${resolvedAnswer.headlineCg || resolvedAnswer.headline}`
+                      : `🌾 मितान: ${resolvedAnswer.headline || resolvedAnswer.headlineCg}`
                   );
                 } else {
                   setDirectAnswerData({ ...brain.directAnswer, isLoadingAiExpert: false });
@@ -562,8 +562,8 @@ function App() {
           }
           notify.success(
             isChhattisgarhi
-              ? `👴🏻 काका: ${brain.directAnswer.headlineCg || brain.directAnswer.headline}`
-              : `👴🏻 काका: ${brain.directAnswer.headline || brain.directAnswer.headlineCg}`
+              ? `🌾 मितान: ${brain.directAnswer.headlineCg || brain.directAnswer.headline}`
+              : `🌾 मितान: ${brain.directAnswer.headline || brain.directAnswer.headlineCg}`
           );
 
           // Dispatch background action so downstream components update their internal calculations
@@ -586,9 +586,9 @@ function App() {
 
         // 2. Visual Notification Toast
         if (targetRoute) {
-          notify.success(isChhattisgarhi ? `👴🏻 काका: ${brain.textCg || route?.spokenCg}` : `👴🏻 काका: ${brain.textHi || route?.spokenHi}`);
+          notify.success(isChhattisgarhi ? `🌾 मितान: ${brain.textCg || route?.spokenCg}` : `🌾 मितान: ${brain.textHi || route?.spokenHi}`);
         } else {
-          notify.info(isChhattisgarhi ? `👴🏻 काका: ${brain.textCg}` : `👴🏻 काका: ${brain.textHi}`);
+          notify.info(isChhattisgarhi ? `🌾 मितान: ${brain.textCg}` : `🌾 मितान: ${brain.textHi}`);
         }
 
         // 3. Seamless Navigation to Target Screen
@@ -706,16 +706,16 @@ function App() {
         setDirectAnswerData({
           ...brain.directAnswer,
           isLoadingAiExpert: true,
-          headline: isChhattisgarhi ? '👴🏻 काका सोचत हे... कृषि सलाह' : '👴🏻 काका सोच रहे हैं... कृषि सलाह',
-          headlineCg: '👴🏻 काका सोचत हे... कृषि सलाह',
+          headline: isChhattisgarhi ? '🌾 मितान सोचत हे... कृषि सलाह' : '🌾 मितान सोच रहे हैं... कृषि सलाह',
+          headlineCg: '🌾 मितान सोचत हे... कृषि सलाह',
           advisoryText: 'आपके सवाल का सटीक उत्तर तैयार किया जा रहा है...',
           advisoryTextCg: 'तोर सवाल के समाधान खोजे जावत हे, बस दू सेकंड धीरज धरव...',
         });
 
         // Speak reassuring interim wait phrase immediately
         const waitSpoken = isChhattisgarhi
-          ? (brain.directAnswer.spokenCg || brain.textCg || 'काका सलाह खोजत हे संगी, बस दू सेकंड धीरज धरव...')
-          : (brain.directAnswer.spokenHi || brain.textHi || 'काका सलाह निकाल रहे हैं भैया, बस दो सेकंड रुकिए...');
+          ? (brain.directAnswer.spokenCg || brain.textCg || 'मितान सलाह खोजत हे संगी, बस दू सेकंड धीरज धरव...')
+          : (brain.directAnswer.spokenHi || brain.textHi || 'मितान सलाह निकाल रहे हैं भैया, बस दो सेकंड रुकिए...');
         if (waitSpoken) speakText(waitSpoken);
 
         queryKakaAiExpert(suggestionText, isChhattisgarhi, liveContext)
@@ -763,8 +763,8 @@ function App() {
       }
       notify.success(
         isChhattisgarhi
-          ? `👴🏻 काका: ${brain.directAnswer.headlineCg || brain.directAnswer.headline}`
-          : `👴🏻 काका: ${brain.directAnswer.headline || brain.directAnswer.headlineCg}`
+          ? `🌾 मितान: ${brain.directAnswer.headlineCg || brain.directAnswer.headline}`
+          : `🌾 मितान: ${brain.directAnswer.headline || brain.directAnswer.headlineCg}`
       );
     } else if (brain.route) {
       setDirectAnswerData(null);

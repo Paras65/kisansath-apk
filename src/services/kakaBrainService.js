@@ -181,11 +181,7 @@ export const queryKakaBrain = (transcript, isChhattisgarhi = false, context = {}
   const kccRes = handleKccIntent(clean, transcript, extractedAcre);
   if (kccRes) return kccRes;
 
-  // ── 11. आत्मीय देहाती अभिवादन व काका का परिचय (Persona & Greetings) ──
-  const greetingRes = handleGreetingIntent(clean, transcript, selectedDistrict);
-  if (greetingRes) return greetingRes;
-
-  // ── 12. फसल बुआई, रोपाई व उन्नत खेती Intent (Crop Sowing & Cultivation) ──
+  // ── 11. फसल बुआई, रोपाई व उन्नत खेती Intent (Crop Sowing & Cultivation) ──
   const cultRes = handleCropCultivationIntent(clean, transcript, extractedAcre, selectedDistrict);
   if (cultRes) {
     if (cultRes.needsAiExpert) {
@@ -193,6 +189,10 @@ export const queryKakaBrain = (transcript, isChhattisgarhi = false, context = {}
     }
     return cultRes;
   }
+
+  // ── 12. आत्मीय देहाती अभिवादन व मितान का परिचय (Persona & Greetings) ──
+  const greetingRes = handleGreetingIntent(clean, transcript, selectedDistrict);
+  if (greetingRes) return greetingRes;
 
   // ── 13. Direct Acreage Input ONLY when query is purely an acreage statement (e.g. farmer says "2.5 एकड़") ──
   // Prevents queries with other crops or actions from being hijacked as Paddy MSP calculations!

@@ -54,7 +54,7 @@ export const KakaDirectAnswerSheet = ({
   };
 
   const handleWhatsAppShare = () => {
-    const textToShare = answer.whatsappShareText || `${headline}\n\n${advisory || ''}\n\n🌾 किसान साथी ऐप द्वारा प्रमाणित`;
+    const textToShare = answer.whatsappShareText || `${headline}\n\n${advisory || ''}\n\n🌾 किसान मितान ऐप द्वारा प्रमाणित`;
     openNativeWhatsApp(textToShare);
     notify.success(isChhattisgarhi ? 'व्हाट्सएप म शेयर करे बर तैयार' : 'व्हाट्सएप पर साझा करने हेतु तैयार');
   };
@@ -93,7 +93,7 @@ export const KakaDirectAnswerSheet = ({
               component="img"
               src={isSpeaking ? '/icons/kaka-speaking.webp' : '/icons/kaka-idle.webp'}
               onError={(e) => { e.currentTarget.src = isSpeaking ? '/icons/kaka-speaking.png' : '/icons/kaka-idle.png'; }}
-              alt="बहिरा काका"
+              alt="किसान मितान"
               sx={{
                 width: 38,
                 height: 38,
@@ -106,10 +106,10 @@ export const KakaDirectAnswerSheet = ({
             />
             <Box>
               <Typography sx={{ fontWeight: 800, fontSize: '0.92rem', color: '#0f172a', lineHeight: 1.2 }}>
-                👴🏻 {isChhattisgarhi ? 'काका के सीधा जवाब' : 'काका का सीधा जवाब'}
+                🌾 {isChhattisgarhi ? 'मितान के सीधा जवाब' : 'मितान का सीधा जवाब'}
               </Typography>
               <Typography variant="caption" sx={{ color: isSpeaking ? '#ca8a04' : '#64748b', fontSize: '0.72rem', fontWeight: 600 }}>
-                {isSpeaking ? (isChhattisgarhi ? '📢 काका बोलत हे...' : '📢 काका बोल रहे हैं...') : (isChhattisgarhi ? 'उत्तर तैयार हे' : 'उत्तर तैयार है')}
+                {isSpeaking ? (isChhattisgarhi ? '📢 मितान बोलत हे...' : '📢 मितान बोल रहे हैं...') : (isChhattisgarhi ? 'उत्तर तैयार हे' : 'उत्तर तैयार है')}
               </Typography>
             </Box>
           </Box>

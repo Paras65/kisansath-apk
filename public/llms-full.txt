@@ -29,7 +29,7 @@
 
 - **Zero-False-Data Policy:** If network fails, strict offline baseline is served from local statutory cache with verified badges; no unverified prices or dosages are ever presented.
 - **Fear-Free, Zero-Paperwork UX:** No land survey or intimidating terms; simple crop calendar tracking with 100% privacy and zero paperwork.
-- **Audio & Accessibility:** Voice Assistant and Web Speech with Chhattisgarhi folk persona "बहिरा काका" (Bhaira Kaka) and high-contrast accessibility.
+- **Audio & Accessibility:** Voice Assistant and Web Speech with Chhattisgarhi folk persona "किसान मितान" (Kisan Mitan) and high-contrast accessibility.
 - **Weather & Spray Advisory:** Automatic spray suppression advisory when wind speed exceeds 15 km/h or rain probability is high.
 
 ## 3. Web Navigation & Key Resources

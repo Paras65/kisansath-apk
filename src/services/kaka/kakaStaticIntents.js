@@ -36,7 +36,7 @@ export const KAKA_KNOWLEDGE_BASE = [
   {
     triggers: ['3100', '३१००', 'समर्थन मूल्य', 'msp', 'धान खरीदी', 'कृषक उन्नति', 'रेट', 'धान का भाव', 'धान के रेट', 'भाव', 'dhan', 'bhav', 'bhaav', 'rate', 'price', 'dam', 'daam', 'mandi', 'paisa'],
     route: { target: 'mandi', type: 'tab', label: 'मंडी भाव' },
-    spokenCg: 'हव बेटा! छत्तीसगढ़ म धान के भाव ₹3,100 प्रति क्विंटल हे, प्रति एकड़ 21 क्विंटल खरीदी होथे। चल तोर काका पूरा मंडी भाव देखावत हे!',
+    spokenCg: 'हव संगी! छत्तीसगढ़ म धान के भाव ₹3,100 प्रति क्विंटल हे, प्रति एकड़ 21 क्विंटल खरीदी होथे। चल तोर मितान पूरा मंडी भाव देखावत हे!',
     spokenHi: 'छत्तीसगढ़ में कृषक उन्नति योजना अंतर्गत धान ₹3,100 प्रति क्विंटल की दर से 21 क्विंटल प्रति एकड़ खरीदा जाता है। मंडी भाव खोल रहे हैं।',
   },
 
@@ -72,19 +72,19 @@ export const KAKA_KNOWLEDGE_BASE = [
     spokenHi: 'धान कटाई के बाद पराली खेत में न जलाएं। रबी दलहन चना JG-11 व सरसों की बुआई पूर्व ट्राइकोडर्मा व राइजोबियम से बीजोपचार अवश्य करें।',
   },
 
-  // ── 9. आत्मीय देहाती अभिवादन व काका का परिचय (Persona & Greetings) ──
+  // ── 9. आत्मीय देहाती अभिवादन व मितान का परिचय (Persona & Greetings) ──
   {
-    triggers: ['काका', 'बहिरा काका', 'जय जोहार', 'नमस्ते', 'प्रणाम', 'राम राम', 'कइसे हस', 'कैसे हो', 'kaka', 'bhaira', 'johar', 'jay johar', 'ram ram', 'namaste', 'hello', 'hi', 'kaise ho'],
+    triggers: ['मितान', 'किसान मितान', 'काका', 'बहिरा काका', 'जय जोहार', 'नमस्ते', 'प्रणाम', 'राम राम', 'कइसे हस', 'कैसे हो', 'mitan', 'kisan mitan', 'kaka', 'bhaira', 'johar', 'jay johar', 'ram ram', 'namaste', 'hello', 'hi', 'kaise ho'],
     route: null,
-    spokenCg: 'जय जोहार संगी! मैं तोर काका हंव। बताव खेत-खार म का सेवा करंव — धान के भाव, खाद के हिसाब, मौसम कि कोनो बीमारी?',
-    spokenHi: 'जय जोहार किसान भाई! मैं आपका काका हूँ। बताइए खेती-किसानी में क्या मदद करूँ — धान का भाव, खाद का हिसाब, मौसम या कोई फसल रोग?',
+    spokenCg: 'जय जोहार संगी! मैं तोर किसान मितान हंव। बताव खेत-खार म का सेवा करंव — धान के भाव, खाद के हिसाब, मौसम कि कोनो बीमारी?',
+    spokenHi: 'जय जोहार किसान भाई! मैं आपका किसान मितान हूँ। बताइए खेती-किसानी में क्या मदद करूँ — धान का भाव, खाद का हिसाब, मौसम या कोई फसल रोग?',
   },
 
   // ── 10. मोटर कंट्रोलर (बोरवेल) ──
   {
     triggers: ['मोटर', 'बोरवेल', 'पंप', 'ट्यूबवेल', 'पानी चलाना', 'starter', 'motor', 'motar', 'pump', 'borwell', 'borewell'],
     route: { target: 'motor', type: 'modal', label: 'मोटर कंट्रोलर' },
-    spokenCg: 'घर बैठे ट्यूबवेल मोटर चालू या बंद करना हे? चल तोर काका GSM मोटर कंट्रोलर खोलत हे!',
+    spokenCg: 'घर बैठे ट्यूबवेल मोटर चालू या बंद करना हे? चल तोर मितान GSM मोटर कंट्रोलर खोलत हे!',
     spokenHi: 'खेत का ट्यूबवेल व बोरवेल स्टार्टर नियंत्रित करने हेतु मोटर कंट्रोलर खोल रहे हैं।',
   },
 
@@ -497,18 +497,20 @@ export const handleKccIntent = (clean, transcript, extractedAcre) => {
 };
 
 export const handleGreetingIntent = (clean, transcript, selectedDistrict) => {
-  const greetingTriggers = ['काका', 'बहिरा काका', 'जय जोहार', 'नमस्ते', 'प्रणाम', 'राम राम', 'कइसे हस', 'कैसे हो', 'kaka', 'bhaira', 'johar', 'jay johar', 'ram ram', 'namaste', 'hello', 'hi', 'kaise ho'];
-  if (greetingTriggers.some((t) => clean.includes(t))) {
+  const greetingTriggers = ['मितान', 'किसान मितान', 'काका', 'बहिरा काका', 'जय जोहार', 'नमस्ते', 'प्रणाम', 'राम राम', 'कइसे हस', 'कैसे हो', 'mitan', 'kisan mitan', 'kaka', 'bhaira', 'johar', 'jay johar', 'ram ram', 'namaste', 'hello', 'hi', 'kaise ho'];
+  const hasQuestionOrTopic = /(?:कैसे|कइसे|कब|कितना|कतना|दवा|दवाई|खाद|भाव|रोग|कीरा|खेती|बुआई|रोपाई|मंडी|मौसम|लगाएं|लगाव|बताओ|बताव)/i.test(clean);
+  const wordCount = clean ? clean.trim().split(/\s+/).length : 0;
+  if (wordCount <= 4 && !hasQuestionOrTopic && greetingTriggers.some((t) => clean.includes(t))) {
     resetKakaSession();
-    const textHi = 'जय जोहार किसान भाई! मैं आपका काका हूँ। बताइए खेत-किसानी में क्या मदद करूँ — धान का भाव, खाद का हिसाब, मौसम या कोई फसल रोग?';
-    const textCg = 'जय जोहार संगी! मैं तोर काका हंव। बताव खेत-खार म का सेवा करंव — धान के भाव, खाद के हिसाब, मौसम कि कोनो बीमारी?';
+    const textHi = 'जय जोहार किसान भाई! मैं आपका किसान मितान हूँ। बताइए खेत-किसानी में क्या मदद करूँ — धान का भाव, खाद का हिसाब, मौसम या कोई फसल रोग?';
+    const textCg = 'जय जोहार संगी! मैं तोर किसान मितान हंव। बताव खेत-खार म का सेवा करंव — धान के भाव, खाद के हिसाब, मौसम कि कोनो बीमारी?';
 
     return {
       textHi,
       textCg,
       directAnswer: {
         intent: 'GREETING',
-        icon: '👴🏻',
+        icon: '🌾',
         headline: 'जय जोहार! बताइए क्या सेवा करूँ',
         headlineCg: 'जय जोहार संगी! बताव का सेवा करंव',
         queryEcho: transcript,
@@ -519,7 +521,7 @@ export const handleGreetingIntent = (clean, transcript, selectedDistrict) => {
           { icon: '🐛', label: 'फसल डॉक्टर', value: 'रोग व कीट सलाह', sub: 'दवाई नाम व टंकी माप', bg: '#f8fafc', border: '#cbd5e1', color: '#1e293b' },
         ],
         advisoryText: 'मुझसे कुछ भी पूछ सकते हैं—खेत का रकबा बोलें, फसल का नाम बताएं या नीचे दिए गए विकल्पों में से किसी एक को छुएं:',
-        advisoryTextCg: 'काका ले कछु भी पूछ सकथव—धान के भाव, खाद के बोरी, या कोनो दवाई। नीचे छूव या बोलव संगी:',
+        advisoryTextCg: 'मितान ले कछु भी पूछ सकथव—धान के भाव, खाद के बोरी, या कोनो दवाई। नीचे छूव या बोलव संगी:',
         whatsappShareText: '',
         needsClarification: true,
         missingSlot: 'topic',
@@ -537,17 +539,17 @@ export const handleGreetingIntent = (clean, transcript, selectedDistrict) => {
 };
 
 export const getAiExpertPendingResponse = (transcript, topic = 'कृषि AI सलाह') => {
-  const textHi = 'काका सलाह निकाल रहे हैं भैया, बस दो सेकंड रुकिए...';
-  const textCg = 'काका सलाह खोजत हे संगी, बस दू सेकंड धीरज धरव...';
+  const textHi = 'मितान सलाह निकाल रहे हैं भैया, बस दो सेकंड रुकिए...';
+  const textCg = 'मितान सलाह खोजत हे संगी, बस दू सेकंड धीरज धरव...';
 
   return {
     textHi,
     textCg,
     directAnswer: {
       intent: 'AI_EXPERT_QUERY',
-      icon: '👴🏻',
-      headline: 'काका सोच रहे हैं... कृषि सलाह',
-      headlineCg: 'काका सोचत हे... कृषि सलाह',
+      icon: '🌾',
+      headline: 'मितान सोच रहे हैं... कृषि सलाह',
+      headlineCg: 'मितान सोचत हे... कृषि सलाह',
       queryEcho: transcript,
       cards: [
         { icon: '🤖', label: 'सलाह माध्यम', value: 'AI कृषि सहायक', sub: 'आधुनिक कृषि तकनीक', bg: '#f0fdf4', border: '#86efac', color: '#166534' },

@@ -39,10 +39,10 @@ export const KakaWalkthroughButton = ({ featureId = 'home', sx = {}, variant = '
 
   const label = isActiveSpeaking
     ? (isChhattisgarhi ? '🛑 रोक्व' : '🛑 रोकें')
-    : (isChhattisgarhi ? '👴🏻 काका ले समझव' : '👴🏻 काका से समझें');
+    : (isChhattisgarhi ? '🌾 मितान ले समझव' : '🌾 मितान से समझें');
 
   return (
-    <Tooltip title={isChhattisgarhi ? 'काका के आवाज़ म समझव' : 'काका की आवाज़ में 15 सेकंड में समझें'}>
+    <Tooltip title={isChhattisgarhi ? 'मितान के आवाज़ म समझव' : 'मितान की आवाज़ में 15 सेकंड में समझें'}>
       <Button
         size="small"
         onClick={handleClick}

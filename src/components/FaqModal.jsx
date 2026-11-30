@@ -70,10 +70,10 @@ export const FAQ_ITEMS = [
   {
     id: 'kaka-voice',
     category: 'kaka',
-    qHi: 'बहिरा काका से बोलकर कैसे पूछें? क्या हाथ गंदे होने पर भी बात कर सकते हैं?',
-    qCg: 'बहिरा काका ले बोलके कइसे पूछबो? का हाथ माटी म सने रहे म घलो बात कर सकथन?',
-    aHi: 'स्क्रीन पर दिख रहे बहिरा काका के गोल बटन पर टैप करके बोलें। खेत में हाथ मिट्टी या पानी से सने होने पर फोन को 2 बार हल्का हिलाएं (Shake-to-Talk); काका तुरंत कान लगाकर सुनने लगेंगे।',
-    aCg: 'स्क्रीन म काका के गोल बटन दबाके बोलव। अगर खेत म हाथ माटी म सने हे, त मोबाइल ला बस 2 बार हिलाव (Double Shake); काका कान लगाके सुनही!',
+    qHi: 'किसान मितान से बोलकर कैसे पूछें? क्या हाथ गंदे होने पर भी बात कर सकते हैं?',
+    qCg: 'किसान मितान ले बोलके कइसे पूछबो? का हाथ माटी म सने रहे म घलो बात कर सकथन?',
+    aHi: 'स्क्रीन पर दिख रहे मितान के गोल बटन पर टैप करके बोलें। खेत में हाथ मिट्टी या पानी से सने होने पर फोन को 2 बार हल्का हिलाएं (Shake-to-Talk); मितान तुरंत कान लगाकर सुनने लगेंगे।',
+    aCg: 'स्क्रीन म मितान के गोल बटन दबाके बोलव। अगर खेत म हाथ माटी म सने हे, त मोबाइल ला बस 2 बार हिलाव (Double Shake); मितान कान लगाके सुनही!',
     badge: 'Shake-to-Talk खेत मोड'
   },
   {
@@ -135,7 +135,7 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
     { id: 'help', labelHi: '📞 सहायता व कॉल सेंटर', labelCg: '📞 सहायता अऊ कॉल सेंटर' },
     { id: 'privacy', labelHi: '🔒 शून्य-कागजात', labelCg: '🔒 कोनो कागजात नई' },
     { id: 'offline', labelHi: '🌐 ऑफ़लाइन उपयोग', labelCg: '🌐 ऑफ़लाइन' },
-    { id: 'kaka', labelHi: '👴🏻 बहिरा काका वॉयस', labelCg: '👴🏻 बहिरा काका' },
+    { id: 'kaka', labelHi: '🌾 किसान मितान वॉयस', labelCg: '🌾 किसान मितान' },
     { id: 'farming', labelHi: '🌾 खाद, फसल व मंडी', labelCg: '🌾 खाद, फसल अऊ मंडी' },
   ];
 
@@ -202,7 +202,7 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
           <HelpOutlineIcon sx={{ color: '#ffeb3b', fontSize: 26 }} />
           <Box>
             <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.2, color: '#fff', fontSize: '1.05rem' }}>
-              {isChhattisgarhi ? 'जरूरी सवाल-जवाब (काका ले पूछव)' : 'अक्सर पूछे जाने वाले सवाल (FAQs)'}
+              {isChhattisgarhi ? 'जरूरी सवाल-जवाब (मितान ले पूछव)' : 'अक्सर पूछे जाने वाले सवाल (FAQs)'}
             </Typography>
             <Typography variant="caption" sx={{ color: '#c8e6c9', fontSize: '0.74rem' }}>
               {isChhattisgarhi ? 'किसान संगी मन के सबो शंका के समाधान • बोलके सुनव' : 'किसानों की हर शंका का समाधान • बोलकर सुनें'}
@@ -409,7 +409,7 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
                           textTransform: 'none'
                         }}
                       >
-                        {isCurrentlySpeaking ? (isChhattisgarhi ? '🛑 रोकव' : '🛑 रोकें') : (isChhattisgarhi ? '👴🏻 काका ले सुनव' : '👴🏻 काका से सुनें')}
+                        {isCurrentlySpeaking ? (isChhattisgarhi ? '🛑 रोकव' : '🛑 रोकें') : (isChhattisgarhi ? '🌾 मितान ले सुनव' : '🌾 मितान से सुनें')}
                       </Button>
                     </Box>
                   </AccordionDetails>
