@@ -37,7 +37,7 @@ import { vibrateDevice, setNativeKeepScreenOn } from '../utils/capacitorUtils';
 import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
 
-export const FieldGpsTrackerModal = ({ open, onClose, onSaveArea, plotName = 'खेत' }) => {
+export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveArea, plotName = 'खेत', inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
   const [trackingState, setTrackingState] = useState('idle'); // 'idle' | 'tracking' | 'paused' | 'completed'
   const [points, setPoints] = useState([]);
@@ -357,13 +357,17 @@ export const FieldGpsTrackerModal = ({ open, onClose, onSaveArea, plotName = '�
     }
   };
 
-  return (
-    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
-      <DialogTitle
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const innerContent = (
+    <>
+      <HeaderWrap
         sx={{
           bgcolor: '#1b5e20',
           color: '#fff',
-          pt: { xs: 'calc(12px + env(safe-area-inset-top, 0px))', sm: 1.5 },
+          pt: inline ? 1.5 : { xs: 'calc(12px + env(safe-area-inset-top, 0px))', sm: 1.5 },
           px: 2,
           pb: 1.5,
           display: 'flex',
@@ -388,9 +392,9 @@ export const FieldGpsTrackerModal = ({ open, onClose, onSaveArea, plotName = '�
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
-      </DialogTitle>
+      </HeaderWrap>
 
-      <DialogContent sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
         {gpsError && (
           <Alert severity="warning" sx={{ mb: 2, borderRadius: 2 }} onClose={() => setGpsError('')}>
             {gpsError}
@@ -651,13 +655,27 @@ export const FieldGpsTrackerModal = ({ open, onClose, onSaveArea, plotName = '�
             )}
           </Box>
         </Box>
-      </DialogContent>
+      </ContentWrap>
 
-      <DialogActions sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0' }}>
+      <ActionsWrap sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'flex-end' }}>
         <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
-          {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+          {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
         </Button>
-      </DialogActions>
+      </ActionsWrap>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <Paper elevation={0} sx={{ borderRadius: 3.5, overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(27,94,32,0.1)', bgcolor: '#fafbf9' }}>
+        {innerContent}
+      </Paper>
+    );
+  }
+
+  return (
+    <Dialog open={open} onClose={onClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
+      {innerContent}
     </Dialog>
   );
 };

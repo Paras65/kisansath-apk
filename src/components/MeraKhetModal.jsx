@@ -65,7 +65,7 @@ const FieldGpsTrackerModal = lazy(() => import('./FieldGpsTrackerModal').then((m
 const SoilIotSensorModal = lazy(() => import('./SoilIotSensorModal').then((m) => ({ default: m.SoilIotSensorModal })));
 const MotorControllerModal = lazy(() => import('./MotorControllerModal').then((m) => ({ default: m.MotorControllerModal })));
 
-export const MeraKhetModal = ({ open, onClose, selectedDistrict = 'रायपुर', weatherContext }) => {
+export const MeraKhetModal = ({ open = true, onClose = () => {}, selectedDistrict = 'रायपुर', weatherContext, inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
   const [farmer, setFarmer] = useState(getActiveFarmer());
   const [plots, setPlots] = useState([]);
@@ -301,34 +301,24 @@ export const MeraKhetModal = ({ open, onClose, selectedDistrict = 'रायप�
     }
   };
 
-  return (
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const mainShellContent = (
     <>
-      <Dialog
-        open={open}
-        onClose={handleModalClose}
-        fullWidth
-        maxWidth="lg"
-        PaperProps={{
-          sx: {
-            borderRadius: { xs: 2.5, sm: 3.5 },
-            maxHeight: '94vh',
-            bgcolor: '#f8faf6',
-            boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
-          },
+      {/* Dialog Header */}
+      <HeaderWrap
+        sx={{
+          bgcolor: '#1b5e20',
+          color: '#fff',
+          py: 1.5,
+          px: 2,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
         }}
       >
-        {/* Dialog Header */}
-        <DialogTitle
-          sx={{
-            bgcolor: '#1b5e20',
-            color: '#fff',
-            py: 1.5,
-            px: 2,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-          }}
-        >
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <AgricultureIcon sx={{ color: '#81c784', fontSize: 26 }} />
             <Typography variant="h6" sx={{ fontWeight: 800, fontSize: { xs: '1rem', sm: '1.15rem' } }}>
@@ -341,9 +331,9 @@ export const MeraKhetModal = ({ open, onClose, selectedDistrict = 'रायप�
               <CloseIcon />
             </IconButton>
           </Box>
-        </DialogTitle>
+        </HeaderWrap>
 
-        <DialogContent sx={{ p: { xs: 1.5, sm: 2.5 } }}>
+        <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 } }}>
           {/* ========================================================= */}
           {/* SCREEN 1: LOGIN / REGISTRATION (IF NOT LOGGED IN) */}
           {/* ========================================================= */}
@@ -1038,14 +1028,49 @@ export const MeraKhetModal = ({ open, onClose, selectedDistrict = 'रायप�
               </Paper>
             </Box>
           )}
-        </DialogContent>
+        </ContentWrap>
 
-        <DialogActions sx={{ px: 2, py: 1.5, bgcolor: '#f0f4ec' }}>
+        <ActionsWrap sx={{ px: 2, py: 1.5, bgcolor: '#f0f4ec', display: 'flex', justifyContent: 'flex-end' }}>
           <Button onClick={onClose} aria-label="close" data-action="close" sx={{ color: '#2e7d32', fontWeight: 700 }}>
-            {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+            {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
           </Button>
-        </DialogActions>
-      </Dialog>
+        </ActionsWrap>
+    </>
+  );
+
+  return (
+    <>
+      {inline ? (
+        <Paper
+          elevation={0}
+          sx={{
+            borderRadius: { xs: 2.5, sm: 3.5 },
+            overflow: 'hidden',
+            border: '1px solid #e2e8f0',
+            bgcolor: '#f8faf6',
+            boxShadow: '0 4px 20px rgba(27,94,32,0.1)',
+          }}
+        >
+          {mainShellContent}
+        </Paper>
+      ) : (
+        <Dialog
+          open={open}
+          onClose={handleModalClose}
+          fullWidth
+          maxWidth="lg"
+          PaperProps={{
+            sx: {
+              borderRadius: { xs: 2.5, sm: 3.5 },
+              maxHeight: '94vh',
+              bgcolor: '#f8faf6',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
+            },
+          }}
+        >
+          {mainShellContent}
+        </Dialog>
+      )}
 
       {/* ========================================================= */}
       {/* DIALOG 2: ADD NEW PLOT MODAL */}

@@ -40,7 +40,7 @@ import { openNativeSms, vibrateDevice } from '../utils/capacitorUtils';
 import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
 
-export const MotorControllerModal = ({ open, onClose, weatherContext }) => {
+export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherContext, inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
   const [config, setConfig] = useState(getStoredMotorConfig());
   const [isMotorOn, setIsMotorOn] = useState(config.lastState === 'ON');
@@ -131,9 +131,13 @@ export const MotorControllerModal = ({ open, onClose, weatherContext }) => {
     speakText(msg);
   };
 
-  return (
-    <Dialog open={open} onClose={handleModalClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
-      <DialogTitle sx={{ bgcolor: '#01579b', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const innerContent = (
+    <>
+      <HeaderWrap sx={{ bgcolor: '#01579b', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <PowerSettingsNewIcon sx={{ color: '#81d4fa', fontSize: 28 }} />
           <Box>
@@ -151,9 +155,9 @@ export const MotorControllerModal = ({ open, onClose, weatherContext }) => {
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
-      </DialogTitle>
+      </HeaderWrap>
 
-      <DialogContent sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
         {noticeMsg && (
           <Alert severity={isMotorOn ? 'success' : 'info'} sx={{ mb: 2, borderRadius: 2 }} onClose={() => setNoticeMsg('')}>
             {noticeMsg}
@@ -368,9 +372,9 @@ export const MotorControllerModal = ({ open, onClose, weatherContext }) => {
             </Box>
           )}
         </Paper>
-      </DialogContent>
+      </ContentWrap>
 
-      <DialogActions sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'space-between' }}>
+      <ActionsWrap sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Button
           size="small"
           startIcon={<VolumeUpIcon />}
@@ -380,9 +384,23 @@ export const MotorControllerModal = ({ open, onClose, weatherContext }) => {
           {isChhattisgarhi ? 'आवाज म सुनव' : 'आवाज में सुनें'}
         </Button>
         <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
-          {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+          {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
         </Button>
-      </DialogActions>
+      </ActionsWrap>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <Paper elevation={0} sx={{ borderRadius: 3.5, overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(1,87,155,0.1)', bgcolor: '#fafbf9' }}>
+        {innerContent}
+      </Paper>
+    );
+  }
+
+  return (
+    <Dialog open={open} onClose={handleModalClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
+      {innerContent}
     </Dialog>
   );
 };

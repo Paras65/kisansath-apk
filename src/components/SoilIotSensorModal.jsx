@@ -37,7 +37,7 @@ import { notify } from '../services/notificationService';
 import { useLanguage } from '../utils/i18n';
 import { KakaWalkthroughButton } from './KakaWalkthroughButton';
 
-export const SoilIotSensorModal = ({ open, onClose, onApplyToCalculator, plotName = 'खेत' }) => {
+export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToCalculator, plotName = 'खेत', inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
   const [deviceConnected, setDeviceConnected] = useState(false);
   const [connecting, setConnecting] = useState(false);
@@ -136,9 +136,13 @@ export const SoilIotSensorModal = ({ open, onClose, onApplyToCalculator, plotNam
     }
   };
 
-  return (
-    <Dialog open={open} onClose={handleModalClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
-      <DialogTitle sx={{ bgcolor: '#004d40', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const innerContent = (
+    <>
+      <HeaderWrap sx={{ bgcolor: '#004d40', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <ScienceIcon sx={{ color: '#80cbc4', fontSize: 26 }} />
           <Box>
@@ -156,9 +160,9 @@ export const SoilIotSensorModal = ({ open, onClose, onApplyToCalculator, plotNam
             <CloseIcon fontSize="small" />
           </IconButton>
         </Box>
-      </DialogTitle>
+      </HeaderWrap>
 
-      <DialogContent sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
         {bleError && (
           <Alert severity="warning" sx={{ mb: 2, borderRadius: 2 }} onClose={() => setBleError('')}>
             {bleError}
@@ -360,9 +364,9 @@ export const SoilIotSensorModal = ({ open, onClose, onApplyToCalculator, plotNam
             </Paper>
           </>
         )}
-      </DialogContent>
+      </ContentWrap>
 
-      <DialogActions sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'space-between' }}>
+      <ActionsWrap sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
         <Button
           size="small"
           startIcon={<VolumeUpIcon />}
@@ -373,7 +377,7 @@ export const SoilIotSensorModal = ({ open, onClose, onApplyToCalculator, plotNam
         </Button>
         <Box sx={{ display: 'flex', gap: 1 }}>
           <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
-            {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+            {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
           </Button>
           {onApplyToCalculator && (
             <Button
@@ -387,7 +391,21 @@ export const SoilIotSensorModal = ({ open, onClose, onApplyToCalculator, plotNam
             </Button>
           )}
         </Box>
-      </DialogActions>
+      </ActionsWrap>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <Paper elevation={0} sx={{ borderRadius: 3.5, overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(0,77,64,0.1)', bgcolor: '#fafbf9' }}>
+        {innerContent}
+      </Paper>
+    );
+  }
+
+  return (
+    <Dialog open={open} onClose={handleModalClose} fullWidth maxWidth="sm" PaperProps={{ sx: { borderRadius: 3.5, overflow: 'hidden' } }}>
+      {innerContent}
     </Dialog>
   );
 };

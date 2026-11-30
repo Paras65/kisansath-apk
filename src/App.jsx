@@ -59,6 +59,11 @@ const AdminPortal = lazy(() => import('./components/AdminPortal').then((m) => ({
 const DeviceHubModal = lazy(() => import('./components/DeviceHubModal').then((m) => ({ default: m.DeviceHubModal })));
 const FaqModal = lazy(() => import('./components/FaqModal').then((m) => ({ default: m.FaqModal })));
 const TokenGuideModal = lazy(() => import('./components/TokenGuideModal').then((m) => ({ default: m.TokenGuideModal })));
+const MeraKhetModal = lazy(() => import('./components/MeraKhetModal').then((m) => ({ default: m.MeraKhetModal })));
+const FieldGpsTrackerModal = lazy(() => import('./components/FieldGpsTrackerModal').then((m) => ({ default: m.FieldGpsTrackerModal })));
+const SoilIotSensorModal = lazy(() => import('./components/SoilIotSensorModal').then((m) => ({ default: m.SoilIotSensorModal })));
+const MotorControllerModal = lazy(() => import('./components/MotorControllerModal').then((m) => ({ default: m.MotorControllerModal })));
+const ShareModal = lazy(() => import('./components/ShareModal').then((m) => ({ default: m.ShareModal })));
 
 let kakaBrainPromise = null;
 const loadKakaBrain = () => {
@@ -310,12 +315,11 @@ function App() {
   // Synchronize modal opening events to dedicated in-app routes
   useEffect(() => {
     const handleOpenModalEvent = (e) => {
-      if (e.detail?.modal === 'faq') {
-        handleTabChange('faq');
-      } else if (e.detail?.modal === 'token') {
-        handleTabChange('token');
-      } else if (e.detail?.modal === 'devices') {
-        handleTabChange('devices');
+      const target = e.detail?.modal;
+      if (['faq', 'token', 'devices', 'khet', 'gps', 'motor', 'share'].includes(target)) {
+        handleTabChange(target);
+      } else if (target === 'soil' || target === 'soil-iot') {
+        handleTabChange('soil-iot');
       }
     };
     window.addEventListener('kisan-open-modal', handleOpenModalEvent);
@@ -596,11 +600,8 @@ function App() {
           closeAllActiveModals();
           if (targetRoute.type === 'tab') {
             handleTabChange(targetRoute.target);
-          } else if (['faq', 'token', 'devices', 'settings', 'admin'].includes(targetRoute.target)) {
+          } else if (['faq', 'token', 'devices', 'settings', 'admin', 'motor', 'khet', 'gps', 'soil-iot', 'share'].includes(targetRoute.target)) {
             handleTabChange(targetRoute.target);
-          } else if (targetRoute.target === 'motor' || targetRoute.target === 'khet') {
-            handleTabChange('home');
-            window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: targetRoute.target } }));
           }
         }
 
@@ -786,11 +787,8 @@ function App() {
     closeAllActiveModals();
     if (deepLink.tab) {
       handleTabChange(deepLink.tab, { subTab: deepLink.subTab });
-    } else if (['faq', 'token', 'devices', 'settings', 'admin'].includes(deepLink.modal)) {
+    } else if (['faq', 'token', 'devices', 'settings', 'admin', 'motor', 'khet', 'gps', 'soil-iot', 'share'].includes(deepLink.modal)) {
       handleTabChange(deepLink.modal);
-    } else if (deepLink.modal === 'motor' || deepLink.modal === 'khet') {
-      handleTabChange('home');
-      window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: deepLink.modal } }));
     }
   };
 
@@ -1034,18 +1032,50 @@ function App() {
                   inline
                   open
                   onClose={() => handleTabChange('home')}
-                  onOpenGpsTracker={() => {
-                    handleTabChange('home');
-                    setTimeout(() => window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: 'gps' } })), 60);
-                  }}
-                  onOpenSoilIot={() => {
-                    handleTabChange('home');
-                    setTimeout(() => window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: 'soil' } })), 60);
-                  }}
-                  onOpenMotorModal={() => {
-                    handleTabChange('home');
-                    setTimeout(() => window.dispatchEvent(new CustomEvent('kisan-open-modal', { detail: { modal: 'motor' } })), 60);
-                  }}
+                  onOpenGpsTracker={() => handleTabChange('gps')}
+                  onOpenSoilIot={() => handleTabChange('soil-iot')}
+                  onOpenMotorModal={() => handleTabChange('motor')}
+                  onApplySoilToCalc={() => handleTabChange('schemes')}
+                />
+              )}
+              {currentTab === 'khet' && (
+                <MeraKhetModal
+                  inline
+                  open
+                  onClose={() => handleTabChange('home')}
+                  selectedDistrict={selectedDistrict}
+                  weatherContext={getCachedWeather(selectedDistrict)}
+                />
+              )}
+              {currentTab === 'gps' && (
+                <FieldGpsTrackerModal
+                  inline
+                  open
+                  onClose={() => handleTabChange('home')}
+                  onSaveArea={() => handleTabChange('khet')}
+                />
+              )}
+              {currentTab === 'soil-iot' && (
+                <SoilIotSensorModal
+                  inline
+                  open
+                  onClose={() => handleTabChange('home')}
+                  onApplyToCalculator={() => handleTabChange('schemes')}
+                />
+              )}
+              {currentTab === 'motor' && (
+                <MotorControllerModal
+                  inline
+                  open
+                  onClose={() => handleTabChange('home')}
+                  weatherContext={getCachedWeather(selectedDistrict)}
+                />
+              )}
+              {currentTab === 'share' && (
+                <ShareModal
+                  inline
+                  open
+                  onClose={() => handleTabChange('home')}
                 />
               )}
             </Suspense>

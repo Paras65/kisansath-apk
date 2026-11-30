@@ -45,13 +45,6 @@ import { notify } from '../services/notificationService';
 import { CG_DISTRICT_COORDS, detectCurrentLocationDistrict } from '../services/weatherService';
 import { isNativePlatform } from '../utils/capacitorUtils';
 
-const DeviceHubModal = lazy(() => import('./DeviceHubModal').then((m) => ({ default: m.DeviceHubModal })));
-const FaqModal = lazy(() => import('./FaqModal').then((m) => ({ default: m.FaqModal })));
-const ShareModal = lazy(() => import('./ShareModal').then((m) => ({ default: m.ShareModal })));
-const FieldGpsTrackerModal = lazy(() => import('./FieldGpsTrackerModal').then((m) => ({ default: m.FieldGpsTrackerModal })));
-const SoilIotSensorModal = lazy(() => import('./SoilIotSensorModal').then((m) => ({ default: m.SoilIotSensorModal })));
-const MotorControllerModal = lazy(() => import('./MotorControllerModal').then((m) => ({ default: m.MotorControllerModal })));
-
 export const SettingsTab = ({
   selectedDistrict,
   exactLocation = '',
@@ -65,14 +58,6 @@ export const SettingsTab = ({
   const [detectingGps, setDetectingGps] = useState(false);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [openDistrictDialog, setOpenDistrictDialog] = useState(false);
-
-  // Modals
-  const [openDeviceHub, setOpenDeviceHub] = useState(false);
-  const [openFaq, setOpenFaq] = useState(false);
-  const [openShare, setShareModalOpen] = useState(false);
-  const [openGpsTracker, setOpenGpsTracker] = useState(false);
-  const [openSoilIot, setOpenSoilIot] = useState(false);
-  const [openMotorModal, setOpenMotorModal] = useState(false);
 
   // Login Modal
   const [openLoginDialog, setOpenLoginDialog] = useState(false);
@@ -513,7 +498,7 @@ export const SettingsTab = ({
           <Button
             size="small"
             variant="outlined"
-            onClick={() => setOpenDeviceHub(true)}
+            onClick={() => onNavigate('devices')}
             sx={{ borderRadius: 2, fontWeight: 800, fontSize: '0.72rem', color: '#166534', borderColor: '#a7f3d0' }}
           >
             डिवाइस हब खोलें ➔
@@ -524,7 +509,7 @@ export const SettingsTab = ({
           {/* Motor IoT */}
           <Paper
             elevation={0}
-            onClick={() => setOpenMotorModal(true)}
+            onClick={() => onNavigate('motor')}
             sx={{
               p: 1.5,
               borderRadius: 2.5,
@@ -549,7 +534,7 @@ export const SettingsTab = ({
           {/* Soil IoT */}
           <Paper
             elevation={0}
-            onClick={() => setOpenSoilIot(true)}
+            onClick={() => onNavigate('soil-iot')}
             sx={{
               p: 1.5,
               borderRadius: 2.5,
@@ -574,7 +559,7 @@ export const SettingsTab = ({
           {/* Field GPS */}
           <Paper
             elevation={0}
-            onClick={() => setOpenGpsTracker(true)}
+            onClick={() => onNavigate('gps')}
             sx={{
               p: 1.5,
               borderRadius: 2.5,
@@ -684,7 +669,7 @@ export const SettingsTab = ({
           {/* FAQs */}
           <Button
             variant="outlined"
-            onClick={() => setOpenFaq(true)}
+            onClick={() => onNavigate('faq')}
             startIcon={<HelpOutlineIcon />}
             sx={{
               py: 1,
@@ -703,7 +688,7 @@ export const SettingsTab = ({
           {/* Share App */}
           <Button
             variant="outlined"
-            onClick={() => setShareModalOpen(true)}
+            onClick={() => onNavigate('share')}
             startIcon={<ShareIcon />}
             sx={{
               py: 1,
@@ -873,25 +858,6 @@ export const SettingsTab = ({
           </Box>
         </DialogContent>
       </Dialog>
-
-      {/* Shared Modals (On-Demand Lazy Loaded) */}
-      <Suspense fallback={null}>
-        {openDeviceHub && (
-          <DeviceHubModal
-            open={openDeviceHub}
-            onClose={() => setOpenDeviceHub(false)}
-            onOpenGpsTracker={() => setOpenGpsTracker(true)}
-            onOpenSoilIot={() => setOpenSoilIot(true)}
-            onOpenMotorModal={() => setOpenMotorModal(true)}
-            onApplySoilToCalc={() => onNavigate('schemes')}
-          />
-        )}
-        {openFaq && <FaqModal open={openFaq} onClose={() => setOpenFaq(false)} />}
-        {openShare && <ShareModal open={openShare} onClose={() => setShareModalOpen(false)} />}
-        {openGpsTracker && <FieldGpsTrackerModal open={openGpsTracker} onClose={() => setOpenGpsTracker(false)} />}
-        {openSoilIot && <SoilIotSensorModal open={openSoilIot} onClose={() => setOpenSoilIot(false)} onApplyToCalculator={() => onNavigate('schemes')} />}
-        {openMotorModal && <MotorControllerModal open={openMotorModal} onClose={() => setOpenMotorModal(false)} />}
-      </Suspense>
 
     </Box>
   );

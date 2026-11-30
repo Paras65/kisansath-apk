@@ -40,14 +40,6 @@ import { SmartAuthCard } from './home/SmartAuthCard';
 const LoggedInNativeDashboard = lazy(() => import('./home/LoggedInNativeDashboard').then((m) => ({ default: m.LoggedInNativeDashboard })));
 const GuestDashboard = lazy(() => import('./home/GuestDashboard').then((m) => ({ default: m.GuestDashboard })));
 
-const MeraKhetModal = lazy(() => import('./MeraKhetModal').then((m) => ({ default: m.MeraKhetModal })));
-const FieldGpsTrackerModal = lazy(() => import('./FieldGpsTrackerModal').then((m) => ({ default: m.FieldGpsTrackerModal })));
-const SoilIotSensorModal = lazy(() => import('./SoilIotSensorModal').then((m) => ({ default: m.SoilIotSensorModal })));
-const MotorControllerModal = lazy(() => import('./MotorControllerModal').then((m) => ({ default: m.MotorControllerModal })));
-const DeviceHubModal = lazy(() => import('./DeviceHubModal').then((m) => ({ default: m.DeviceHubModal })));
-const ShareModal = lazy(() => import('./ShareModal').then((m) => ({ default: m.ShareModal })));
-const TokenGuideModal = lazy(() => import('./TokenGuideModal').then((m) => ({ default: m.TokenGuideModal })));
-
 export const HomeTab = ({
   onNavigate,
   selectedDistrict,
@@ -56,13 +48,6 @@ export const HomeTab = ({
   onDistrictChange
 }) => {
   const { isChhattisgarhi } = useLanguage();
-  const [openMeraKhet, setOpenMeraKhet] = useState(false);
-  const [openGpsTracker, setOpenGpsTracker] = useState(false);
-  const [openSoilIot, setOpenSoilIot] = useState(false);
-  const [openMotorModal, setOpenMotorModal] = useState(false);
-  const [openDeviceHub, setOpenDeviceHub] = useState(false);
-  const [shareModalOpen, setShareModalOpen] = useState(false);
-  const [openTokenGuide, setOpenTokenGuide] = useState(false);
   const [openDistrictPicker, setOpenDistrictPicker] = useState(false);
   const [detectingGps, setDetectingGps] = useState(false);
   const [weather, setWeather] = useState(() => getCachedWeather(selectedDistrict));
@@ -127,11 +112,11 @@ export const HomeTab = ({
   useEffect(() => {
     const handleVoiceModal = (e) => {
       const modal = e?.detail?.modal;
-      if (modal === 'motor') setOpenMotorModal(true);
-      else if (modal === 'khet') setOpenMeraKhet(true);
-      else if (modal === 'token') setOpenTokenGuide(true);
-      else if (modal === 'gps') setOpenGpsTracker(true);
-      else if (modal === 'soil') setOpenSoilIot(true);
+      if (['motor', 'khet', 'token', 'gps', 'devices', 'faq', 'share'].includes(modal)) {
+        onNavigate(modal);
+      } else if (modal === 'soil' || modal === 'soil-iot') {
+        onNavigate('soil-iot');
+      }
     };
     window.addEventListener('kisan-open-modal', handleVoiceModal);
 
@@ -187,9 +172,10 @@ export const HomeTab = ({
     };
   }, []);
 
+  // Refresh active farmer session on mount
   useEffect(() => {
     setActiveFarmer(getActiveFarmer());
-  }, [openMeraKhet]);
+  }, []);
 
   // Load registered plots for active farmer
   const [farmerPlots, setFarmerPlots] = useState([]);
@@ -201,7 +187,7 @@ export const HomeTab = ({
     } else {
       setFarmerPlots([]);
     }
-  }, [activeFarmer, openMeraKhet]);
+  }, [activeFarmer]);
 
   // 1-Click Quick Login Modal & Pending Tool Action State
   const [openQuickLogin, setOpenQuickLogin] = useState(false);
@@ -266,10 +252,10 @@ export const HomeTab = ({
 
   const handleRequireLogin = (toolKey) => {
     if (activeFarmer) {
-      if (toolKey === 'motor') setOpenMotorModal(true);
-      else if (toolKey === 'soil') setOpenSoilIot(true);
-      else if (toolKey === 'khet') setOpenMeraKhet(true);
-      else if (toolKey === 'hub') setOpenDeviceHub(true);
+      if (toolKey === 'motor') onNavigate('motor');
+      else if (toolKey === 'soil') onNavigate('soil-iot');
+      else if (toolKey === 'khet') onNavigate('khet');
+      else if (toolKey === 'hub') onNavigate('devices');
     } else {
       setPendingToolAction(toolKey);
       setOpenQuickLogin(true);
@@ -312,10 +298,10 @@ export const HomeTab = ({
           ? tCg(`सफलतापूर्वक पंजीकरण होगे! जोहार ${farmerName} जी`, `सफलतापूर्वक पंजीकरण पूर्ण! स्वागत है ${farmerName} जी`)
           : tCg(`सफलतापूर्वक प्रवेश! जोहार ${farmerName} जी`, `सफलतापूर्वक लॉगिन पूर्ण! स्वागत है ${farmerName} जी`));
 
-        if (pendingToolAction === 'motor') setOpenMotorModal(true);
-        else if (pendingToolAction === 'soil') setOpenSoilIot(true);
-        else if (pendingToolAction === 'khet') setOpenMeraKhet(true);
-        else if (pendingToolAction === 'hub') setOpenDeviceHub(true);
+        if (pendingToolAction === 'motor') onNavigate('motor');
+        else if (pendingToolAction === 'soil') onNavigate('soil-iot');
+        else if (pendingToolAction === 'khet') onNavigate('khet');
+        else if (pendingToolAction === 'hub') onNavigate('devices');
         setPendingToolAction(null);
       } else {
         notify.error(res?.error || res?.message || tCg('प्रवेश म समस्या आईस, फिर प्रयास करव', 'प्रवेश में समस्या आई, पुनः प्रयास करें'));
@@ -474,13 +460,13 @@ export const HomeTab = ({
         handleReadAdvisory={handleReadAdvisory}
         handleFarmerLogout={handleFarmerLogout}
         onNavigate={onNavigate}
-        setOpenMeraKhet={setOpenMeraKhet}
-        setOpenMotorModal={setOpenMotorModal}
-        setOpenSoilIot={setOpenSoilIot}
-        setOpenGpsTracker={setOpenGpsTracker}
-        setOpenDeviceHub={setOpenDeviceHub}
+        setOpenMeraKhet={(v) => v && onNavigate('khet')}
+        setOpenMotorModal={(v) => v && onNavigate('motor')}
+        setOpenSoilIot={(v) => v && onNavigate('soil-iot')}
+        setOpenGpsTracker={(v) => v && onNavigate('gps')}
+        setOpenDeviceHub={(v) => v && onNavigate('devices')}
         setOpenDistrictPicker={setOpenDistrictPicker}
-        setOpenTokenGuide={setOpenTokenGuide}
+        setOpenTokenGuide={(v) => v && onNavigate('token')}
       />
     ) : (
       <GuestDashboard
@@ -501,13 +487,13 @@ export const HomeTab = ({
         handleReadAdvisory={handleReadAdvisory}
         handleRequireLogin={handleRequireLogin}
         onNavigate={onNavigate}
-        setOpenMeraKhet={setOpenMeraKhet}
-        setOpenMotorModal={setOpenMotorModal}
-        setOpenGpsTracker={setOpenGpsTracker}
+        setOpenMeraKhet={(v) => v && onNavigate('khet')}
+        setOpenMotorModal={(v) => v && onNavigate('motor')}
+        setOpenGpsTracker={(v) => v && onNavigate('gps')}
         setOpenDistrictPicker={setOpenDistrictPicker}
         setPendingToolAction={setPendingToolAction}
         setOpenQuickLogin={setOpenQuickLogin}
-        setOpenTokenGuide={setOpenTokenGuide}
+        setOpenTokenGuide={(v) => v && onNavigate('token')}
       />
     )
   );
@@ -516,69 +502,6 @@ export const HomeTab = ({
     <Box sx={{ pb: 1, pt: 0 }} className="fade-in">
       <Suspense fallback={null}>
         {renderFarmerDashboard()}
-      </Suspense>
-
-      {/* Modals & Dialogs (On-Demand Lazy Loaded) */}
-      <Suspense fallback={null}>
-        {openMeraKhet && (
-          <MeraKhetModal
-            open={openMeraKhet}
-            onClose={() => setOpenMeraKhet(false)}
-            selectedDistrict={selectedDistrict}
-            weatherContext={weather}
-          />
-        )}
-
-        {openGpsTracker && (
-          <FieldGpsTrackerModal
-            open={openGpsTracker}
-            onClose={() => setOpenGpsTracker(false)}
-            onSaveArea={() => setOpenMeraKhet(true)}
-          />
-        )}
-
-        {openSoilIot && (
-          <SoilIotSensorModal
-            open={openSoilIot}
-            onClose={() => setOpenSoilIot(false)}
-            onApplyToCalculator={() => onNavigate('schemes')}
-          />
-        )}
-
-        {openMotorModal && (
-          <MotorControllerModal
-            open={openMotorModal}
-            onClose={() => setOpenMotorModal(false)}
-            weatherContext={weather}
-          />
-        )}
-
-        {openDeviceHub && (
-          <DeviceHubModal
-            open={openDeviceHub}
-            onClose={() => setOpenDeviceHub(false)}
-            onOpenGpsTracker={() => setOpenGpsTracker(true)}
-            onOpenSoilIot={() => setOpenSoilIot(true)}
-            onOpenMotorModal={() => setOpenMotorModal(true)}
-            onApplySoilToCalc={() => onNavigate('schemes')}
-          />
-        )}
-
-        {shareModalOpen && (
-          <ShareModal
-            open={shareModalOpen}
-            onClose={() => setShareModalOpen(false)}
-          />
-        )}
-
-        {openTokenGuide && (
-          <TokenGuideModal
-            open={openTokenGuide}
-            onClose={() => setOpenTokenGuide(false)}
-            initialAcres={Number(activeFarmer?.totalAcres || activeFarmer?.totalLandAcres) || 1.0}
-            farmerName={activeFarmer?.name || ''}
-          />
-        )}
       </Suspense>
 
       {/* Quick Farmer Login & Registration Modal (Zero Friction, Ultra-Premium Flagship Dialog) */}

@@ -11,7 +11,8 @@ import {
   Card,
   CardContent,
   Divider,
-  Chip
+  Chip,
+  Paper
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import ShareIcon from '@mui/icons-material/Share';
@@ -29,7 +30,7 @@ import { appConfig } from '../config/appConfig';
 import { notify } from '../services/notificationService';
 import { useLanguage } from '../utils/i18n';
 
-export const ShareModal = ({ open, onClose }) => {
+export const ShareModal = ({ open = true, onClose = () => {}, inline = false }) => {
   const { isChhattisgarhi } = useLanguage();
   const { apkUrl, webUrl, solutions } = getShareDetails();
 
@@ -57,22 +58,14 @@ export const ShareModal = ({ open, onClose }) => {
     await shareApp();
   };
 
-  return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      fullWidth
-      maxWidth="sm"
-      PaperProps={{
-        sx: {
-          borderRadius: 3.5,
-          overflow: 'hidden',
-          boxShadow: '0 8px 32px rgba(27,94,32,0.25)',
-        },
-      }}
-    >
+  const HeaderWrap = inline ? Box : DialogTitle;
+  const ContentWrap = inline ? Box : DialogContent;
+  const ActionsWrap = inline ? Box : DialogActions;
+
+  const innerContent = (
+    <>
       {/* Header */}
-      <DialogTitle
+      <HeaderWrap
         sx={{
           bgcolor: '#1b5e20',
           color: '#fff',
@@ -97,9 +90,9 @@ export const ShareModal = ({ open, onClose }) => {
         <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
           <CloseIcon fontSize="small" />
         </IconButton>
-      </DialogTitle>
+      </HeaderWrap>
 
-      <DialogContent sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
         {/* Solution Highlights Banner */}
         <Card
           sx={{
@@ -362,13 +355,39 @@ export const ShareModal = ({ open, onClose }) => {
             </Button>
           </Box>
         </Box>
-      </DialogContent>
+      </ContentWrap>
 
-      <DialogActions sx={{ p: 1.5, bgcolor: '#fafbf9', borderTop: '1px solid #e0e0e0', justifyContent: 'center' }}>
+      <ActionsWrap sx={{ p: 1.5, bgcolor: '#fafbf9', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'center' }}>
         <Typography variant="caption" sx={{ color: '#777', fontSize: '0.72rem' }}>
           {isChhattisgarhi ? `📞 किसान हेल्पलाइन: ${appConfig.helpline.label} (मुफ़्त)` : `📞 किसान हेल्पलाइन: ${appConfig.helpline.label} (निःशुल्क)`}
         </Typography>
-      </DialogActions>
+      </ActionsWrap>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <Paper elevation={0} sx={{ borderRadius: 3.5, overflow: 'hidden', border: '1px solid #e2e8f0', boxShadow: '0 4px 20px rgba(27,94,32,0.1)', bgcolor: '#fafbf9' }}>
+        {innerContent}
+      </Paper>
+    );
+  }
+
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      fullWidth
+      maxWidth="sm"
+      PaperProps={{
+        sx: {
+          borderRadius: 3.5,
+          overflow: 'hidden',
+          boxShadow: '0 8px 32px rgba(27,94,32,0.25)',
+        },
+      }}
+    >
+      {innerContent}
     </Dialog>
   );
 };

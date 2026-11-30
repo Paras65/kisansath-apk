@@ -63,6 +63,36 @@ export const APP_ROUTES = {
     aliases: ['/portal/admin'],
     isPrimaryTab: false,
   },
+  khet: {
+    id: 'khet',
+    path: '/khet',
+    aliases: ['/mera-khet', '/crop-calendar'],
+    isPrimaryTab: false,
+  },
+  gps: {
+    id: 'gps',
+    path: '/gps',
+    aliases: ['/field-gps', '/gps-tracker'],
+    isPrimaryTab: false,
+  },
+  'soil-iot': {
+    id: 'soil-iot',
+    path: '/soil-iot',
+    aliases: ['/soil', '/soil-sensor'],
+    isPrimaryTab: false,
+  },
+  motor: {
+    id: 'motor',
+    path: '/motor',
+    aliases: ['/motor-controller', '/tubewell'],
+    isPrimaryTab: false,
+  },
+  share: {
+    id: 'share',
+    path: '/share',
+    aliases: [],
+    isPrimaryTab: false,
+  },
 };
 
 const ROUTE_ALIAS_MAP = {
@@ -83,6 +113,19 @@ const ROUTE_ALIAS_MAP = {
   devices: 'devices',
   'device-hub': 'devices',
   admin: 'admin',
+  khet: 'khet',
+  'mera-khet': 'khet',
+  'crop-calendar': 'khet',
+  gps: 'gps',
+  'field-gps': 'gps',
+  'gps-tracker': 'gps',
+  'soil-iot': 'soil-iot',
+  soil: 'soil-iot',
+  'soil-sensor': 'soil-iot',
+  motor: 'motor',
+  'motor-controller': 'motor',
+  tubewell: 'motor',
+  share: 'share',
 };
 
 const SCHEMES_SUBTAB_MAP = {
