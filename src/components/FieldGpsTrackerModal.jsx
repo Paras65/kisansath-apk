@@ -463,11 +463,14 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
     <InAppModalShell inline={inline} open={open} onClose={onClose} maxWidth="sm">
       <HeaderWrap
         sx={{
-          bgcolor: '#1b5e20',
+          background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#fff',
-          pt: inline ? 1.5 : { xs: 'calc(12px + env(safe-area-inset-top, 0px))', sm: 1.5 },
+          pt: inline ? 2 : { xs: 'calc(12px + env(safe-area-inset-top, 0px))', sm: 1.5 },
           px: 2,
-          pb: 1.5,
+          pb: inline ? 2 : 1.5,
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 6px 20px rgba(27,94,32,0.16)' : 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between'
@@ -486,13 +489,15 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <KakaWalkthroughButton featureId="gps" sx={{ bgcolor: 'rgba(255,255,255,0.92)' }} />
-          <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
-            <CloseIcon fontSize="small" />
-          </IconButton>
+          {!inline && (
+            <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          )}
         </Box>
       </HeaderWrap>
 
-      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: inline ? 0 : 2, bgcolor: inline ? 'transparent' : '#fafbf9' }}>
         {gpsError && (
           <Alert severity="warning" sx={{ mb: 2, borderRadius: 2 }} onClose={() => setGpsError('')}>
             {gpsError}
@@ -790,11 +795,13 @@ export const FieldGpsTrackerModal = ({ open = true, onClose = () => {}, onSaveAr
         </Box>
       </ContentWrap>
 
-      <ActionsWrap sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'flex-end' }}>
-        <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
-          {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
-        </Button>
-      </ActionsWrap>
+      {!inline && (
+        <ActionsWrap sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'flex-end' }}>
+          <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
+            {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+          </Button>
+        </ActionsWrap>
+      )}
     </InAppModalShell>
   );
 };

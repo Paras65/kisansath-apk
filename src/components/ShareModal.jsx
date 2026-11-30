@@ -72,10 +72,13 @@ export const ShareModal = ({ open = true, onClose = () => {}, inline = false }) 
       {/* Header */}
       <HeaderWrap
         sx={{
-          bgcolor: '#1b5e20',
+          background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#fff',
-          py: 1.5,
+          py: inline ? 2 : 1.5,
           px: 2,
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 6px 20px rgba(27,94,32,0.16)' : 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -92,12 +95,14 @@ export const ShareModal = ({ open = true, onClose = () => {}, inline = false }) 
             </Typography>
           </Box>
         </Box>
-        <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
-          <CloseIcon fontSize="small" />
-        </IconButton>
+        {!inline && (
+          <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        )}
       </HeaderWrap>
 
-      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: inline ? 0 : 2, bgcolor: inline ? 'transparent' : '#fafbf9' }}>
         {/* Solution Highlights Banner */}
         <Card
           sx={{
@@ -362,11 +367,13 @@ export const ShareModal = ({ open = true, onClose = () => {}, inline = false }) 
         </Box>
       </ContentWrap>
 
-      <ActionsWrap sx={{ p: 1.5, bgcolor: '#fafbf9', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'center' }}>
-        <Typography variant="caption" sx={{ color: '#777', fontSize: '0.72rem' }}>
-          {isChhattisgarhi ? `📞 किसान हेल्पलाइन: ${appConfig.helpline.label} (मुफ़्त)` : `📞 किसान हेल्पलाइन: ${appConfig.helpline.label} (निःशुल्क)`}
-        </Typography>
-      </ActionsWrap>
+      {!inline && (
+        <ActionsWrap sx={{ p: 1.5, bgcolor: '#fafbf9', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'center' }}>
+          <Typography variant="caption" sx={{ color: '#777', fontSize: '0.72rem' }}>
+            {isChhattisgarhi ? `📞 किसान हेल्पलाइन: ${appConfig.helpline.label} (मुफ़्त)` : `📞 किसान हेल्पलाइन: ${appConfig.helpline.label} (निःशुल्क)`}
+          </Typography>
+        </ActionsWrap>
+      )}
     </InAppModalShell>
   );
 };

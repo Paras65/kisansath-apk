@@ -347,18 +347,17 @@ export const MeraKhetModal = ({
           bgcolor: '#f8faf6',
           boxShadow: '0 20px 40px rgba(0,0,0,0.2)'
         }}
-        inlineSx={{
-          borderRadius: { xs: 2.5, sm: 3.5 },
-          bgcolor: '#f8faf6',
-        }}
       >
       {/* Dialog Header */}
       <HeaderWrap
         sx={{
-          bgcolor: '#1b5e20',
+          background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#fff',
-          py: 1.5,
-          px: 2,
+          py: inline ? 2 : 1.5,
+          px: { xs: 2, sm: 2.5 },
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 8px 24px rgba(27, 94, 32, 0.16)' : 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -372,13 +371,15 @@ export const MeraKhetModal = ({
           </Box>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
             <KakaWalkthroughButton featureId="merakhet" sx={{ bgcolor: 'rgba(255,255,255,0.92)' }} />
-            <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
-              <CloseIcon />
-            </IconButton>
+            {!inline && (
+              <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
+                <CloseIcon />
+              </IconButton>
+            )}
           </Box>
         </HeaderWrap>
 
-        <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 } }}>
+        <ContentWrap sx={{ p: inline ? 0 : { xs: 1.5, sm: 2.5 } }}>
           {/* ========================================================= */}
           {/* SCREEN 1: LOGIN / REGISTRATION (IF NOT LOGGED IN) */}
           {/* ========================================================= */}
@@ -1075,11 +1076,13 @@ export const MeraKhetModal = ({
           )}
         </ContentWrap>
 
-        <ActionsWrap sx={{ px: 2, py: 1.5, bgcolor: '#f0f4ec', display: 'flex', justifyContent: 'flex-end' }}>
-          <Button onClick={onClose} aria-label="close" data-action="close" sx={{ color: '#2e7d32', fontWeight: 700 }}>
-            {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
-          </Button>
-        </ActionsWrap>
+        {!inline && (
+          <ActionsWrap sx={{ px: 2, py: 1.5, bgcolor: '#f0f4ec', display: 'flex', justifyContent: 'flex-end' }}>
+            <Button onClick={onClose} aria-label="close" data-action="close" sx={{ color: '#2e7d32', fontWeight: 700 }}>
+              {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+            </Button>
+          </ActionsWrap>
+        )}
       </InAppModalShell>
 
       {/* ========================================================= */}

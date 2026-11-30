@@ -252,11 +252,14 @@ export const DeviceHubModal = ({
       {/* Modal Header */}
       <HeaderWrap
         sx={{
-          bgcolor: '#1b5e20',
+          background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#ffffff',
           pt: inline ? 2 : { xs: 'calc(12px + env(safe-area-inset-top, 0px))', sm: 2 },
-          px: { xs: 1.5, sm: 2 },
+          px: { xs: 2, sm: 2.5 },
           pb: { xs: 1.5, sm: 2 },
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 8px 24px rgba(27, 94, 32, 0.16)' : 'none',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -280,14 +283,16 @@ export const DeviceHubModal = ({
 
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <KakaWalkthroughButton featureId="devicehub" sx={{ bgcolor: 'rgba(255,255,255,0.92)' }} />
-          <IconButton onClick={handleClose} sx={{ color: '#fff', bgcolor: 'rgba(255,255,255,0.1)' }} aria-label="close">
-            <CloseIcon fontSize="small" />
-          </IconButton>
+          {!inline && (
+            <IconButton onClick={handleClose} sx={{ color: '#fff', bgcolor: 'rgba(255,255,255,0.1)' }} aria-label="close">
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          )}
         </Box>
       </HeaderWrap>
 
       {/* Main Dialog Content (Pure Vertical Scroll, Zero Left-Right Swiping) */}
-      <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 } }}>
+      <ContentWrap sx={{ p: inline ? 0 : { xs: 1.5, sm: 2.5 } }}>
         
         {/* Top Status Banner */}
         <Box
@@ -1045,14 +1050,16 @@ export const DeviceHubModal = ({
       </ContentWrap>
 
       {/* Modal Bottom Actions */}
-      <ActionsWrap sx={{ p: 2, bgcolor: '#ffffff', borderTop: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
-        <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-          {isChhattisgarhi ? 'किसान साथी • सबो हार्डवेयर रजिस्ट्री (Zero-Scroll)' : 'किसान साथी • ऑल-इन-वन हार्डवेयर रजिस्ट्री (Zero-Scroll)'}
-        </Typography>
-        <Button onClick={handleClose} variant="contained" sx={{ bgcolor: '#1b5e20', borderRadius: '10px', fontWeight: 800 }}>
-          {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'पूरा (Done)' : 'पूर्ण (Done)')}
-        </Button>
-      </ActionsWrap>
+      {!inline && (
+        <ActionsWrap sx={{ p: 2, bgcolor: '#ffffff', borderTop: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+          <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
+            {isChhattisgarhi ? 'किसान साथी • सबो हार्डवेयर रजिस्ट्री (Zero-Scroll)' : 'किसान साथी • ऑल-इन-वन हार्डवेयर रजिस्ट्री (Zero-Scroll)'}
+          </Typography>
+          <Button onClick={handleClose} variant="contained" sx={{ bgcolor: '#1b5e20', borderRadius: '10px', fontWeight: 800 }}>
+            {isChhattisgarhi ? 'पूरा (Done)' : 'पूर्ण (Done)'}
+          </Button>
+        </ActionsWrap>
+      )}
     </InAppModalShell>
   );
 };

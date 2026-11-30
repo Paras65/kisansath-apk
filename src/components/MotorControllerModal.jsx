@@ -142,7 +142,20 @@ export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherC
       maxWidth="sm"
       inlineSx={{ boxShadow: '0 4px 20px rgba(1,87,155,0.1)' }}
     >
-      <HeaderWrap sx={{ bgcolor: '#01579b', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <HeaderWrap
+        sx={{
+          background: 'linear-gradient(135deg, #01579b 0%, #0277bd 100%)',
+          color: '#fff',
+          py: inline ? 2 : 1.5,
+          px: 2,
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 6px 20px rgba(1,87,155,0.16)' : 'none',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between'
+        }}
+      >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <PowerSettingsNewIcon sx={{ color: '#81d4fa', fontSize: 28 }} />
           <Box>
@@ -156,13 +169,15 @@ export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherC
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <KakaWalkthroughButton featureId="motor" sx={{ bgcolor: 'rgba(255,255,255,0.92)' }} />
-          <IconButton size="small" onClick={handleModalClose} sx={{ color: '#fff' }} aria-label="close">
-            <CloseIcon fontSize="small" />
-          </IconButton>
+          {!inline && (
+            <IconButton size="small" onClick={handleModalClose} sx={{ color: '#fff' }} aria-label="close">
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          )}
         </Box>
       </HeaderWrap>
 
-      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: inline ? 0 : 2, bgcolor: inline ? 'transparent' : '#fafbf9' }}>
         {noticeMsg && (
           <Alert severity={isMotorOn ? 'success' : 'info'} sx={{ mb: 2, borderRadius: 2 }} onClose={() => setNoticeMsg('')}>
             {noticeMsg}
@@ -379,7 +394,19 @@ export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherC
         </Paper>
       </ContentWrap>
 
-      <ActionsWrap sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <ActionsWrap
+        sx={{
+          p: inline ? 1.5 : 1.5,
+          mt: inline ? 2 : 0,
+          bgcolor: inline ? '#ffffff' : '#f8faf6',
+          border: inline ? '1px solid #e2e8f0' : 'none',
+          borderTop: '1px solid #e0e0e0',
+          borderRadius: inline ? 3 : 0,
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center'
+        }}
+      >
         <Button
           size="small"
           startIcon={<VolumeUpIcon />}
@@ -388,9 +415,11 @@ export const MotorControllerModal = ({ open = true, onClose = () => {}, weatherC
         >
           {isChhattisgarhi ? 'आवाज म सुनव' : 'आवाज में सुनें'}
         </Button>
-        <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
-          {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
-        </Button>
+        {!inline && (
+          <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
+            {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+          </Button>
+        )}
       </ActionsWrap>
     </InAppModalShell>
   );

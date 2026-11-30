@@ -19,10 +19,10 @@ export const getModalWrappers = (inline) => ({
 });
 
 const INLINE_MAX_WIDTH = {
-  xs: 480,
-  sm: 720,
-  md: 960,
-  lg: 1240,
+  xs: 640,
+  sm: 900,
+  md: 1100,
+  lg: 1320,
 };
 
 export const InAppModalShell = ({
@@ -37,23 +37,18 @@ export const InAppModalShell = ({
 }) => {
   if (inline) {
     return (
-      <Paper
-        elevation={0}
+      <Box
         className="fade-in"
         sx={{
           width: '100%',
-          maxWidth: INLINE_MAX_WIDTH[maxWidth] || 960,
+          maxWidth: INLINE_MAX_WIDTH[maxWidth] || 1100,
           mx: 'auto',
-          borderRadius: { xs: 3, sm: 3.5 },
-          overflow: 'hidden',
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 8px 28px rgba(15, 23, 42, 0.08)',
-          bgcolor: '#fafbf9',
+          pb: 2,
           ...inlineSx,
         }}
       >
         {children}
-      </Paper>
+      </Box>
     );
   }
 

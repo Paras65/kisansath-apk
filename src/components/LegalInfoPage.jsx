@@ -3,12 +3,10 @@ import {
   Box,
   Typography,
   Button,
-  IconButton,
   Paper,
   Chip,
   Divider,
 } from '@mui/material';
-import CloseIcon from '@mui/icons-material/Close';
 import GavelIcon from '@mui/icons-material/Gavel';
 import PrivacyTipIcon from '@mui/icons-material/PrivacyTip';
 import InfoIcon from '@mui/icons-material/Info';
@@ -169,7 +167,7 @@ export const LegalInfoPage = ({
   const { isChhattisgarhi } = useLanguage();
   const activeSection = LEGAL_SECTIONS[page] || LEGAL_SECTIONS.privacy;
   const IconComp = activeSection.icon;
-  const { HeaderWrap, ContentWrap, ActionsWrap } = getModalWrappers(true);
+  const { HeaderWrap, ContentWrap } = getModalWrappers(true);
 
   return (
     <InAppModalShell
@@ -177,36 +175,36 @@ export const LegalInfoPage = ({
       open
       onClose={onClose}
       maxWidth="md"
-      inlineSx={{ bgcolor: '#f8fafc' }}
     >
       <HeaderWrap
         sx={{
-          bgcolor: '#1b5e20',
+          background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#fff',
-          py: 1.8,
-          px: 2.2,
+          p: { xs: 2, sm: 2.5 },
+          mb: 2,
+          borderRadius: 3.5,
+          boxShadow: '0 6px 20px rgba(27,94,32,0.16)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
         }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
-          <IconComp sx={{ color: '#ffeb3b', fontSize: 26 }} />
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+          <Box sx={{ width: 44, height: 44, borderRadius: 2.5, bgcolor: 'rgba(255,255,255,0.18)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <IconComp sx={{ color: '#ffeb3b', fontSize: 24 }} />
+          </Box>
           <Box>
-            <Typography variant="subtitle1" sx={{ fontWeight: 800, lineHeight: 1.2, color: '#fff', fontSize: '1.05rem' }}>
+            <Typography variant="h6" sx={{ fontWeight: 800, lineHeight: 1.2, color: '#fff', fontSize: { xs: '1.05rem', sm: '1.2rem' } }}>
               {isChhattisgarhi ? activeSection.titleCg : activeSection.titleHi}
             </Typography>
-            <Typography variant="caption" sx={{ color: '#c8e6c9', fontSize: '0.74rem' }}>
+            <Typography variant="caption" sx={{ color: '#c8e6c9', fontSize: '0.76rem' }}>
               {isChhattisgarhi ? activeSection.subtitleCg : activeSection.subtitleHi}
             </Typography>
           </Box>
         </Box>
-        <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
-          <CloseIcon fontSize="small" />
-        </IconButton>
       </HeaderWrap>
 
-      <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 }, bgcolor: '#f8fafc' }}>
+      <ContentWrap sx={{ p: 0 }}>
         {/* Quick Legal Navigation Pills */}
         <Box sx={{ display: 'flex', gap: 0.8, flexWrap: 'wrap', mb: 2 }}>
           {Object.values(LEGAL_SECTIONS).map((sec) => {
@@ -280,20 +278,6 @@ export const LegalInfoPage = ({
             : `अंतिम अद्यतन: नवम्बर 2026 • ${appConfig.appName} (Init65 Technologies)`}
         </Typography>
       </ContentWrap>
-
-      <ActionsWrap sx={{ p: 1.8, bgcolor: '#f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-          {appConfig.supportEmail}
-        </Typography>
-        <Button
-          onClick={onClose}
-          variant="contained"
-          size="small"
-          sx={{ bgcolor: '#1b5e20', fontWeight: 800, borderRadius: 2, px: 2.5 }}
-        >
-          {isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं'}
-        </Button>
-      </ActionsWrap>
     </InAppModalShell>
   );
 };

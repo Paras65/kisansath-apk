@@ -201,10 +201,13 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
       {/* Header */}
       <HeaderWrap
         sx={{
-          bgcolor: '#1b5e20',
+          background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#fff',
-          py: 1.5,
+          py: inline ? 2 : 1.5,
           px: 2.2,
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 6px 20px rgba(27,94,32,0.16)' : 'none',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -221,12 +224,14 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
             </Typography>
           </Box>
         </Box>
-        <IconButton size="small" onClick={handleClose} sx={{ color: '#fff' }} aria-label="close">
-          <CloseIcon fontSize="small" />
-        </IconButton>
+        {!inline && (
+          <IconButton size="small" onClick={handleClose} sx={{ color: '#fff' }} aria-label="close">
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        )}
       </HeaderWrap>
 
-      <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 }, bgcolor: '#f8fafc' }}>
+      <ContentWrap sx={{ p: inline ? 0 : { xs: 1.5, sm: 2.5 }, bgcolor: inline ? 'transparent' : '#f8fafc' }}>
         {/* Search Bar */}
         <Box sx={{ mb: 1.8 }}>
           <TextField
@@ -432,27 +437,27 @@ export const FaqModal = ({ open = true, onClose = () => {}, inline = false }) =>
         </Box>
       </ContentWrap>
 
-      <ActionsWrap sx={{ p: 1.8, bgcolor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
-        <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-          {isChhattisgarhi ? '🔒 100% सुरक्षित • कोनो कागजात नई चाही • किसान साथी' : '🔒 100% सुरक्षित • शून्य कागज़ात • किसान कल्याण मंच'}
-        </Typography>
-        <Button
-          onClick={handleClose}
-          variant="contained"
-          size="small"
-          sx={{
-            bgcolor: '#1b5e20',
-            fontWeight: 800,
-            borderRadius: 2,
-            px: 2.5,
-            '&:hover': { bgcolor: '#144a19' }
-          }}
-        >
-          {inline
-            ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं')
-            : (isChhattisgarhi ? 'समझ गेन (बंद करव)' : 'समझ गया (बंद करें)')}
-        </Button>
-      </ActionsWrap>
+      {!inline && (
+        <ActionsWrap sx={{ p: 1.8, bgcolor: '#f1f5f9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1 }}>
+          <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
+            {isChhattisgarhi ? '🔒 100% सुरक्षित • कोनो कागजात नई चाही • किसान साथी' : '🔒 100% सुरक्षित • शून्य कागज़ात • किसान कल्याण मंच'}
+          </Typography>
+          <Button
+            onClick={handleClose}
+            variant="contained"
+            size="small"
+            sx={{
+              bgcolor: '#1b5e20',
+              fontWeight: 800,
+              borderRadius: 2,
+              px: 2.5,
+              '&:hover': { bgcolor: '#144a19' }
+            }}
+          >
+            {isChhattisgarhi ? 'समझ गेन (बंद करव)' : 'समझ गया (बंद करें)'}
+          </Button>
+        </ActionsWrap>
+      )}
     </InAppModalShell>
   );
 };

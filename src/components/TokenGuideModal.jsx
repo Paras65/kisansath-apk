@@ -95,7 +95,10 @@ export const TokenGuideModal = ({
         sx={{
           background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
           color: '#ffffff',
-          p: { xs: 1.5, sm: 2 },
+          p: { xs: 1.5, sm: 2.2 },
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 8px 24px rgba(27, 94, 32, 0.16)' : 'none',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -118,18 +121,30 @@ export const TokenGuideModal = ({
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <KakaWalkthroughButton featureId="token" />
-          <IconButton
-            size="small"
-            onClick={() => { stopSpeech(); onClose(); }}
-            sx={{ color: '#ffffff', bgcolor: 'rgba(255,255,255,0.15)', '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }}
-          >
-            <CloseIcon fontSize="small" />
-          </IconButton>
+          {!inline && (
+            <IconButton
+              size="small"
+              onClick={() => { stopSpeech(); onClose(); }}
+              sx={{ color: '#ffffff', bgcolor: 'rgba(255,255,255,0.15)', '&:hover': { bgcolor: 'rgba(255,255,255,0.3)' } }}
+            >
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          )}
         </Box>
       </HeaderWrap>
 
       {/* Tabs Bar */}
-      <Box sx={{ borderBottom: 1, borderColor: 'divider', bgcolor: '#f8fafc' }}>
+      <Box
+        sx={{
+          borderBottom: 1,
+          borderColor: 'divider',
+          bgcolor: inline ? '#ffffff' : '#f8fafc',
+          borderRadius: inline ? 2.5 : 0,
+          mb: inline ? 2 : 0,
+          border: inline ? '1px solid #e2e8f0' : 'none',
+          overflow: 'hidden'
+        }}
+      >
         <Tabs
           value={activeTab}
           onChange={(e, val) => { stopSpeech(); setActiveTab(val); }}
@@ -171,7 +186,7 @@ export const TokenGuideModal = ({
       </Box>
 
       {/* Modal Body Content */}
-      <ContentWrap sx={{ p: { xs: 1.5, sm: 2.5 }, bgcolor: '#fafafa' }}>
+      <ContentWrap sx={{ p: inline ? 0 : { xs: 1.5, sm: 2.5 }, bgcolor: inline ? 'transparent' : '#fafafa' }}>
         {/* ===================== TAB 0: CALCULATOR ===================== */}
         {activeTab === 0 && (
           <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -596,8 +611,11 @@ export const TokenGuideModal = ({
       <ActionsWrap
         sx={{
           p: { xs: 1.5, sm: 2 },
+          mt: inline ? 2 : 0,
           bgcolor: '#ffffff',
+          border: inline ? '1px solid #e2e8f0' : 'none',
           borderTop: '1px solid #e2e8f0',
+          borderRadius: inline ? 3 : 0,
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -624,13 +642,15 @@ export const TokenGuideModal = ({
         </Button>
 
         <Box sx={{ display: 'flex', gap: 1 }}>
-          <Button
-            size="small"
-            onClick={() => { stopSpeech(); onClose(); }}
-            sx={{ color: '#64748b', fontWeight: 700, fontSize: '0.78rem' }}
-          >
-            {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
-          </Button>
+          {!inline && (
+            <Button
+              size="small"
+              onClick={() => { stopSpeech(); onClose(); }}
+              sx={{ color: '#64748b', fontWeight: 700, fontSize: '0.78rem' }}
+            >
+              {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+            </Button>
+          )}
 
           <Button
             size="small"

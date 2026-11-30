@@ -145,9 +145,21 @@ export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToC
       open={open}
       onClose={handleModalClose}
       maxWidth="sm"
-      inlineSx={{ boxShadow: '0 4px 20px rgba(0,77,64,0.1)' }}
     >
-      <HeaderWrap sx={{ bgcolor: '#004d40', color: '#fff', py: 1.5, px: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <HeaderWrap
+        sx={{
+          background: 'linear-gradient(135deg, #004d40 0%, #00695c 100%)',
+          color: '#fff',
+          py: inline ? 2 : 1.5,
+          px: { xs: 2, sm: 2.5 },
+          borderRadius: inline ? 3.5 : 0,
+          mb: inline ? 2 : 0,
+          boxShadow: inline ? '0 8px 24px rgba(0, 77, 64, 0.16)' : 'none',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}
+      >
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <ScienceIcon sx={{ color: '#80cbc4', fontSize: 26 }} />
           <Box>
@@ -161,13 +173,15 @@ export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToC
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
           <KakaWalkthroughButton featureId="soiliot" sx={{ bgcolor: 'rgba(255,255,255,0.92)' }} />
-          <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
-            <CloseIcon fontSize="small" />
-          </IconButton>
+          {!inline && (
+            <IconButton size="small" onClick={onClose} sx={{ color: '#fff' }} aria-label="close">
+              <CloseIcon fontSize="small" />
+            </IconButton>
+          )}
         </Box>
       </HeaderWrap>
 
-      <ContentWrap sx={{ p: 2, bgcolor: '#fafbf9' }}>
+      <ContentWrap sx={{ p: inline ? 0 : 2, bgcolor: inline ? 'transparent' : '#fafbf9' }}>
         {bleError && (
           <Alert severity="warning" sx={{ mb: 2, borderRadius: 2 }} onClose={() => setBleError('')}>
             {bleError}
@@ -371,7 +385,21 @@ export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToC
         )}
       </ContentWrap>
 
-      <ActionsWrap sx={{ p: 1.5, bgcolor: '#f8faf6', borderTop: '1px solid #e0e0e0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
+      <ActionsWrap
+        sx={{
+          p: 1.5,
+          mt: inline ? 2 : 0,
+          bgcolor: inline ? '#ffffff' : '#f8faf6',
+          border: inline ? '1px solid #e2e8f0' : 'none',
+          borderTop: '1px solid #e0e0e0',
+          borderRadius: inline ? 3 : 0,
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: 1,
+        }}
+      >
         <Button
           size="small"
           startIcon={<VolumeUpIcon />}
@@ -381,9 +409,11 @@ export const SoilIotSensorModal = ({ open = true, onClose = () => {}, onApplyToC
           {isChhattisgarhi ? 'रिपोर्ट सुनव' : 'रिपोर्ट सुनें'}
         </Button>
         <Box sx={{ display: 'flex', gap: 1 }}>
-          <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
-            {inline ? (isChhattisgarhi ? 'होम म जावव' : 'होम पर जाएं') : (isChhattisgarhi ? 'बंद करव' : 'बंद करें')}
-          </Button>
+          {!inline && (
+            <Button onClick={onClose} sx={{ color: '#666', fontWeight: 600 }}>
+              {isChhattisgarhi ? 'बंद करव' : 'बंद करें'}
+            </Button>
+          )}
           {onApplyToCalculator && (
             <Button
               variant="contained"
