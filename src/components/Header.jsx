@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   AppBar,
   Toolbar,
@@ -24,7 +24,6 @@ import ForumIcon from '@mui/icons-material/Forum';
 import AndroidIcon from '@mui/icons-material/Android';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import SensorsIcon from '@mui/icons-material/Sensors';
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import SettingsIcon from '@mui/icons-material/Settings';
 import MyLocationIcon from '@mui/icons-material/MyLocation';
 import { speakText, stopSpeech, subscribeSpeechState } from '../utils/speech';
@@ -41,12 +40,37 @@ export const Header = ({
   onDetectLiveGps = () => {},
   currentTab = 'home',
   onNavigate = () => {},
-  onOpenDeviceHub = () => {},
-  onOpenAdmin = () => {}
+  onOpenDeviceHub = () => {}
 }) => {
   const { isChhattisgarhi, isHindi, setLanguage, t, tCg } = useLanguage();
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [speaking, setSpeaking] = useState(false);
+  const logoTapCountRef = useRef(0);
+  const logoTapTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (logoTapTimerRef.current) clearTimeout(logoTapTimerRef.current);
+    };
+  }, []);
+
+  const handleLogoClick = () => {
+    stopSpeech();
+    logoTapCountRef.current += 1;
+    if (logoTapTimerRef.current) clearTimeout(logoTapTimerRef.current);
+
+    if (logoTapCountRef.current >= 3) {
+      logoTapCountRef.current = 0;
+      onNavigate('admin');
+      return;
+    }
+
+    logoTapTimerRef.current = setTimeout(() => {
+      logoTapCountRef.current = 0;
+    }, 650);
+
+    onNavigate('home');
+  };
 
   const navItems = [
     { id: 'home', label: t('tab_home'), icon: HomeIcon },
@@ -244,11 +268,8 @@ export const Header = ({
           )}
 
           <Box
-            onClick={() => {
-              stopSpeech();
-              onNavigate('home');
-            }}
-            sx={{ display: 'flex', alignItems: 'center', gap: 1.2, cursor: 'pointer', flexShrink: 0 }}
+            onClick={handleLogoClick}
+            sx={{ display: 'flex', alignItems: 'center', gap: 1.2, cursor: 'pointer', flexShrink: 0, userSelect: 'none' }}
           >
             <Box
               component="img"
@@ -460,29 +481,6 @@ export const Header = ({
             >
               <SensorsIcon sx={{ fontSize: 20 }} />
             </IconButton>
-          </Tooltip>
-
-          {/* Dedicated Admin Portal Button (Desktop Only) */}
-          <Tooltip title={isChhattisgarhi ? "कृषि प्रशासन पोर्टल (Admin Portal)" : "समर्पित कृषि प्रशासन पोर्टल (Admin Portal)"}>
-            <Button
-              onClick={onOpenAdmin}
-              startIcon={<AdminPanelSettingsIcon sx={{ fontSize: 17 }} />}
-              sx={{
-                bgcolor: 'rgba(56,189,248,0.15)',
-                color: '#38bdf8',
-                border: '1px solid rgba(56,189,248,0.3)',
-                fontSize: '0.74rem',
-                fontWeight: 800,
-                py: 0.4,
-                px: 1.2,
-                borderRadius: 2.5,
-                display: { xs: 'none', lg: 'inline-flex' },
-                transition: 'all 0.2s',
-                '&:hover': { bgcolor: 'rgba(56,189,248,0.28)', color: '#ffffff', borderColor: '#38bdf8' }
-              }}
-            >
-              एडमिन पोर्टल
-            </Button>
           </Tooltip>
 
           {/* Voice Assistance Button (Tablet & Desktop Only to avoid Mobile Header Crowding) */}

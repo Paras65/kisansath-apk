@@ -82,7 +82,6 @@ const TabLoadingFallback = () => (
     </Typography>
   </Box>
 );
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 import EmailIcon from '@mui/icons-material/Email';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlineRounded';
@@ -287,10 +286,6 @@ function App() {
       window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);
-
-  const handleOpenAdminPortal = () => {
-    handleTabChange('admin');
-  };
 
   const handleExitAdminPortal = () => {
     handleTabChange('home');
@@ -972,7 +967,6 @@ function App() {
           currentTab={currentTab}
           onNavigate={handleTabChange}
           onOpenDeviceHub={() => handleTabChange('devices')}
-          onOpenAdmin={handleOpenAdminPortal}
         />
 
         {/* PWA Install Banner (Hidden if already installed, in standalone mode, or dismissed) */}
@@ -1017,7 +1011,6 @@ function App() {
                   exactLocation={exactLocation}
                   onDistrictChange={handleDistrictChange}
                   isGpsLocation={isGpsLocation}
-                  onOpenAdmin={handleOpenAdminPortal}
                   onNavigate={handleTabChange}
                 />
               )}
@@ -1320,27 +1313,6 @@ function App() {
                   ⚙️ {isChhattisgarhi ? 'जरूरी सेवा अऊ पोर्टल' : 'त्वरित पोर्टल व सेवाएं'}
                 </Typography>
                 <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.2 }}>
-                  <Button
-                    size="small"
-                    variant="outlined"
-                    startIcon={<AdminPanelSettingsIcon sx={{ fontSize: 17 }} />}
-                    onClick={handleOpenAdminPortal}
-                    sx={{
-                      justifyContent: 'flex-start',
-                      color: '#0284c7',
-                      borderColor: '#bae6fd',
-                      bgcolor: '#f0f9ff',
-                      fontWeight: 800,
-                      fontSize: '0.76rem',
-                      py: 0.6,
-                      px: 1.5,
-                      borderRadius: 2,
-                      textTransform: 'none',
-                      '&:hover': { bgcolor: '#e0f2fe', borderColor: '#0284c7' }
-                    }}
-                  >
-                    {isChhattisgarhi ? '🏛️ कृषि प्रशासन पोर्टल' : 'कृषि प्रशासन पोर्टल'}
-                  </Button>
                   <Button
                     size="small"
                     variant="outlined"

@@ -23,7 +23,6 @@ import SecurityIcon from '@mui/icons-material/Security';
 import PhoneInTalkIcon from '@mui/icons-material/PhoneInTalk';
 import HelpOutlineIcon from '@mui/icons-material/HelpOutlineRounded';
 import ShareIcon from '@mui/icons-material/Share';
-import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import LogoutIcon from '@mui/icons-material/Logout';
@@ -50,7 +49,6 @@ export const SettingsTab = ({
   exactLocation = '',
   onDistrictChange,
   isGpsLocation = false,
-  onOpenAdmin = () => {},
   onNavigate = () => {}
 }) => {
   const { isChhattisgarhi, isHindi, setLanguage } = useLanguage();
@@ -702,36 +700,6 @@ export const SettingsTab = ({
             }}
           >
             किसान साथी शेयर करें
-          </Button>
-        </Box>
-
-        <Divider sx={{ my: 1.5 }} />
-
-        {/* Dedicated Admin Portal Direct Link */}
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', p: 1.2, bgcolor: '#f8fafc', borderRadius: 2 }}>
-          <Box>
-            <Typography variant="subtitle2" sx={{ fontWeight: 800, color: '#0f172a', fontSize: '0.84rem' }}>
-              🏛️ कृषि प्रशासन व सुपर एडमिन पोर्टल
-            </Typography>
-            <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
-              कृषि विस्तार अधिकारी (RAEO) एवं व्यवस्थापक हेतु आरक्षित सुरक्षित कक्ष
-            </Typography>
-          </Box>
-          <Button
-            variant="contained"
-            size="small"
-            startIcon={<AdminPanelSettingsIcon sx={{ fontSize: 17 }} />}
-            onClick={onOpenAdmin}
-            sx={{
-              bgcolor: '#0284c7',
-              color: '#ffffff',
-              fontWeight: 800,
-              fontSize: '0.75rem',
-              borderRadius: 2,
-              '&:hover': { bgcolor: '#0369a1' }
-            }}
-          >
-            एडमिन प्रवेश
           </Button>
         </Box>
       </Card>
