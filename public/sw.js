@@ -1,6 +1,6 @@
 // किसान मितान (Kisan Mitan) Service Worker
-// Version: v1.0.109 (Network-First Navigation + Stale-While-Revalidate Assets + Zero-Poisoning)
-const CACHE_NAME = 'kisan-mitan-v1.0.109';
+// Version: v1.0.110 (Network-First Navigation + Stale-While-Revalidate Assets + Zero-Poisoning)
+const CACHE_NAME = 'kisan-mitan-v1.0.110';
 const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
@@ -26,7 +26,7 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      console.log('[Kisan Mitan SW] Pre-caching App Shell v1.0.109');
+      console.log('[Kisan Mitan SW] Pre-caching App Shell v1.0.110');
       return cache.addAll(ASSETS_TO_CACHE).catch((err) => {
         console.warn('[Kisan Saathi SW] Non-fatal caching warning:', err);
       });

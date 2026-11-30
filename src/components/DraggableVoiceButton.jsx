@@ -3,6 +3,7 @@ import { Box, Tooltip } from '@mui/material';
 import { playListeningChime, playSuccessChime, playCancelChime } from '../utils/audioFeedback';
 import { startShakeDetection, stopShakeDetection } from '../utils/fieldMotionService';
 import { subscribeVoiceState } from '../utils/voiceRecognition';
+import { appConfig } from '../config/appConfig';
 
 /**
  * Draggable & Adaptive Smart Voice Button (Option 2 + Option 3)
@@ -214,7 +215,7 @@ export const DraggableVoiceButton = ({
     ? '0 8px 28px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.4)'
     : '0 8px 24px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(27, 94, 32, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.45)';
 
-  const currentAvatarSrc = '/icons/kisan-icon.webp';
+  const currentAvatarSrc = `/icons/kisan-icon.webp?v=${appConfig.appVersion}`;
 
   const emojiFallback = isSpeakingActive ? '🛑' : isVoiceListening ? '👂🏻' : '🌾';
 

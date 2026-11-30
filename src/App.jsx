@@ -1108,8 +1108,8 @@ function App() {
             <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 1, mb: 0.8 }}>
               <Box
                 component="img"
-                src="/icons/kisan-icon-512.webp"
-                onError={(e) => { e.currentTarget.src = '/icons/kisan-icon.svg'; }}
+                src={`/icons/kisan-icon-512.webp?v=${appConfig.appVersion}`}
+                onError={(e) => { e.currentTarget.src = `/icons/kisan-icon.svg?v=${appConfig.appVersion}`; }}
                 alt={appConfig.appName}
                 width="28"
                 height="28"
@@ -1265,8 +1265,8 @@ function App() {
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, mb: 1.5 }}>
                   <Box
                     component="img"
-                    src="/icons/kisan-icon-512.webp"
-                    onError={(e) => { e.currentTarget.src = '/icons/kisan-icon.svg'; }}
+                    src={`/icons/kisan-icon-512.webp?v=${appConfig.appVersion}`}
+                    onError={(e) => { e.currentTarget.src = `/icons/kisan-icon.svg?v=${appConfig.appVersion}`; }}
                     alt={appConfig.appName}
                     width="44"
                     height="44"

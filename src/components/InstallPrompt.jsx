@@ -50,8 +50,8 @@ export const InstallPrompt = ({ onInstall, onDismiss }) => {
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, minWidth: 0, flex: 1 }}>
           <Box
             component="img"
-            src="/icons/kisan-icon-512.webp"
-            onError={(e) => { e.currentTarget.src = '/icons/kisan-icon.svg'; }}
+            src={`/icons/kisan-icon-512.webp?v=${appConfig.appVersion}`}
+            onError={(e) => { e.currentTarget.src = `/icons/kisan-icon.svg?v=${appConfig.appVersion}`; }}
             alt={appConfig.appName}
             width="34"
             height="34"

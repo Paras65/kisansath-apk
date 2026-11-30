@@ -18,6 +18,7 @@ import MicIcon from '@mui/icons-material/Mic';
 import { speakText, stopSpeech } from '../utils/speech';
 import { openNativeWhatsApp } from '../utils/capacitorUtils';
 import { notify } from '../services/notificationService';
+import { appConfig } from '../config/appConfig';
 
 /**
  * 👴🏻 KakaDirectAnswerSheet — काका का सीधा जवाब बॉटमशीट
@@ -91,8 +92,8 @@ export const KakaDirectAnswerSheet = ({
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
             <Box
               component="img"
-              src="/icons/kisan-icon.webp"
-              onError={(e) => { e.currentTarget.src = '/icons/kisan-icon.png'; }}
+              src={`/icons/kisan-icon.webp?v=${appConfig.appVersion}`}
+              onError={(e) => { e.currentTarget.src = `/icons/kisan-icon.png?v=${appConfig.appVersion}`; }}
               alt="किसान मितान"
               sx={{
                 width: 38,

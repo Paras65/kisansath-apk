@@ -247,8 +247,8 @@ export const Header = ({
           >
             <Box
               component="img"
-              src="/icons/kisan-icon-512.webp"
-              onError={(e) => { e.currentTarget.src = '/icons/kisan-icon.svg'; }}
+              src={`/icons/kisan-icon-512.webp?v=${appConfig.appVersion}`}
+              onError={(e) => { e.currentTarget.src = `/icons/kisan-icon.svg?v=${appConfig.appVersion}`; }}
               alt={appConfig.appName}
               width="42"
               height="42"
