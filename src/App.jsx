@@ -1178,7 +1178,7 @@ function App() {
                   '&:hover': { bgcolor: '#dcfce7', borderColor: '#16a34a' }
                 }}
               >
-                {isChhattisgarhi ? '❓ जरूरी सवाल-जवाब (काका ले पूछव)' : '❓ अक्सर पूछे जाने वाले सवाल (FAQs)'}
+                {isChhattisgarhi ? '❓ जरूरी सवाल-जवाब (मितान ले पूछव)' : '❓ अक्सर पूछे जाने वाले सवाल (FAQs)'}
               </Button>
             </Box>
             <Box sx={{ display: 'flex', justifyContent: 'center', gap: 1.5, flexWrap: 'wrap', pt: 0.8, borderTop: '1px dashed #e2e8f0' }}>
@@ -1256,7 +1256,7 @@ function App() {
                 </Typography>
                 <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, bgcolor: '#f0fdf4', border: '1px solid #bbf7d0', px: 1.2, py: 0.4, borderRadius: 2 }}>
                   <Typography variant="caption" sx={{ color: '#166534', fontWeight: 800, fontSize: '0.74rem' }}>
-                    🌿 संस्करण v{appConfig.appVersion} • {isNativePlatform() ? 'Android TWA/APK' : 'Web PWA'}
+                    🌿 संस्करण v{appConfig.appVersion} • {isChhattisgarhi ? 'बिना नेट के भी चलही' : 'ऑफ़लाइन सुलभ'}
                   </Typography>
                 </Box>
               </Box>
@@ -1302,12 +1302,12 @@ function App() {
                     <SecurityIcon sx={{ fontSize: 18, color: '#0284c7', mt: 0.2 }} />
                     <Box>
                       <Typography variant="caption" sx={{ color: '#334155', fontWeight: 700, fontSize: '0.8rem', display: 'block' }}>
-                        {isChhattisgarhi ? 'डेटा सुरक्षा अऊ गोपनीयता (Zero-PII)' : 'सुरक्षा व डेटा गोपनीयता (Zero-PII)'}
+                        {isChhattisgarhi ? 'डेटा सुरक्षा अऊ गोपनीयता' : 'सुरक्षा व डेटा गोपनीयता'}
                       </Typography>
                       <Typography variant="caption" sx={{ color: '#64748b', fontSize: '0.72rem' }}>
                         {isChhattisgarhi
                           ? 'किसान मन के कोनो व्यक्तिगत ब्यौरा सर्वर म नहीं रखिन जाय • सबो डेटा मोबाइल म सुरक्षित'
-                          : 'OWASP / ISO 27001 दिशानिर्देशों का अनुपालन • संवेदनशील किसान डेटा डिवाइस पर सुरक्षित'}
+                          : 'पूरी तरह सुरक्षित • आपका संवेदनशील डेटा आपके मोबाइल पर ही सुरक्षित रहता है'}
                       </Typography>
                     </Box>
                   </Box>
@@ -1339,7 +1339,7 @@ function App() {
                       '&:hover': { bgcolor: '#e0f2fe', borderColor: '#0284c7' }
                     }}
                   >
-                    {isChhattisgarhi ? '🏛️ कृषि प्रशासन पोर्टल (Admin)' : 'कृषि प्रशासन पोर्टल (Admin)'}
+                    {isChhattisgarhi ? '🏛️ कृषि प्रशासन पोर्टल' : 'कृषि प्रशासन पोर्टल'}
                   </Button>
                   <Button
                     size="small"
@@ -1360,7 +1360,7 @@ function App() {
                       '&:hover': { bgcolor: '#dcfce7', borderColor: '#16a34a' }
                     }}
                   >
-                    {isChhattisgarhi ? '❓ जरूरी सवाल-जवाब (काका ले पूछव)' : 'अक्सर पूछे जाने वाले सवाल (FAQs)'}
+                    {isChhattisgarhi ? '❓ जरूरी सवाल-जवाब (मितान ले पूछव)' : 'अक्सर पूछे जाने वाले सवाल (FAQs)'}
                   </Button>
                   {appConfig.apkDownloadUrl && !isNativePlatform() && (
                     <Button
@@ -1436,7 +1436,9 @@ function App() {
                 © {new Date().getFullYear()} {appConfig.appName} • {appConfig.stateName} किसान कल्याण मंच • सर्वाधिकार सुरक्षित
               </Typography>
               <Typography variant="caption" sx={{ color: '#94a3b8', fontSize: '0.72rem' }}>
-                Made with ❤️ for Indian Farmers • Offline-First PWA & Android TWA
+                {isChhattisgarhi
+                  ? 'भारतीय किसान मन बर ❤️ ले बने • बिना इंटरनेट के घलो सुलभ'
+                  : 'भारतीय किसानों के लिए ❤️ से निर्मित • बिना इंटरनेट भी सुलभ'}
               </Typography>
             </Box>
           </Box>
