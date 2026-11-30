@@ -91,8 +91,8 @@ export const KakaDirectAnswerSheet = ({
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.2 }}>
             <Box
               component="img"
-              src={isSpeaking ? '/icons/kaka-speaking.webp' : '/icons/kaka-idle.webp'}
-              onError={(e) => { e.currentTarget.src = isSpeaking ? '/icons/kaka-speaking.png' : '/icons/kaka-idle.png'; }}
+              src="/icons/kisan-icon.webp"
+              onError={(e) => { e.currentTarget.src = '/icons/kisan-icon.png'; }}
               alt="किसान मितान"
               sx={{
                 width: 38,

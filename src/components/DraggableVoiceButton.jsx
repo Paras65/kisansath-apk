@@ -214,11 +214,7 @@ export const DraggableVoiceButton = ({
     ? '0 8px 28px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(255, 255, 255, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.4)'
     : '0 8px 24px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(27, 94, 32, 0.35), inset 0 1px 1.5px rgba(255, 255, 255, 0.45)';
 
-  const currentAvatarSrc = isSpeakingActive
-    ? '/icons/kaka-speaking.webp'
-    : isVoiceListening
-    ? '/icons/kaka-listening.webp'
-    : '/icons/kaka-idle.webp';
+  const currentAvatarSrc = '/icons/kisan-icon.webp';
 
   const emojiFallback = isSpeakingActive ? '🛑' : isVoiceListening ? '👂🏻' : '🌾';
 
@@ -335,7 +331,7 @@ export const DraggableVoiceButton = ({
               },
             }}
           >
-            {liveTranscript || (isChhattisgarhi ? '👂🏻 काका सुनत हे… बोलव!' : '👂🏻 काका सुन रहे हैं… बोलें!')}
+            {liveTranscript || (isChhattisgarhi ? '👂🏻 मितान सुनत हे… बोलव!' : '👂🏻 मितान सुन रहे हैं… बोलें!')}
           </Box>
         )}
 
@@ -363,8 +359,6 @@ export const DraggableVoiceButton = ({
                 height: '100%',
                 objectFit: 'cover',
                 borderRadius: '50%',
-                transform: 'scale(1.22)',
-                transformOrigin: 'center 35%',
               }}
               onError={(e) => {
                 e.currentTarget.style.display = 'none';
@@ -416,8 +410,6 @@ export const DraggableVoiceButton = ({
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
-                  transform: 'scale(1.22)',
-                  transformOrigin: 'center 35%',
                 }}
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';

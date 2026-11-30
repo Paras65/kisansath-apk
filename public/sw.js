@@ -19,9 +19,6 @@ const ASSETS_TO_CACHE = [
   '/icons/kisan-icon-512.webp',
   '/icons/kisan-icon.webp',
   '/icons/kisan-icon.svg',
-  '/icons/kaka-idle.webp',
-  '/icons/kaka-listening.webp',
-  '/icons/kaka-speaking.webp',
   '/favicon.svg'
 ];
 
