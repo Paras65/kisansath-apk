@@ -1,9 +1,10 @@
 name: 📱 Build & Release Native Android APK
 
 on:
-  push:
-    tags:
-      - 'v*'
+  # Paused automatic APK build on release tags for now; trigger manually via Actions when needed
+  # push:
+  #   tags:
+  #     - 'v*'
   workflow_dispatch:
 
 permissions:

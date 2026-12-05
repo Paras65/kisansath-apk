@@ -142,7 +142,8 @@ export const ShareModal = ({ open = true, onClose = () => {}, inline = false }) 
           </CardContent>
         </Card>
 
-        {/* Labeled Link 1: Android APK */}
+        {/* Labeled Link 1: Android APK (shown only when APK URL is configured) */}
+        {apkUrl && (
         <Card
           sx={{
             mb: 1.5,
@@ -218,6 +219,7 @@ export const ShareModal = ({ open = true, onClose = () => {}, inline = false }) 
             </Box>
           </CardContent>
         </Card>
+        )}
 
         {/* Labeled Link 2: Web App (PWA) */}
         <Card

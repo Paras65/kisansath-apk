@@ -8,16 +8,14 @@ export const appConfig = {
   // 1. Branding & Geography
   appName: env.VITE_APP_NAME || 'किसान मितान',
   appTagline: env.VITE_APP_TAGLINE || 'छत्तीसगढ़ • फसल से लेकर बिक्री तक सम्पूर्ण समाधान',
-  appVersion: env.VITE_APP_VERSION || '1.0.111',
+  appVersion: env.VITE_APP_VERSION || '1.0.112',
   supportEmail: env.VITE_SUPPORT_EMAIL || 'support@init65.co.in',
   defaultLang: env.VITE_DEFAULT_LANG || 'cg',
   stateName: env.VITE_STATE_NAME || 'छत्तीसगढ़',
   defaultDistrict: env.VITE_DEFAULT_DISTRICT || 'रायपुर',
 
   // 2. Mobile & App Downloads
-  apkDownloadUrl:
-    env.VITE_APK_DOWNLOAD_URL ||
-    'https://github.com/Paras65/kisansath-apk/releases/latest/download/kisan-saathi.apk',
+  apkDownloadUrl: env.VITE_APK_DOWNLOAD_URL || '',
   webPortalUrl:
     env.VITE_WEB_PORTAL_URL ||
     env.VITE_APP_HOST ||

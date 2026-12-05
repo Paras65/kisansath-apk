@@ -40,9 +40,7 @@ export const getCanonicalWebUrl = () => {
  * ऐप के सम्पूर्ण समाधान और लेबल्ड लिंक्स के साथ सुव्यवस्थित संदेश तैयार करता है
  */
 export const getShareDetails = () => {
-  const apkUrl =
-    appConfig.apkDownloadUrl ||
-    'https://github.com/Paras65/kisansath-apk/releases/latest/download/kisan-saathi.apk';
+  const apkUrl = appConfig.apkDownloadUrl || '';
   const webUrl = getCanonicalWebUrl();
 
   const solutions = [
@@ -63,10 +61,7 @@ _${appConfig.appTagline}_
 ${solutions.map((s, idx) => `${idx + 1}. ${s}`).join('\n')}
 
 🌐 *वेब पोर्टल (बिना ऐप डाउनलोड किए 1-क्लिक में खोलें):*
-${webUrl}
-
-📲 *Android App (APK डाउनलोड लिंक):*
-${apkUrl}
+${webUrl}${apkUrl ? `\n\n📲 *Android App (APK डाउनलोड लिंक):*\n${apkUrl}` : ''}
 
 📞 *किसान हेल्पलाइन:* ${appConfig.helpline.label} (टोल-फ्री)
 _छत्तीसगढ़ के सभी किसान भाइयों और समूहों में जरूर साझा करें!_`;
